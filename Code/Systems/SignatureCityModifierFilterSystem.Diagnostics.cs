@@ -168,10 +168,8 @@ namespace UniqueBuildings
                     leisureKept = false;
             }
 
-            SignatureBonusMode cityMode =
-                Mod.Setting?.SignatureBonuses ?? SignatureBonusMode.FirstCopyOnly;
-            SignatureBonusMode attrMode =
-                SignatureBonusSystem.GetEffectiveAttractivenessMode(cityMode);
+            string rules = BonusRules.FromSettings().ToString();
+            bool attrIndependent = SignatureBonusSystem.AttractivenessIndependent;
             int citySuppressed = m_SuppressedCityProviderQuery.CalculateEntityCount();
             int attrSuppressed = m_AttractivenessSuppressedProviderQuery.CalculateEntityCount();
 
@@ -189,7 +187,7 @@ namespace UniqueBuildings
                     : SignatureScanState.VerifyReason);
 
             string key = $"{parityPass}|{changesPass}|{leisureKept}|{noChangePass}|" +
-                $"{cityMode}|{attrMode}|{citySuppressed}|{attrSuppressed}|" +
+                $"{rules}|{attrIndependent}|{citySuppressed}|{attrSuppressed}|" +
                 $"{Names(modChanges)}|{Names(leisureTypes)}";
             if (!forced && key == m_LastVerifyKey)
                 return;
@@ -201,7 +199,8 @@ namespace UniqueBuildings
             StringBuilder r = new();
             r.AppendLine($"[1.7 Verify] City-wide modifiers ({reason}, frame {frame}): " +
                 (allPass ? "ALL PASS" : "CHECK"));
-            r.AppendLine($"  Rules: City-wide={cityMode} | Attractiveness={attrMode} | " +
+            r.AppendLine($"  Rules: {rules} | AttractivenessIndependent={attrIndependent}");
+            r.AppendLine($"  " +
                 $"Suppressed providers: city-wide={citySuppressed}, attractiveness-only={attrSuppressed} | " +
                 $"Mod rebuilt this tick={(modRebuilt ? "yes" : "no (vanilla result kept)")}");
             r.AppendLine($"  Leisure districts={leisureDistricts} | LeisureCityBonus: " +

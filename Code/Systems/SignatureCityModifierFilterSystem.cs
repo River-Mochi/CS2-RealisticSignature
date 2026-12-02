@@ -220,9 +220,7 @@ namespace UniqueBuildings
             }
         }
 
-        public void RefreshNow(
-            SignatureBonusMode? cityModeOverride = null,
-            SignatureBonusMode? attractivenessModeOverride = null)
+        public void RefreshNow()
         {
             if (m_CityQuery.CalculateEntityCount() != 1)
                 return;
@@ -240,10 +238,10 @@ namespace UniqueBuildings
                 return;
             }
 
-            SignatureBonusMode cityMode = cityModeOverride ??
-                Mod.Setting?.SignatureBonuses ?? SignatureBonusMode.FirstCopyOnly;
-            SignatureBonusMode attractivenessMode = attractivenessModeOverride ??
-                SignatureBonusSystem.GetEffectiveAttractivenessMode(cityMode);
+            // Set by SignatureBonusSystem when any category uses a different
+            // Attractiveness rule than its city-wide rule.
+            bool attractivenessIndependent =
+                SignatureBonusSystem.AttractivenessIndependent;
 
             m_RefreshData.Update(this);
 
@@ -283,7 +281,7 @@ namespace UniqueBuildings
                     tempModifierList,
                     in leisureBonus);
 
-                if (attractivenessMode != cityMode)
+                if (attractivenessIndependent)
                 {
                     ReplaceAttractivenessModifier(
                         modifiers, policies, in leisureBonus);

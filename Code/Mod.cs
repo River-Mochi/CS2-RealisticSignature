@@ -137,6 +137,15 @@ namespace UniqueBuildings
                     setting,
                     defaults,
                     userSetting: true);
+
+                if (setting.MigrateLegacySettings())
+                {
+                    setting.ApplyAndSave();
+                    LogUtils.Info(
+                        $"{ModTag} Settings migrated: old city-wide rule " +
+                        $"{setting.SignatureBonuses} copied to Residential, Commercial, " +
+                        "Industrial, Office and Other Unique rules.");
+                }
             }
             catch (Exception ex)
             {

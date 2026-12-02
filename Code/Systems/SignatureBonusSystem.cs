@@ -7,7 +7,8 @@
 // ================= </copyright> ======================
 
 // File: Systems/SignatureBonusSystem.cs
-// Filters CityModifiers independently from nearby and building attractiveness.
+// Tags city-wide bonus providers per category rule (Signature by zone,
+// Other Unique), independently from nearby and building attractiveness.
 
 namespace UniqueBuildings
 {
@@ -46,14 +47,23 @@ namespace UniqueBuildings
         private readonly Dictionary<Entity, Entity> m_FirstCopyByPrefab =
             new();
 
+        private readonly Dictionary<Entity, UniqueBonusCategory> m_CategoryByPrefab =
+            new();
+
         private EntityQuery m_SignatureQuery;
         private EntityQuery m_OtherUniqueCityProviderQuery;
         private EntityQuery m_SuppressedQuery;
         private EntityQuery m_AttractivenessSuppressedQuery;
 
         private bool m_ReconcileRequested;
-        private SignatureBonusMode m_RequestedMode;
+        private BonusRules m_RequestedRules;
         private string m_RequestReason = string.Empty;
+
+        /// <summary>
+        /// True when Attractiveness uses its own suppression tags (set during
+        /// reconcile). Read by SignatureCityModifierFilterSystem.
+        /// </summary>
+        internal static bool AttractivenessIndependent { get; private set; }
 
         protected override void OnCreate()
         {
@@ -101,6 +111,7 @@ namespace UniqueBuildings
             m_AttractivenessSuppressedQuery = GetEntityQuery(
                 ComponentType.ReadOnly<SignatureAttractivenessSuppressed>());
 
+            m_RequestedRules = BonusRules.FromSettings();
             Enabled = false;
         }
 
@@ -110,11 +121,9 @@ namespace UniqueBuildings
             base.OnGameLoaded(serializationContext);
 
             m_FirstCopyByPrefab.Clear();
+            m_CategoryByPrefab.Clear();
 
-            ScheduleReconcile(
-                Mod.Setting?.SignatureBonuses ??
-                    SignatureBonusMode.FirstCopyOnly,
-                "city load");
+            ScheduleReconcile(BonusRules.FromSettings(), "city load");
         }
 
         protected override void OnDestroy()
@@ -152,9 +161,7 @@ namespace UniqueBuildings
 
             try
             {
-                ReconcileNow(
-                    NormalizeMode(m_RequestedMode),
-                    m_RequestReason);
+                ReconcileNow(m_RequestedRules, m_RequestReason);
             }
             catch (System.Exception ex)
             {
@@ -167,11 +174,16 @@ namespace UniqueBuildings
             Enabled = false;
         }
 
-        public void ScheduleReconcile(
-            SignatureBonusMode mode,
+        public void ScheduleReconcile(string reason)
+        {
+            ScheduleReconcile(BonusRules.FromSettings(), reason);
+        }
+
+        internal void ScheduleReconcile(
+            BonusRules rules,
             string reason)
         {
-            m_RequestedMode = NormalizeMode(mode);
+            m_RequestedRules = rules;
             m_RequestReason = reason ?? string.Empty;
 
             m_ReconcileRequested = true;
@@ -184,15 +196,58 @@ namespace UniqueBuildings
                 logResult: true);
         }
 
+        /// <summary>
+        /// Bonus category of a placed building. Signature buildings use their
+        /// zone (vanilla SpawnableBuildingData.m_ZonePrefab -> ZoneData).
+        /// Signature prefabs without zone data fall back to OtherUnique.
+        /// </summary>
+        internal UniqueBonusCategory GetBonusCategory(Entity building, Entity prefab)
+        {
+            if (!EntityManager.HasComponent<Signature>(building))
+                return UniqueBonusCategory.OtherUnique;
+
+            if (m_CategoryByPrefab.TryGetValue(prefab, out UniqueBonusCategory cached))
+                return cached;
+
+            UniqueBonusCategory category = UniqueBonusCategory.OtherUnique;
+            if (EntityManager.HasComponent<SpawnableBuildingData>(prefab))
+            {
+                Entity zonePrefab =
+                    EntityManager.GetComponentData<SpawnableBuildingData>(prefab).m_ZonePrefab;
+
+                if (zonePrefab != Entity.Null &&
+                    EntityManager.HasComponent<ZoneData>(zonePrefab))
+                {
+                    ZoneData zone = EntityManager.GetComponentData<ZoneData>(zonePrefab);
+                    category = zone.m_AreaType switch
+                    {
+                        Game.Zones.AreaType.Residential => UniqueBonusCategory.Residential,
+                        Game.Zones.AreaType.Commercial => UniqueBonusCategory.Commercial,
+                        Game.Zones.AreaType.Industrial => zone.IsOffice()
+                            ? UniqueBonusCategory.Office
+                            : UniqueBonusCategory.Industrial,
+                        _ => UniqueBonusCategory.OtherUnique,
+                    };
+                }
+            }
+
+            m_CategoryByPrefab[prefab] = category;
+            return category;
+        }
+
+        /// <summary>True for a Signature building whose zone is unknown.</summary>
+        internal bool IsSignatureWithoutZone(Entity building, Entity prefab)
+        {
+            return EntityManager.HasComponent<Signature>(building) &&
+                   GetBonusCategory(building, prefab) == UniqueBonusCategory.OtherUnique;
+        }
+
         private void ReconcileNow(
-            SignatureBonusMode mode,
+            BonusRules rules,
             string reason,
-            bool logResult = true,
-            SignatureAttractivenessMode? attractivenessOverride = null)
+            bool logResult = true)
         {
             CompleteDependency();
-            SignatureBonusMode attractivenessMode =
-                GetEffectiveAttractivenessMode(mode, attractivenessOverride);
 
             List<Entity> buildings = GetBonusEligibleBuildings();
 
@@ -200,36 +255,25 @@ namespace UniqueBuildings
                 BuildCopiesByPrefab(buildings);
 
             PruneFirstCopyMap(copiesByPrefab);
+            SelectFirstCopies(copiesByPrefab);
 
-            if (mode == SignatureBonusMode.FirstCopyOnly ||
-                attractivenessMode == SignatureBonusMode.FirstCopyOnly)
-                SelectFirstCopies(copiesByPrefab);
+            int changed =
+                ApplyTags<SignatureBonusSuppressed>(rules, copiesByPrefab, attractiveness: false);
 
-            int changed;
+            // When every category uses the same Attractiveness rule as its
+            // city-wide rule, reuse SignatureBonusSuppressed tags.
+            bool independent = rules.AttractivenessIndependent;
+            int attractivenessChanged = independent
+                ? ApplyTags<SignatureAttractivenessSuppressed>(rules, copiesByPrefab, attractiveness: true)
+                : RemoveAllTags<SignatureAttractivenessSuppressed>(m_AttractivenessSuppressedQuery);
+            AttractivenessIndependent = independent;
 
-            if (mode == SignatureBonusMode.VanillaStacking)
-            {
-                changed =
-                    RemoveAllSuppressionTags();
-            }
-            else
-            {
-                changed =
-                    ApplySuppressionMode(
-                        mode,
-                        copiesByPrefab);
-            }
+            HashSet<Entity> eligible = new(buildings);
+            changed += RemoveStaleTags<SignatureBonusSuppressed>(m_SuppressedQuery, eligible);
+            attractivenessChanged +=
+                RemoveStaleTags<SignatureAttractivenessSuppressed>(m_AttractivenessSuppressedQuery, eligible);
 
-            // When both rules match, reuse the existing SignatureBonusSuppressed
-            // tags. Independent tags are only needed for different rules.
-            int attractivenessChanged = attractivenessMode == mode
-                ? RemoveAllAttractivenessTags()
-                : ApplyAttractivenessSuppressionMode(attractivenessMode, copiesByPrefab);
-
-            int suppressed = CountSuppressed(buildings);
-            int attractivenessSuppressed = CountAttractivenessSuppressed(buildings);
-
-            RefreshCityWideEffects(mode, attractivenessMode);
+            RefreshCityWideEffects();
 
             SignatureScanState.Clear();
 
@@ -237,14 +281,14 @@ namespace UniqueBuildings
             if (logResult)
             {
                 LogUtils.Info(
-                    $"{Mod.ModTag} City-wide Signature bonus reconcile " +
-                    $"({reason}): " +
-                    $"Mode={mode} | " +
+                    $"{Mod.ModTag} City-wide bonus reconcile ({reason}): " +
+                    $"Rules: {rules} | " +
                     $"BonusEligibleBuildings={buildings.Count} | " +
                     $"Types={copiesByPrefab.Count} | " +
-                    $"Suppressed={suppressed} | " +
-                    $"Changed={changed} | Attr={attractivenessMode} | " +
-                    $"AttrTagged={attractivenessSuppressed} | AttrChanged={attractivenessChanged}.");
+                    $"Suppressed={CountTagged<SignatureBonusSuppressed>(buildings)} | " +
+                    $"Changed={changed} | AttrIndependent={independent} | " +
+                    $"AttrTagged={CountTagged<SignatureAttractivenessSuppressed>(buildings)} | " +
+                    $"AttrChanged={attractivenessChanged}.");
             }
 #endif
         }
@@ -286,14 +330,14 @@ namespace UniqueBuildings
 
         private Dictionary<Entity, List<Entity>>
             BuildCopiesByPrefab(
-                List<Entity> signatures)
+                List<Entity> buildings)
         {
             Dictionary<Entity, List<Entity>> result =
                 new();
 
-            for (int i = 0; i < signatures.Count; i++)
+            for (int i = 0; i < buildings.Count; i++)
             {
-                Entity entity = signatures[i];
+                Entity entity = buildings[i];
 
                 if (!EntityManager.Exists(entity) ||
                     !EntityManager.HasComponent<PrefabRef>(
@@ -396,214 +440,109 @@ namespace UniqueBuildings
             }
         }
 
-        private int ApplySuppressionMode(
-            SignatureBonusMode mode,
-            Dictionary<Entity, List<Entity>>
-                copiesByPrefab)
+        /// <summary>
+        /// Adds/removes tag T on every copy according to its category rule.
+        /// </summary>
+        private int ApplyTags<T>(
+            BonusRules rules,
+            Dictionary<Entity, List<Entity>> copiesByPrefab,
+            bool attractiveness)
         {
             int changed = 0;
 
-            foreach (
-                KeyValuePair<Entity, List<Entity>> pair
-                in copiesByPrefab)
-            {
-                Entity winner = Entity.Null;
-
-                if (mode ==
-                    SignatureBonusMode.FirstCopyOnly)
-                {
-                    m_FirstCopyByPrefab.TryGetValue(
-                        pair.Key,
-                        out winner);
-                }
-
-                for (int i = 0;
-                     i < pair.Value.Count;
-                     i++)
-                {
-                    Entity entity = pair.Value[i];
-
-                    bool shouldSuppress =
-                        mode ==
-                            SignatureBonusMode.NoBonuses ||
-                        (mode ==
-                            SignatureBonusMode.FirstCopyOnly &&
-                         entity != winner);
-
-                    bool isSuppressed =
-                        EntityManager.HasComponent<
-                            SignatureBonusSuppressed>(
-                                entity);
-
-                    if (shouldSuppress ==
-                        isSuppressed)
-                    {
-                        continue;
-                    }
-
-                    if (shouldSuppress)
-                    {
-                        EntityManager.AddComponent<
-                            SignatureBonusSuppressed>(
-                                entity);
-                    }
-                    else
-                    {
-                        EntityManager.RemoveComponent<
-                            SignatureBonusSuppressed>(
-                                entity);
-                    }
-
-                    changed++;
-                }
-            }
-
-            return changed;
-        }
-
-        private int ApplyAttractivenessSuppressionMode(
-            SignatureBonusMode mode,
-            Dictionary<Entity, List<Entity>> copiesByPrefab)
-        {
-            if (mode == SignatureBonusMode.VanillaStacking)
-                return RemoveAllAttractivenessTags();
-
-            int changed = 0;
             foreach (KeyValuePair<Entity, List<Entity>> pair in copiesByPrefab)
             {
-                Entity winner = Entity.Null;
-                if (mode == SignatureBonusMode.FirstCopyOnly)
-                    m_FirstCopyByPrefab.TryGetValue(pair.Key, out winner);
+                if (pair.Value.Count == 0)
+                    continue;
+
+                UniqueBonusCategory category = GetBonusCategory(pair.Value[0], pair.Key);
+                SignatureBonusMode mode = attractiveness
+                    ? rules.AttractivenessMode(category)
+                    : rules.CityMode(category);
+
+                m_FirstCopyByPrefab.TryGetValue(pair.Key, out Entity winner);
 
                 foreach (Entity entity in pair.Value)
                 {
-                    bool shouldSuppress = mode == SignatureBonusMode.NoBonuses ||
-                        (mode == SignatureBonusMode.FirstCopyOnly && entity != winner);
-                    bool suppressed = EntityManager.HasComponent<SignatureAttractivenessSuppressed>(entity);
+                    bool shouldSuppress = BonusRules.ShouldSuppress(mode, entity == winner);
+                    bool suppressed = EntityManager.HasComponent<T>(entity);
                     if (shouldSuppress == suppressed)
                         continue;
 
                     if (shouldSuppress)
-                        EntityManager.AddComponent<SignatureAttractivenessSuppressed>(entity);
+                        EntityManager.AddComponent<T>(entity);
                     else
-                        EntityManager.RemoveComponent<SignatureAttractivenessSuppressed>(entity);
+                        EntityManager.RemoveComponent<T>(entity);
+
                     changed++;
                 }
             }
+
             return changed;
         }
 
-        private int RemoveAllAttractivenessTags()
+        private int RemoveAllTags<T>(EntityQuery query)
         {
-            using NativeArray<Entity> suppressed =
-                m_AttractivenessSuppressedQuery.ToEntityArray(Allocator.Temp);
+            using NativeArray<Entity> tagged = query.ToEntityArray(Allocator.Temp);
             int changed = 0;
-            foreach (Entity entity in suppressed)
+            foreach (Entity entity in tagged)
             {
-                if (!EntityManager.Exists(entity) ||
-                    !EntityManager.HasComponent<SignatureAttractivenessSuppressed>(entity))
+                if (!EntityManager.Exists(entity) || !EntityManager.HasComponent<T>(entity))
                     continue;
-                EntityManager.RemoveComponent<SignatureAttractivenessSuppressed>(entity);
-                changed++;
-            }
-            return changed;
-        }
 
-        private int CountAttractivenessSuppressed(List<Entity> signatures)
-        {
-            int count = 0;
-            foreach (Entity entity in signatures)
-                if (EntityManager.Exists(entity) &&
-                    EntityManager.HasComponent<SignatureAttractivenessSuppressed>(entity))
-                    count++;
-            return count;
-        }
-
-        public static SignatureBonusMode GetEffectiveAttractivenessMode(
-            SignatureBonusMode cityMode,
-            SignatureAttractivenessMode? settingOverride = null)
-        {
-            SignatureAttractivenessMode selected = settingOverride ??
-                Mod.Setting?.AttractivenessBonuses ?? SignatureAttractivenessMode.FirstCopyOnly;
-            return selected switch
-            {
-                SignatureAttractivenessMode.FirstCopyOnly => SignatureBonusMode.FirstCopyOnly,
-                SignatureAttractivenessMode.VanillaStacking => SignatureBonusMode.VanillaStacking,
-                SignatureAttractivenessMode.NoBonuses => SignatureBonusMode.NoBonuses,
-                _ => NormalizeMode(cityMode),
-            };
-        }
-
-        private int RemoveAllSuppressionTags()
-        {
-            using NativeArray<Entity> suppressed =
-                m_SuppressedQuery.ToEntityArray(
-                    Allocator.Temp);
-
-            int changed = 0;
-
-            for (int i = 0;
-                 i < suppressed.Length;
-                 i++)
-            {
-                Entity entity = suppressed[i];
-
-                if (!EntityManager.Exists(entity) ||
-                    !EntityManager.HasComponent<
-                        SignatureBonusSuppressed>(
-                            entity))
-                {
-                    continue;
-                }
-
-                EntityManager.RemoveComponent<
-                    SignatureBonusSuppressed>(
-                        entity);
-
+                EntityManager.RemoveComponent<T>(entity);
                 changed++;
             }
 
             return changed;
         }
 
-        private int CountSuppressed(
-            List<Entity> signatures)
+        // Tags left on buildings that are no longer eligible (e.g. a service
+        // building that stopped being a city-wide provider).
+        private int RemoveStaleTags<T>(EntityQuery query, HashSet<Entity> eligible)
+        {
+            using NativeArray<Entity> tagged = query.ToEntityArray(Allocator.Temp);
+            int changed = 0;
+            foreach (Entity entity in tagged)
+            {
+                if (eligible.Contains(entity) ||
+                    !EntityManager.Exists(entity) ||
+                    !EntityManager.HasComponent<T>(entity))
+                {
+                    continue;
+                }
+
+                EntityManager.RemoveComponent<T>(entity);
+                changed++;
+            }
+
+            return changed;
+        }
+
+        private int CountTagged<T>(List<Entity> buildings)
         {
             int count = 0;
-
-            for (int i = 0;
-                 i < signatures.Count;
-                 i++)
+            foreach (Entity entity in buildings)
             {
-                Entity entity = signatures[i];
-
-                if (EntityManager.Exists(entity) &&
-                    EntityManager.HasComponent<
-                        SignatureBonusSuppressed>(
-                            entity))
-                {
+                if (EntityManager.Exists(entity) && EntityManager.HasComponent<T>(entity))
                     count++;
-                }
             }
 
             return count;
         }
 
-        private void RefreshCityWideEffects(
-            SignatureBonusMode cityMode,
-            SignatureBonusMode attractivenessMode)
+        private void RefreshCityWideEffects()
         {
             SignatureCityModifierFilterSystem?
                 filterSystem =
                     World.GetExistingSystemManaged<
                         SignatureCityModifierFilterSystem>();
 
-            filterSystem?.RefreshNow(cityMode, attractivenessMode);
+            filterSystem?.RefreshNow();
 
             // Log a [1.7 Verify] comparison against the next real vanilla
             // city-modifier tick so the applied rule can be checked from the log.
-            filterSystem?.RequestVerification(
-                $"rule applied: city-wide={cityMode}, attractiveness={attractivenessMode}");
+            filterSystem?.RequestVerification("rule applied");
         }
 
         private void RestoreOwnedChangesForDispose(
@@ -611,11 +550,12 @@ namespace UniqueBuildings
         {
             CompleteDependency();
 
-            int changed = RemoveAllSuppressionTags();
-            int attractivenessChanged = RemoveAllAttractivenessTags();
+            int changed = RemoveAllTags<SignatureBonusSuppressed>(m_SuppressedQuery);
+            int attractivenessChanged =
+                RemoveAllTags<SignatureAttractivenessSuppressed>(m_AttractivenessSuppressedQuery);
+            AttractivenessIndependent = false;
 
-            RefreshCityWideEffects(
-                SignatureBonusMode.VanillaStacking, SignatureBonusMode.VanillaStacking);
+            RefreshCityWideEffects();
 
             m_FirstCopyByPrefab.Clear();
 
@@ -644,21 +584,6 @@ namespace UniqueBuildings
 
             return candidate.Version <
                    current.Version;
-        }
-
-        private static SignatureBonusMode NormalizeMode(
-            SignatureBonusMode mode)
-        {
-            switch (mode)
-            {
-                case SignatureBonusMode.FirstCopyOnly:
-                case SignatureBonusMode.NoBonuses:
-                case SignatureBonusMode.VanillaStacking:
-                    return mode;
-
-                default:
-                    return SignatureBonusMode.FirstCopyOnly;
-            }
         }
     }
 }

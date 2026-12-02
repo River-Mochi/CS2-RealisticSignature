@@ -29,6 +29,8 @@ CS2 wasn't designed for unlimited copies of unique. Their powerful bonuses stack
 *   **First Copy Only**: only one copy of each Unique or Signature building type adds its city-wide bonuses. More Realistic, 5 copies no longer has 5x stacked bonuses!
 *   **No City Bonuses:** disable general city-wide bonuses from Unique and Signature buildings.
 
+My own city Import cost was -45.29% with Vanilla stacked bonuses. I never run out of money!
+
 **Control City-wide Attractiveness** for eligible Unique and Signature buildings: choose First copy only (default), Vanilla stacking, No bonus, or Follow city-wide setting.
 
 ### 2. Control Nearby local effects for Unique Buildings
@@ -48,10 +50,13 @@ CS2 wasn't designed for unlimited copies of unique. Their powerful bonuses stack
 *  Compatible with **Anarchy**, including its multiple unique setting.
 *   Safe to remove: placed copies stay; vanilla bonuses and placement rules return after restart. No Harmony patches, vanilla methods.
 
-### Important
+### Good to know
 
-*   Hover over Options menu rows for tool tips (see the 3rd panel).
-*   Note about a building's green bonus text: the info panel always shows the original bonus details, even when this mod reduces or disables them. This is only a display limitation — the actual bonuses are controlled correctly. Check Options → Actions → Status or use the About tab → Status report buttons to verify details.
+* Hover over Options menu rows for tool tips (see the 3rd panel).
+* Note about a building's green bonus text: the info panel always shows the original bonus details, even when this mod reduces or disables them. This is only a display limitation — the actual bonuses are controlled correctly. Check Options → Actions → Status or use the About tab → Status report buttons to verify details.
+* In 1.7 being a Signature building no longer makes it Unique on its own; only buildings the game marked Unique get the one-copy limit.
+* Park district bonuses are not removed by the mod: city bonuses (park pride, tax tolerance, zoo graduation, maintenance, sickness).
+
 
 ## Support and Feedback
 
@@ -108,10 +113,10 @@ tags: unlimited signature buildings
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog>
 - Updated for game version 1.7.0.
-- Fixed: city-wide bonus filter keeps the new 1.7 Park district city bonuses (park pride, tax tolerance, zoo graduation, maintenance, sickness).
-- Fixed: Unique placement follows new 1.7 rules. Allow multiple ON/OFF restores limits correctly.
-- Fixed: Signature nearby neighborhood effects use full strength again, matching 1.7.
-- New: the Status report and Compare buttons write [1.7 Verify] PASS/CHECK lines to the log.
+- Updated: Park district city-wide bonuses new in 1.7 are not removed when this mod filters Signature bonuses.
+- Fixed: "Allow multiple Unique buildings" ON/OFF works correctly with the new 1.7 Unique rules.
+- 1.7 changed how the game decides which buildings get full-strength nearby effects, so the mod now follows the same rule.
+- New: Status panel shows Park district bonuses and a PASS/CHECK result for the city-wide bonus filter.
 </ChangeLog>
 
 <!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme"-->

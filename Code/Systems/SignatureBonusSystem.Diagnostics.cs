@@ -7,7 +7,8 @@
 // ================= </copyright> ======================
 
 // File: Systems/SignatureBonusSystem.Diagnostics.cs
-// One-click diagnostics of Signature city-wide bonus modes.
+// Options entry point and one-click diagnostics of per-category
+// city-wide bonus rules.
 
 namespace UniqueBuildings
 {
@@ -26,51 +27,26 @@ namespace UniqueBuildings
 
     public sealed partial class SignatureBonusSystem
     {
-        public void ApplyFromOptions(SignatureBonusMode value)
+        internal void ApplyRulesFromOptions(BonusRules rules, string reason)
         {
-            SignatureBonusMode mode = NormalizeMode(value);
             if (GameManager.instance?.gameMode.IsGame() != true)
             {
-                ScheduleReconcile(mode, "Options setting changed");
+                ScheduleReconcile(rules, reason);
                 return;
             }
 
             try
             {
-                ReconcileNow(mode, "Options setting changed");
-                m_RequestedMode = mode;
+                // Options pauses simulation; apply immediately.
+                ReconcileNow(rules, reason);
+                m_RequestedRules = rules;
                 m_ReconcileRequested = false;
                 Enabled = false;
             }
             catch (Exception ex)
             {
                 LogUtils.Warn($"{Mod.ModTag} Live bonus update failed: {ex.Message}", ex);
-                ScheduleReconcile(mode, "Retry Options setting change");
-            }
-        }
-
-        public void ApplyAttractivenessFromOptions(SignatureAttractivenessMode value)
-        {
-            SignatureBonusMode selected =
-                Mod.Setting?.SignatureBonuses ?? SignatureBonusMode.FirstCopyOnly;
-            if (GameManager.instance?.gameMode.IsGame() != true)
-            {
-                ScheduleReconcile(selected, "Attractiveness setting changed");
-                return;
-            }
-
-            try
-            {
-                ReconcileNow(selected, "Attractiveness setting changed",
-                    attractivenessOverride: value);
-                m_RequestedMode = selected;
-                m_ReconcileRequested = false;
-                Enabled = false;
-            }
-            catch (Exception ex)
-            {
-                LogUtils.Warn($"{Mod.ModTag} Live attractiveness update failed: {ex.Message}", ex);
-                ScheduleReconcile(selected, "Retry Attractiveness setting change");
+                ScheduleReconcile(rules, "Retry " + reason);
             }
         }
 
@@ -82,11 +58,10 @@ namespace UniqueBuildings
                 return;
             }
 
-            SignatureBonusMode selected = NormalizeMode(
-                Mod.Setting?.SignatureBonuses ?? SignatureBonusMode.FirstCopyOnly);
+            BonusRules selected = BonusRules.FromSettings();
             StringBuilder report = new();
             report.AppendLine("===== CITY-WIDE STATUS (READ ONLY) =====");
-            LogSnapshot(selected, "CURRENT", report);
+            LogSnapshot(selected, "CURRENT", "Your selected rules", report);
             report.AppendLine($"Report did not change any settings or bonuses.");
             World.GetExistingSystemManaged<SignatureCityModifierFilterSystem>()
                 ?.RequestVerification("status report");
@@ -104,42 +79,44 @@ namespace UniqueBuildings
                 return;
             }
 
-            SignatureBonusMode selected = NormalizeMode(
-                Mod.Setting?.SignatureBonuses ?? SignatureBonusMode.FirstCopyOnly);
+            BonusRules selected = BonusRules.FromSettings();
             float2[]? selectedModifiers = null;
             StringBuilder report = new();
             report.AppendLine("===== COMPARE CITY-WIDE BONUS MODES =====");
-            report.AppendLine($"Selected: {ModeLabel(selected)}. Comparing 3 modes, then restoring.");
-            report.AppendLine("The attractiveness comparison below holds the other city-wide bonuses unchanged.");
+            report.AppendLine($"Selected rules: {selected}");
+            report.AppendLine("Tests each mode on ALL categories, then your selected rules, then restores them.");
+            report.AppendLine("Attractiveness keeps your selected setting in the first four tests.");
             try
             {
-                float2[] vanilla = TestMode(SignatureBonusMode.VanillaStacking, report);
-                float2[] first = TestMode(SignatureBonusMode.FirstCopyOnly, report);
-                float2[] none = TestMode(SignatureBonusMode.NoBonuses, report);
-                selectedModifiers = selected switch
-                {
-                    SignatureBonusMode.VanillaStacking => vanilla,
-                    SignatureBonusMode.NoBonuses => none,
-                    _ => first,
-                };
+                float2[] vanilla = TestRules(
+                    BonusRules.Uniform(SignatureBonusMode.VanillaStacking, selected.Attractiveness),
+                    "TEST", "All categories: " + ModeLabel(SignatureBonusMode.VanillaStacking), report);
+                float2[] first = TestRules(
+                    BonusRules.Uniform(SignatureBonusMode.FirstCopyOnly, selected.Attractiveness),
+                    "TEST", "All categories: " + ModeLabel(SignatureBonusMode.FirstCopyOnly), report);
+                float2[] none = TestRules(
+                    BonusRules.Uniform(SignatureBonusMode.NoBonuses, selected.Attractiveness),
+                    "TEST", "All categories: " + ModeLabel(SignatureBonusMode.NoBonuses), report);
+                selectedModifiers = TestRules(selected, "TEST", "Your selected rules", report);
+
                 LogDifference("Vanilla vs First copy", vanilla, first, report);
                 LogDifference("First copy vs No bonuses", first, none, report);
+                LogDifference("Vanilla vs your selected rules", vanilla, selectedModifiers, report);
 
-                // Compare the independent rule with the city's other bonuses
-                // fixed at the selected mode. Saved Options are not changed.
                 report.AppendLine();
                 report.AppendLine("===== CITY-WIDE ATTRACTIVENESS MODES =====");
-                report.AppendLine($"Other city-wide bonuses held at: {ModeLabel(selected)}");
-                float2[] attrVanilla = TestAttractivenessMode(
-                    selected, SignatureAttractivenessMode.VanillaStacking, report);
-                float2[] attrFirst = TestAttractivenessMode(
-                    selected, SignatureAttractivenessMode.FirstCopyOnly, report);
-                float2[] attrNone = TestAttractivenessMode(
-                    selected, SignatureAttractivenessMode.NoBonuses, report);
-                LogDifference("Attractiveness Vanilla vs First copy",
-                    attrVanilla, attrFirst, report);
-                LogDifference("Attractiveness First copy vs No bonus",
-                    attrFirst, attrNone, report);
+                report.AppendLine("Other city-wide bonuses held at your selected rules.");
+                float2[] attrVanilla = TestRules(
+                    selected.WithAttractiveness(SignatureAttractivenessMode.VanillaStacking),
+                    "TEST ATTR", AttrLabel(SignatureAttractivenessMode.VanillaStacking), report);
+                float2[] attrFirst = TestRules(
+                    selected.WithAttractiveness(SignatureAttractivenessMode.FirstCopyOnly),
+                    "TEST ATTR", AttrLabel(SignatureAttractivenessMode.FirstCopyOnly), report);
+                float2[] attrNone = TestRules(
+                    selected.WithAttractiveness(SignatureAttractivenessMode.NoBonuses),
+                    "TEST ATTR", AttrLabel(SignatureAttractivenessMode.NoBonuses), report);
+                LogDifference("Attractiveness Vanilla vs First copy", attrVanilla, attrFirst, report);
+                LogDifference("Attractiveness First copy vs No bonus", attrFirst, attrNone, report);
                 report.AppendLine("===== END ATTRACTIVENESS COMPARISON =====");
             }
             catch (Exception ex)
@@ -151,16 +128,17 @@ namespace UniqueBuildings
                 try
                 {
                     report.AppendLine();
-                    ReconcileNow(selected, "bonus report: restore selected mode", logResult: false);
-                    float2[] restoredModifiers = LogSnapshot(selected, "RESTORED", report);
+                    ReconcileNow(selected, "bonus report: restore selected rules", logResult: false);
+                    float2[] restoredModifiers =
+                        LogSnapshot(selected, "RESTORED", "Your selected rules", report);
                     if (selectedModifiers != null)
                     {
                         report.AppendLine($"  Restoration check: " +
                             (Different(selectedModifiers, restoredModifiers)
-                                ? "CHECK - city modifiers differ from selected mode."
-                                : "PASS - selected mode and city modifiers restored."));
+                                ? "CHECK - city modifiers differ from selected rules."
+                                : "PASS - selected rules and city modifiers restored."));
                     }
-                    m_RequestedMode = selected;
+                    m_RequestedRules = selected;
                     m_ReconcileRequested = false;
                     Enabled = false;
                 }
@@ -174,169 +152,156 @@ namespace UniqueBuildings
             }
         }
 
-        private float2[] TestMode(SignatureBonusMode mode, StringBuilder report)
+        private float2[] TestRules(BonusRules rules, string phase, string title, StringBuilder report)
         {
             report.AppendLine();
-            ReconcileNow(mode, "bonus report test", logResult: false);
-            return LogSnapshot(mode, "TEST", report);
+            ReconcileNow(rules, "bonus report test", logResult: false);
+            return LogSnapshot(rules, phase, title, report);
         }
 
-        private float2[] TestAttractivenessMode(
-            SignatureBonusMode cityMode,
-            SignatureAttractivenessMode attractivenessMode,
-            StringBuilder report)
+        private sealed class PrefabStats
         {
-            report.AppendLine();
-            ReconcileNow(cityMode, "attractiveness report test",
-                logResult: false, attractivenessOverride: attractivenessMode);
-            return LogSnapshot(cityMode, "TEST ATTR", report, attractivenessMode);
+            public UniqueBonusCategory Category;
+            public bool IsSignature;
+            public bool NoZone;
+            public int Placed;
+            public int Providers;
+            public int Active;
+            public int CityTagged;
+            public int AttrTagged;
+        }
+
+        private sealed class CategoryStats
+        {
+            public int Types;
+            public int Placed;
+            public int Providers;
+            public int Active;
+            public bool RulePass = true;
+            public bool AttrPass = true;
+            public int AttrTagged;
         }
 
         private float2[] LogSnapshot(
-            SignatureBonusMode mode,
+            BonusRules rules,
             string phase,
-            StringBuilder report,
-            SignatureAttractivenessMode? attractivenessOverride = null)
+            string title,
+            StringBuilder report)
         {
-            using NativeArray<Entity> signatures =
-                m_SignatureQuery.ToEntityArray(Allocator.Temp);
-            Dictionary<Entity, int[]> byPrefab = new();
-            int providers = 0;
-            int active = 0;
+            List<Entity> eligible = GetBonusEligibleBuildings();
+            Dictionary<Entity, PrefabStats> byPrefab = new();
             int local = 0;
-            int attractiveness = 0;
-            int tagged = 0;
-            int attractivenessTagged = 0;
+            int attractivenessProviders = 0;
 
-            foreach (Entity entity in signatures)
+            foreach (Entity entity in eligible)
             {
+                if (!EntityManager.Exists(entity) || !EntityManager.HasComponent<PrefabRef>(entity))
+                    continue;
+
                 Entity prefab = EntityManager.GetComponentData<PrefabRef>(entity).m_Prefab;
-                if (!byPrefab.TryGetValue(prefab, out int[]? counts))
-                    byPrefab.Add(prefab, counts = new int[3]);
-                counts[0]++;
-                bool suppressed = EntityManager.HasComponent<SignatureBonusSuppressed>(entity);
-                if (suppressed) tagged++;
+                if (!byPrefab.TryGetValue(prefab, out PrefabStats? stats))
+                {
+                    stats = new PrefabStats
+                    {
+                        Category = GetBonusCategory(entity, prefab),
+                        IsSignature = EntityManager.HasComponent<Signature>(entity),
+                        NoZone = IsSignatureWithoutZone(entity, prefab),
+                    };
+                    byPrefab.Add(prefab, stats);
+                }
+
+                stats.Placed++;
+                bool cityTag = EntityManager.HasComponent<SignatureBonusSuppressed>(entity);
+                if (cityTag)
+                    stats.CityTagged++;
                 if (EntityManager.HasComponent<SignatureAttractivenessSuppressed>(entity))
-                    attractivenessTagged++;
-                if (EntityManager.HasComponent<LocalEffectProvider>(entity)) local++;
-                if (EntityManager.HasComponent<AttractivenessProvider>(entity)) attractiveness++;
-                if (!EntityManager.HasComponent<CityEffectProvider>(entity)) continue;
-                providers++;
-                counts[1]++;
-                if (!suppressed) { active++; counts[2]++; }
-            }
+                    stats.AttrTagged++;
 
-            // Non-Signature Unique service buildings have their own bonus
-            // providers. Report them separately from Signature statistics.
-            List<Entity> otherUniques = GetNonSignatureUniqueCityProviders();
-            Dictionary<Entity, int[]> otherByPrefab = new();
-            int otherActive = 0;
-            int otherTagged = 0;
-            foreach (Entity entity in otherUniques)
-            {
-                Entity prefab = EntityManager.GetComponentData<PrefabRef>(entity).m_Prefab;
-                if (!otherByPrefab.TryGetValue(prefab, out int[]? counts))
-                    otherByPrefab.Add(prefab, counts = new int[2]);
-                counts[0]++;
-                bool suppressed = EntityManager.HasComponent<SignatureBonusSuppressed>(entity);
-                if (suppressed)
-                    otherTagged++;
-                else
+                if (stats.IsSignature)
                 {
-                    otherActive++;
-                    counts[1]++;
+                    if (EntityManager.HasComponent<LocalEffectProvider>(entity)) local++;
+                    if (EntityManager.HasComponent<AttractivenessProvider>(entity)) attractivenessProviders++;
                 }
+
+                if (!EntityManager.HasComponent<CityEffectProvider>(entity))
+                    continue;
+
+                stats.Providers++;
+                if (!cityTag)
+                    stats.Active++;
             }
 
-            int extraCopies = signatures.Length - byPrefab.Count;
-            bool oneCityProviderPerType = true;
-            foreach (int[] counts in byPrefab.Values)
+            Dictionary<UniqueBonusCategory, CategoryStats> byCategory = new();
+            foreach (UniqueBonusCategory category in BonusRules.AllCategories)
+                byCategory[category] = new CategoryStats();
+
+            bool independent = AttractivenessIndependent;
+            int noZoneTypes = 0;
+            foreach (PrefabStats stats in byPrefab.Values)
             {
-                if (counts[2] > 1)
-                    oneCityProviderPerType = false;
+                CategoryStats c = byCategory[stats.Category];
+                c.Types++;
+                c.Placed += stats.Placed;
+                c.Providers += stats.Providers;
+                c.Active += stats.Active;
+                c.AttrTagged += stats.AttrTagged;
+                if (stats.NoZone)
+                    noZoneTypes++;
+
+                if (stats.CityTagged != ExpectedTagged(rules.CityMode(stats.Category), stats.Placed))
+                    c.RulePass = false;
+
+                int expectedAttr = independent
+                    ? ExpectedTagged(rules.AttractivenessMode(stats.Category), stats.Placed)
+                    : 0;
+                if (stats.AttrTagged != expectedAttr)
+                    c.AttrPass = false;
             }
 
-            bool correct = mode switch
+            bool allPass = true;
+            bool attrPass = true;
+            report.AppendLine($"  {phase}: {title}");
+            foreach (UniqueBonusCategory category in BonusRules.AllCategories)
             {
-                SignatureBonusMode.VanillaStacking =>
-                    tagged == 0 && active == providers,
-                SignatureBonusMode.FirstCopyOnly =>
-                    tagged == extraCopies && oneCityProviderPerType,
-                SignatureBonusMode.NoBonuses =>
-                    tagged == signatures.Length && active == 0,
-                _ => false,
-            };
+                CategoryStats c = byCategory[category];
+                allPass &= c.RulePass;
+                attrPass &= c.AttrPass;
 
-            SignatureBonusMode attractivenessMode =
-                GetEffectiveAttractivenessMode(mode, attractivenessOverride);
-            bool sameAttractivenessRule = attractivenessMode == mode;
-            bool attractivenessCorrect = sameAttractivenessRule
-                ? attractivenessTagged == 0
-                : attractivenessMode switch
+                string label = CategoryLabel(category);
+                string mode = ModeLabel(rules.CityMode(category));
+                if (c.Placed == 0)
                 {
-                    SignatureBonusMode.VanillaStacking => attractivenessTagged == 0,
-                    SignatureBonusMode.FirstCopyOnly => attractivenessTagged == extraCopies,
-                    SignatureBonusMode.NoBonuses => attractivenessTagged == signatures.Length,
-                    _ => false,
-                };
-            SignatureBonusMode displayedMode =
-                phase == "TEST ATTR" ? attractivenessMode : mode;
-            report.AppendLine($"  {phase}: {ModeLabel(displayedMode)}");
-            report.AppendLine($"    Buildings: {signatures.Length} placed | " +
-                $"{byPrefab.Count} types | {extraCopies} extra copies");
-            report.AppendLine($"    City-wide providers: {active} active / {providers} total | " +
-                $"{providers - active} blocked");
-            report.AppendLine($"    Rule check: {(correct ? "PASS" : "CHECK")} " +
-                $"({tagged} buildings tagged for bonus suppression)");
+                    report.AppendLine($"    {label}: {mode} | none placed");
+                    continue;
+                }
 
-            if (otherUniques.Count > 0)
-            {
-                bool otherCorrect = mode switch
-                {
-                    SignatureBonusMode.VanillaStacking => otherTagged == 0,
-                    SignatureBonusMode.FirstCopyOnly =>
-                        otherActive == otherByPrefab.Count,
-                    SignatureBonusMode.NoBonuses =>
-                        otherActive == 0 && otherTagged == otherUniques.Count,
-                    _ => false,
-                };
-
-                report.AppendLine(
-                    $"    Other Unique city-wide providers: {otherActive}/{otherUniques.Count} active | " +
-                    $"{otherByPrefab.Count} types | Rule check: {(otherCorrect ? "PASS" : "CHECK")}");
+                report.AppendLine($"    {label}: {mode} | " +
+                    $"{c.Placed} placed, {c.Types} types, {c.Placed - c.Types} extra | " +
+                    $"city-wide providers {c.Active}/{c.Providers} active | " +
+                    $"Rule check: {(c.RulePass ? "PASS" : "CHECK")}");
             }
-            report.AppendLine($"    City-wide Attractiveness: {ModeLabel(attractivenessMode)} | " +
-                $"Rule check: {(attractivenessCorrect ? "PASS" : "CHECK")} " +
-                (sameAttractivenessRule
-                    ? " (uses city-wide suppression tags)"
-                    : $" ({attractivenessTagged} tagged)"));
-            if (phase == "CURRENT")
-                report.AppendLine($"    Nearby providers: {local} | " +
-                    $"Building attractiveness providers (untouched): {attractiveness}");
 
-            // Show the duplicate list once, not again for every test mode.
+            report.AppendLine($"    City-wide Attractiveness: {AttrLabel(rules.Attractiveness)} | " +
+                $"Rule check: {(attrPass ? "PASS" : "CHECK")} " +
+                (independent ? "(own tags)" : "(uses city-wide tags)"));
+            report.AppendLine($"    Rule check (all categories): {(allPass && attrPass ? "PASS" : "CHECK")}");
+
+            if (noZoneTypes > 0)
+            {
+                report.AppendLine($"    Signature types without zone data (counted as Other Unique): {noZoneTypes}");
+            }
+
             if (phase == "CURRENT")
             {
+                report.AppendLine($"    Signature nearby providers: {local} | " +
+                    $"Building attractiveness providers (untouched): {attractivenessProviders}");
+
+                // Show duplicates once, not again for every test.
                 PrefabSystem? prefabs = World.GetExistingSystemManaged<PrefabSystem>();
-                foreach (KeyValuePair<Entity, int[]> pair in otherByPrefab)
+                foreach (KeyValuePair<Entity, PrefabStats> pair in byPrefab)
                 {
-                    int[] counts = pair.Value;
-                    if (counts[0] < 2)
-                        continue;
-
-                    string name = $"Prefab {pair.Key.Index}:{pair.Key.Version}";
-                    if (prefabs != null &&
-                        prefabs.TryGetPrefab<PrefabBase>(pair.Key, out PrefabBase prefab))
-                        name = prefab.name;
-
-                    report.AppendLine(
-                        $"    Other Unique duplicate {name}: {counts[1]}/{counts[0]} city-wide providers active");
-                }
-
-                foreach (KeyValuePair<Entity, int[]> pair in byPrefab)
-                {
-                    int[] counts = pair.Value;
-                    if (counts[0] < 2)
+                    PrefabStats stats = pair.Value;
+                    if (stats.Placed < 2)
                         continue;
 
                     string name = $"Prefab {pair.Key.Index}:{pair.Key.Version}";
@@ -346,8 +311,8 @@ namespace UniqueBuildings
                         name = prefab.name;
                     }
 
-                    report.AppendLine($"    Duplicate {name}: " +
-                        $"{counts[0]} placed | {counts[2]}/{counts[1]} city-wide providers active");
+                    report.AppendLine($"    Duplicate {name} [{CategoryLabel(stats.Category)}]: " +
+                        $"{stats.Placed} placed | {stats.Active}/{stats.Providers} city-wide providers active");
                 }
             }
 
@@ -355,7 +320,7 @@ namespace UniqueBuildings
             using NativeArray<Entity> cities = cityQuery.ToEntityArray(Allocator.Temp);
             if (cities.Length != 1 || !EntityManager.HasBuffer<CityModifier>(cities[0]))
             {
-                LogUtils.Warn($"{Mod.ModTag} [{phase} {mode}] No city modifier buffer available.");
+                LogUtils.Warn($"{Mod.ModTag} [{phase}] No city modifier buffer available.");
                 return Array.Empty<float2>();
             }
 
@@ -382,6 +347,28 @@ namespace UniqueBuildings
             return result;
         }
 
+        private static int ExpectedTagged(SignatureBonusMode mode, int placed)
+        {
+            return mode switch
+            {
+                SignatureBonusMode.VanillaStacking => 0,
+                SignatureBonusMode.NoBonuses => placed,
+                _ => Math.Max(0, placed - 1),
+            };
+        }
+
+        private static string CategoryLabel(UniqueBonusCategory category)
+        {
+            return category switch
+            {
+                UniqueBonusCategory.Residential => "Residential Signature",
+                UniqueBonusCategory.Commercial => "Commercial Signature",
+                UniqueBonusCategory.Industrial => "Industrial Signature",
+                UniqueBonusCategory.Office => "Office Signature",
+                _ => "Other Unique",
+            };
+        }
+
         private static string ModeLabel(SignatureBonusMode mode)
         {
             return mode switch
@@ -389,6 +376,18 @@ namespace UniqueBuildings
                 SignatureBonusMode.VanillaStacking => "Vanilla stacking",
                 SignatureBonusMode.FirstCopyOnly => "First copy only",
                 SignatureBonusMode.NoBonuses => "No city-wide bonuses",
+                _ => mode.ToString(),
+            };
+        }
+
+        private static string AttrLabel(SignatureAttractivenessMode mode)
+        {
+            return mode switch
+            {
+                SignatureAttractivenessMode.FollowCityWide => "Follow each category's rule",
+                SignatureAttractivenessMode.VanillaStacking => "Vanilla stacking",
+                SignatureAttractivenessMode.FirstCopyOnly => "First copy only",
+                SignatureAttractivenessMode.NoBonuses => "No attractiveness bonus",
                 _ => mode.ToString(),
             };
         }

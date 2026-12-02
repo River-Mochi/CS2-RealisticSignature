@@ -115,13 +115,10 @@ namespace UniqueBuildings
 
         protected override void OnUpdate()
         {
-            SignatureBonusMode mode =
-                Mod.Setting?.SignatureBonuses ??
-                SignatureBonusMode.VanillaStacking;
+            BonusRules rules = BonusRules.FromSettings();
 
-            if (mode == SignatureBonusMode.VanillaStacking &&
-                SignatureBonusSystem.GetEffectiveAttractivenessMode(mode) ==
-                    SignatureBonusMode.VanillaStacking)
+            // Nothing filtered in any category: no tags to maintain.
+            if (rules.AllVanilla)
                 return;
 
             bool changed =
@@ -138,7 +135,7 @@ namespace UniqueBuildings
                     SignatureBonusSystem>();
 
             bonusSystem?.ScheduleReconcile(
-                mode,
+                rules,
                 "Unique bonus provider changed");
         }
 

@@ -74,10 +74,39 @@ namespace UniqueBuildings
         // Signature Bonuses
         // --------------------
 
-        [SettingsUIDropdown(typeof(UniqueBldgSettings), nameof(GetSignatureBonusDropdownItems))]
-        [SettingsUISetter(typeof(UniqueBldgSettings), nameof(SetSignatureBonuses))]
-        [SettingsUISection(ActionsTab, BonusGroup)]
+        // Legacy single rule (v0.8 and older). Hidden; only read once to
+        // migrate into the per-category rules below.
+        [SettingsUIHidden]
         public SignatureBonusMode SignatureBonuses { get; set; }
+
+        // 0 = not migrated yet, 1 = per-category bonus rules.
+        [SettingsUIHidden]
+        public int SettingsVersion { get; set; }
+
+        [SettingsUIDropdown(typeof(UniqueBldgSettings), nameof(GetSignatureBonusDropdownItems))]
+        [SettingsUISetter(typeof(UniqueBldgSettings), nameof(SetResidentialSignatureBonuses))]
+        [SettingsUISection(ActionsTab, BonusGroup)]
+        public SignatureBonusMode ResidentialSignatureBonuses { get; set; }
+
+        [SettingsUIDropdown(typeof(UniqueBldgSettings), nameof(GetSignatureBonusDropdownItems))]
+        [SettingsUISetter(typeof(UniqueBldgSettings), nameof(SetCommercialSignatureBonuses))]
+        [SettingsUISection(ActionsTab, BonusGroup)]
+        public SignatureBonusMode CommercialSignatureBonuses { get; set; }
+
+        [SettingsUIDropdown(typeof(UniqueBldgSettings), nameof(GetSignatureBonusDropdownItems))]
+        [SettingsUISetter(typeof(UniqueBldgSettings), nameof(SetIndustrialSignatureBonuses))]
+        [SettingsUISection(ActionsTab, BonusGroup)]
+        public SignatureBonusMode IndustrialSignatureBonuses { get; set; }
+
+        [SettingsUIDropdown(typeof(UniqueBldgSettings), nameof(GetSignatureBonusDropdownItems))]
+        [SettingsUISetter(typeof(UniqueBldgSettings), nameof(SetOfficeSignatureBonuses))]
+        [SettingsUISection(ActionsTab, BonusGroup)]
+        public SignatureBonusMode OfficeSignatureBonuses { get; set; }
+
+        [SettingsUIDropdown(typeof(UniqueBldgSettings), nameof(GetSignatureBonusDropdownItems))]
+        [SettingsUISetter(typeof(UniqueBldgSettings), nameof(SetOtherUniqueBonuses))]
+        [SettingsUISection(ActionsTab, BonusGroup)]
+        public SignatureBonusMode OtherUniqueBonuses { get; set; }
 
         [SettingsUIDropdown(typeof(UniqueBldgSettings), nameof(GetAttractivenessDropdownItems))]
         [SettingsUISetter(typeof(UniqueBldgSettings), nameof(SetAttractivenessBonuses))]
@@ -378,6 +407,12 @@ namespace UniqueBuildings
         public override void SetDefaults()
         {
             SignatureBonuses = SignatureBonusMode.FirstCopyOnly;
+            SettingsVersion = 0;
+            ResidentialSignatureBonuses = SignatureBonusMode.FirstCopyOnly;
+            CommercialSignatureBonuses = SignatureBonusMode.FirstCopyOnly;
+            IndustrialSignatureBonuses = SignatureBonusMode.FirstCopyOnly;
+            OfficeSignatureBonuses = SignatureBonusMode.FirstCopyOnly;
+            OtherUniqueBonuses = SignatureBonusMode.FirstCopyOnly;
             AttractivenessBonuses = SignatureAttractivenessMode.FirstCopyOnly;
             NearbySignatureEffects = NearbySignatureMode.Vanilla;
             UnlockSignatureRequirements = false;
@@ -386,16 +421,55 @@ namespace UniqueBuildings
             PreventAutomaticSignatureInfoviews = true;
         }
 
-        private void SetSignatureBonuses(int value)
+        /// <summary>
+        /// One-time copy of the old single city-wide rule into every
+        /// category, so players keep their previous choice. Call after load.
+        /// </summary>
+        public bool MigrateLegacySettings()
         {
-            GetSignatureBonusSystem()?.ApplyFromOptions(
-                (SignatureBonusMode)value);
+            if (SettingsVersion >= 1)
+                return false;
+
+            SignatureBonusMode legacy = BonusRules.Normalize(SignatureBonuses);
+            ResidentialSignatureBonuses = legacy;
+            CommercialSignatureBonuses = legacy;
+            IndustrialSignatureBonuses = legacy;
+            OfficeSignatureBonuses = legacy;
+            OtherUniqueBonuses = legacy;
+            SettingsVersion = 1;
+            return true;
+        }
+
+        private void SetResidentialSignatureBonuses(int value) =>
+            ApplyCategoryRule(UniqueBonusCategory.Residential, value);
+
+        private void SetCommercialSignatureBonuses(int value) =>
+            ApplyCategoryRule(UniqueBonusCategory.Commercial, value);
+
+        private void SetIndustrialSignatureBonuses(int value) =>
+            ApplyCategoryRule(UniqueBonusCategory.Industrial, value);
+
+        private void SetOfficeSignatureBonuses(int value) =>
+            ApplyCategoryRule(UniqueBonusCategory.Office, value);
+
+        private void SetOtherUniqueBonuses(int value) =>
+            ApplyCategoryRule(UniqueBonusCategory.OtherUnique, value);
+
+        private static void ApplyCategoryRule(UniqueBonusCategory category, int value)
+        {
+            // The setter may run before the property is stored, so pass the
+            // new value explicitly on top of the saved rules.
+            GetSignatureBonusSystem()?.ApplyRulesFromOptions(
+                BonusRules.FromSettings().With(category, (SignatureBonusMode)value),
+                $"{category} setting changed");
         }
 
         private void SetAttractivenessBonuses(int value)
         {
-            GetSignatureBonusSystem()?.ApplyAttractivenessFromOptions(
-                (SignatureAttractivenessMode)value);
+            GetSignatureBonusSystem()?.ApplyRulesFromOptions(
+                BonusRules.FromSettings().WithAttractiveness(
+                    (SignatureAttractivenessMode)value),
+                "Attractiveness setting changed");
         }
 
         private void SetNearbySignatureEffects(int value)
