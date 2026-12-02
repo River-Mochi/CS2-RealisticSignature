@@ -26,20 +26,20 @@ namespace UniqueBuildings
             "シグネチャー建築物のボーナス", // 3
             "シグネチャー建築物の解放", // 4
             "配置", // 5
-            "状態", // 6
+            "現在の都市", // 6
             "情報", // 7
             "デバッグ / ログ", // 8
 
             // Signature Bonuses
             "ユニーク施設の都市全体ボーナス", // 9
-            "<最初の1棟のみ> **(初期設定)** = ユニーク施設の種類ごとに都市全体ボーナスを1棟分だけ適用。\n<都市全体ボーナスなし> = 一般ボーナスを無効化。魅力度は別設定です。\n<標準の重複適用> = すべての棟が効果を発揮。\n**緑色のボーナス説明** は効果を抑制しても元の内容のまま表示されます。\n結果は **アクション > ステータス** またはログで確認できます。", // 10
+            "<最初の1棟のみ> **(初期設定)** = ユニーク施設またはシグネチャー建築物の種類ごとに都市全体ボーナスを1棟分適用。\n<都市全体ボーナスなし> = これらの一般的な都市全体ボーナスを無効化。魅力度は別設定。\n<標準の重複適用> = 配置したすべての棟が効果を発揮。\n**緑色のボーナス説明** は効果を抑制しても元の建物の内容を表示します。\n件数は **状態** タブ、実際の都市補正値は **詳細 > 状態レポートをログに出力** で確認できます。", // 10
             "最初の1棟のみ", // 11
             "都市全体ボーナスなし", // 12
             "標準の重複適用", // 13
 
             // Independent city-wide Attractiveness
             "都市全体の魅力度", // 14
-            "<最初の1棟のみ> **(初期設定)** = 対象となるユニーク施設の種類ごとに魅力度ボーナスを1棟分だけ適用。\n<バニラの重複加算> = すべての棟が適用。\n<魅力度ボーナスなし> = 都市全体への加算を無効化。\n<都市全体の設定に従う> = 上のルールを使用。\n**魅力度は観光客を呼び込みます。** 建物そのものの魅力度は変わりません。\n**緑色の説明文** は固定表示です。", // 15
+            "ゾーンに関係なく、**すべて**のユニーク施設とシグネチャー建築物の都市全体の魅力度に適用するルール。\n<最初の1棟のみ> **(初期設定)** = 対象の種類ごとに都市全体の魅力度ボーナスを1棟分適用。\n<バニラの重複加算> = すべての棟が都市全体の魅力度に加算。\n<魅力度ボーナスなし> = 対象の建物からの都市全体の魅力度加算を無効化。\n**魅力度は観光客を呼び込みます。** 建物自体の魅力度は変わりません。\n**緑色のボーナス説明** は効果を抑制しても表示されます。", // 15
             "都市全体の設定に従う", // 16
             "最初の1棟のみ", // 17
             "バニラの重複加算", // 18
@@ -70,11 +70,11 @@ namespace UniqueBuildings
             "シグネチャー建築物", // 35
             "**配置数** = シグネチャー建物の総数。\n**種類** = 異なる建物タイプ。\n<追加コピー> = 各種類の2棟目以降。\n都市全体ボーナスのない建物も含みます。", // 36
             "シグネチャー施設の都市全体ボーナス", // 37
-            "**有効 / 合計** = 一般ボーナスの規則で数える提供元 / 全提供元。\n<無効> = 一般規則で除外した提供元で、追加建物すべてではありません。\n**魅力度は独立**しており、一般ボーナスが無効でも魅力度が有効な場合があります。\n周辺効果は別です。", // 38
+            "**有効 / 合計** = グループのルールで数えるシグネチャーの都市全体ボーナス提供元 / 都市内の全提供元。\n<無効> = グループのルールで除外された提供元。追加建物の総数ではありません。\n**魅力度は独立：** 無効な提供元も魅力度ルールが許せば加算されます。\n周辺効果と建物自体の魅力度は別です。", // 38
 
             // Other Unique city-wide bonuses
             "その他のユニーク施設の都市全体ボーナス", // 39
-            "市役所など、シグネチャー以外のユニーク施設が持つ都市全体ボーナスです。\n有効 / 合計 = 適用中 / 存在するボーナス提供元。無効 = 設定により除外された数。通常の公共施設は含みません。", // 40
+            "市役所など、シグネチャー以外のユニーク施設の都市全体ボーナス。\n**有効 / 合計** = グループのルールで数える提供元 / 全提供元。\n<無効> = ルールで除外された提供元。通常の非ユニーク施設は含みません。", // 40
 
             // Redundant mods
             "重複するMODを検出", // 41
@@ -105,32 +105,30 @@ namespace UniqueBuildings
             "ログを開く", // 62
             "MODのログファイルを開きます。ない場合はログフォルダーを開きます。", // 63
 
-            // ---- NEW IN v0.9.0: still English, translate these ----
-            // Copy the wording from LocaleEN.cs. Keep **bold**, <angle>,
-            // \n line breaks and {0}/{1} placeholders exactly as they are.
-            "Status", // 64
-            "Other Unique Buildings", // 65
-            "Residential city-wide", // 66
-            "City-wide bonuses from **Residential** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Residential Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 67
-            "Commercial city-wide", // 68
-            "City-wide bonuses from **Commercial** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Commercial Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 69
-            "Industrial city-wide", // 70
-            "City-wide bonuses from **Industrial** Signature buildings. Office Signatures have their own rule below.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Industrial Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 71
-            "Office city-wide", // 72
-            "City-wide bonuses from **Office** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Office Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 73
-            "Other Unique city-wide", // 74
-            "City-wide bonuses from Unique buildings that are **not** zoned Signatures.\nIncludes buildings like city hall, city banks, and unique administration buildings.\n<First copy only> **(default)** = one city-wide bonus per building type.\n<No city-wide bonuses> = none from these buildings.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus. Extra copies need <Allow multiple copies>.\nOrdinary services that are not Unique buildings are never changed.", // 75
-            "City-wide Attractiveness", // 76
-            "<First copy only> = one city-wide Attractiveness bonus per eligible Unique or Signature type.\n<Vanilla stacking> = every copy contributes.\n<No attractiveness bonus> = eligible Unique and Signature contributions disabled.\n**Shows the selected rule, not a bonus number.**\nFor actual city modifier values, use **About > Status report to log**. Green building descriptions stay unchanged.", // 77
-            "Park district city bonus", // 78
-            "City-wide bonuses from Park districts (new in 1.7). This mod <does not reduce them>.\nThey need a Park district policy that grants the bonus plus matching park buildings in that district:\n**Zoo graduation** = zoos (college/university), **Maintenance** = amusement buildings, **Sickness** = nature reserves, **Tax tolerance** = city parks, **Park pride** = levelled park types.\nValues are vanilla, including the game's caps.", // 79
-            "City-wide bonus check", // 80
-            "Result of the last automatic check, comparing the game's own city-wide bonus result with this mod's result.\n**PASS** = only blocked copies lost their bonuses; Park district bonuses and everything else match the game.\n**CHECK** = something differs; send the log.\nThe check runs after loading a city, after changing a bonus setting, and after **About > Status report to log**. It needs the game unpaused for a few seconds.", // 81
-            "{0} Park districts | no city-wide park bonus yet", // 82
-            "{0} Park districts | Park pride {1} | Tax tolerance {2} | Zoo graduation {3}/{4} | Maintenance {5} | Sickness {6}", // 83
-            "Not run yet – unpause the game for a few seconds", // 84
+            // ---- New in v0.9.0 ----
+            "状態", // 64
+            "その他のユニーク施設", // 65
+            "住宅・都市全体", // 66
+            "**住宅**シグネチャー建築物の都市全体ボーナス。建物のゾーンでルールが決まります。\n<最初の1棟のみ> **(初期設定)** = シグネチャーの種類ごとに1棟分。\n<都市全体ボーナスなし> = 住宅シグネチャーのボーナスなし。\n<標準の重複適用> = 配置したすべての棟が加算。\n**緑色のボーナス説明** は効果を抑制しても表示されます。", // 67
+            "商業・都市全体", // 68
+            "**商業**シグネチャー建築物の都市全体ボーナス。建物のゾーンでルールが決まります。\n<最初の1棟のみ> **(初期設定)** = シグネチャーの種類ごとに1棟分。\n<都市全体ボーナスなし> = 商業シグネチャーのボーナスなし。\n<標準の重複適用> = 配置したすべての棟が加算。\n**緑色のボーナス説明** は効果を抑制しても表示されます。", // 69
+            "産業・都市全体", // 70
+            "**産業**シグネチャー建築物の都市全体ボーナス。オフィスは下の別ルールを使用します。\n<最初の1棟のみ> **(初期設定)** = シグネチャーの種類ごとに1棟分。\n<都市全体ボーナスなし> = 産業シグネチャーのボーナスなし。\n<標準の重複適用> = 配置したすべての棟が加算。\n**緑色のボーナス説明** は効果を抑制しても表示されます。", // 71
+            "オフィス・都市全体", // 72
+            "**オフィス**シグネチャー建築物の都市全体ボーナス。建物のゾーンでルールが決まります。\n<最初の1棟のみ> **(初期設定)** = シグネチャーの種類ごとに1棟分。\n<都市全体ボーナスなし> = オフィスシグネチャーのボーナスなし。\n<標準の重複適用> = 配置したすべての棟が加算。\n**緑色のボーナス説明** は効果を抑制しても表示されます。", // 73
+            "その他ユニーク・都市全体", // 74
+            "ゾーン付きシグネチャー建築物**以外**のユニーク施設の都市全体ボーナス。\n市役所、市の銀行、ユニークな行政施設などが対象。\n<最初の1棟のみ> **(初期設定)** = 建物の種類ごとに1棟分。\n<都市全体ボーナスなし> = 対象施設からのボーナスなし。\n<標準の重複適用> = すべての棟が加算。追加配置には <複数の配置を許可> が必要です。\n通常の非ユニーク公共施設は変更されません。", // 75
+            "都市全体の魅力度", // 76
+            "<最初の1棟のみ> = 対象のユニーク施設・シグネチャーの種類ごとに都市全体の魅力度を1棟分加算。\n<バニラの重複加算> = すべての棟が加算。\n<魅力度ボーナスなし> = 対象建物からの加算を無効化。\n**選択中のルールを表示します。ボーナス値ではありません。**\n実際の都市補正値は **詳細 > 状態レポートをログに出力** で確認。緑色の建物説明は変わりません。", // 77
+            "公園地区の都市ボーナス", // 78
+            "公園地区の都市全体ボーナス（1.7で追加）。このMODは<減少させません>。\nボーナスを付与する公園地区の政策と、地区内の対応する公園施設が必要です：\n**動物園の卒業率** = 動物園（カレッジ/大学）、**維持管理** = 遊園地、**疾病** = 自然保護区、**税への許容度** = 都市公園、**公園への誇り** = レベルの上がった公園タイプ。\n上限も含め、ゲーム標準の値です。", // 79
+            "都市全体ボーナス確認", // 80
+            "ゲーム本来の都市全体ボーナスとMODの結果を比較した直近の自動チェック。\n**PASS** = 無効化した棟だけがボーナスを失い、公園地区のボーナスなどはゲームと一致。\n**CHECK** = 差異あり。ログを送ってください。\n都市読み込み後、ボーナス設定変更後、**詳細 > 状態レポートをログに出力** の実行後に確認します。一時停止を解除して数秒待ってください。", // 81
+            "公園地区 {0} | 都市ボーナスなし", // 82
+            "公園地区 {0} | 誇り {1} | 税許容度 {2} | 動物園卒業率 {3}/{4} | 維持管理 {5} | 疾病 {6}", // 83
+            "未確認 – 一時停止を解除して数秒待つ", // 84
             "PASS | {0} | {1}", // 85
-            "CHECK – see log | {0} | {1}", // 86
+            "CHECK – ログ確認 | {0} | {1}", // 86
         };
 
         public LocaleJA(UniqueBldgSettings setting)

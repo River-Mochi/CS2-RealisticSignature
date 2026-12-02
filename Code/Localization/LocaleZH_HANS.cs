@@ -26,20 +26,20 @@ namespace UniqueBuildings
             "标志性建筑加成", // 3
             "解锁标志性建筑", // 4
             "放置", // 5
-            "状态", // 6
+            "当前城市", // 6
             "信息", // 7
             "调试 / 日志", // 8
 
             // Signature Bonuses
             "独特建筑的全市加成", // 9
-            "<仅首栋生效> **（默认）** = 每种独特或标志性建筑只计算一栋的全市加成。\n<无全城加成> = 关闭一般加成；城市吸引力可单独设置。\n<原版叠加> = 每栋建筑都提供加成。\n**建筑面板中的绿色加成文字** 始终显示原版说明，即使实际效果已被屏蔽。\n可到 **操作 > 状态** 或日志报告查看。", // 10
+            "<仅首栋生效> **（默认）** = 每种独特或标志性建筑只计算一栋的全市加成。\n<无全城加成> = 关闭这些建筑的一般全市加成。吸引力单独设置。\n<原版叠加> = 每栋已放置建筑均提供加成。\n**绿色加成文字** 始终显示建筑的原版说明，即使加成已被屏蔽。\n数量见 **状态** 标签页，实际城市修正值见 **关于 > 将状态报告写入日志**。", // 10
             "仅首栋生效", // 11
             "无全城加成", // 12
             "原版叠加", // 13
 
             // Independent city-wide Attractiveness
-            "全市吸引力", // 14
-            "<仅首栋生效> **（默认）** = 每种符合条件的独特或标志性建筑只计算一栋的全市吸引力加成。\n<原版叠加> = 每栋都生效。\n<无吸引力加成> = 关闭这些全市加成。\n<跟随全市设置> = 使用上面的规则。\n**吸引力有助于吸引游客。** 建筑自身的吸引力不变。\n**绿色说明文字** 不会随实际效果变化。", // 15
+            "全市吸引力加成", // 14
+            "**所有**独特及标志性建筑的全市吸引力统一使用此规则，不区分分区类型。\n<仅首栋生效> **（默认）** = 每种符合条件的建筑仅计算一栋的全市吸引力加成。\n<原版叠加> = 每栋建筑均提供全市吸引力加成。\n<无吸引力加成> = 不计算符合条件的独特及标志性建筑的全市吸引力加成。\n**吸引力有助于吸引游客。** 每栋建筑自身的吸引力不变。\n**绿色加成文字** 即使加成被屏蔽仍会显示。", // 15
             "跟随全市设置", // 16
             "仅首栋生效", // 17
             "原版叠加", // 18
@@ -70,11 +70,11 @@ namespace UniqueBuildings
             "标志性建筑", // 35
             "**已建造** = 所有特色建筑总数。\n**类型** = 不同建筑种类数。\n<额外副本> = 每种第一栋之外的建筑。\n无全市加成的建筑也计入。", // 36
             "标志性建筑的全市加成", // 37
-            "**生效 / 总计** = 一般规则纳入的全市加成来源 / 全部来源。\n<已阻止> = 一般规则排除的来源，不是所有额外建筑。\n**吸引力独立设置：**一般规则阻止的来源仍可能提供吸引力。\n邻近效果单独计算。", // 38
+            "**生效 / 总计** = 按各组规则计入的标志性建筑全市加成来源 / 城市中发现的全部来源。\n<已屏蔽> = 被各组规则排除的来源，并非所有额外建筑。\n**吸引力独立设置：**被屏蔽的来源仍可按吸引力规则提供加成。\n周边效果与建筑自身吸引力单独计算。", // 38
 
             // Other Unique city-wide bonuses
             "其他独特建筑的全市加成", // 39
-            "市政厅等非标志性独特建筑提供的全市加成。\n生效 / 总数 = 当前计入 / 已发现的加成来源。已屏蔽 = 被设置排除的数量。不包含普通公共服务建筑。", // 40
+            "市政厅等非标志性独特建筑的全市加成。\n**生效 / 总计** = 按组规则计入的来源 / 发现的全部来源。\n<已屏蔽> = 被规则排除的来源，不计普通非独特公共服务建筑。", // 40
 
             // Redundant mods
             "检测到功能重复的模组", // 41
@@ -105,32 +105,30 @@ namespace UniqueBuildings
             "打开日志", // 62
             "打开模组日志文件；若不存在，则打开日志文件夹。", // 63
 
-            // ---- NEW IN v0.9.0: still English, translate these ----
-            // Copy the wording from LocaleEN.cs. Keep **bold**, <angle>,
-            // \n line breaks and {0}/{1} placeholders exactly as they are.
-            "Status", // 64
-            "Other Unique Buildings", // 65
-            "Residential city-wide", // 66
-            "City-wide bonuses from **Residential** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Residential Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 67
-            "Commercial city-wide", // 68
-            "City-wide bonuses from **Commercial** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Commercial Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 69
-            "Industrial city-wide", // 70
-            "City-wide bonuses from **Industrial** Signature buildings. Office Signatures have their own rule below.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Industrial Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 71
-            "Office city-wide", // 72
-            "City-wide bonuses from **Office** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Office Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 73
-            "Other Unique city-wide", // 74
-            "City-wide bonuses from Unique buildings that are **not** zoned Signatures.\nIncludes buildings like city hall, city banks, and unique administration buildings.\n<First copy only> **(default)** = one city-wide bonus per building type.\n<No city-wide bonuses> = none from these buildings.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus. Extra copies need <Allow multiple copies>.\nOrdinary services that are not Unique buildings are never changed.", // 75
-            "City-wide Attractiveness", // 76
-            "<First copy only> = one city-wide Attractiveness bonus per eligible Unique or Signature type.\n<Vanilla stacking> = every copy contributes.\n<No attractiveness bonus> = eligible Unique and Signature contributions disabled.\n**Shows the selected rule, not a bonus number.**\nFor actual city modifier values, use **About > Status report to log**. Green building descriptions stay unchanged.", // 77
-            "Park district city bonus", // 78
-            "City-wide bonuses from Park districts (new in 1.7). This mod <does not reduce them>.\nThey need a Park district policy that grants the bonus plus matching park buildings in that district:\n**Zoo graduation** = zoos (college/university), **Maintenance** = amusement buildings, **Sickness** = nature reserves, **Tax tolerance** = city parks, **Park pride** = levelled park types.\nValues are vanilla, including the game's caps.", // 79
-            "City-wide bonus check", // 80
-            "Result of the last automatic check, comparing the game's own city-wide bonus result with this mod's result.\n**PASS** = only blocked copies lost their bonuses; Park district bonuses and everything else match the game.\n**CHECK** = something differs; send the log.\nThe check runs after loading a city, after changing a bonus setting, and after **About > Status report to log**. It needs the game unpaused for a few seconds.", // 81
-            "{0} Park districts | no city-wide park bonus yet", // 82
-            "{0} Park districts | Park pride {1} | Tax tolerance {2} | Zoo graduation {3}/{4} | Maintenance {5} | Sickness {6}", // 83
-            "Not run yet – unpause the game for a few seconds", // 84
+            // ---- New in v0.9.0 ----
+            "状态", // 64
+            "其他独特建筑", // 65
+            "住宅全市加成", // 66
+            "**住宅**标志性建筑提供的全市加成。按建筑的分区类型决定使用哪条规则。\n<仅首栋生效> **（默认）** = 每种标志性建筑只计算一栋的全市加成。\n<无全城加成> = 不计算住宅标志性建筑的加成。\n<原版叠加> = 每栋已放置建筑均提供加成。\n**绿色加成文字** 即使加成被屏蔽仍会显示。", // 67
+            "商业全市加成", // 68
+            "**商业**标志性建筑提供的全市加成。按建筑的分区类型决定使用哪条规则。\n<仅首栋生效> **（默认）** = 每种标志性建筑只计算一栋的全市加成。\n<无全城加成> = 不计算商业标志性建筑的加成。\n<原版叠加> = 每栋已放置建筑均提供加成。\n**绿色加成文字** 即使加成被屏蔽仍会显示。", // 69
+            "工业全市加成", // 70
+            "**工业**标志性建筑提供的全市加成。办公标志性建筑使用下方的独立规则。\n<仅首栋生效> **（默认）** = 每种标志性建筑只计算一栋的全市加成。\n<无全城加成> = 不计算工业标志性建筑的加成。\n<原版叠加> = 每栋已放置建筑均提供加成。\n**绿色加成文字** 即使加成被屏蔽仍会显示。", // 71
+            "办公全市加成", // 72
+            "**办公**标志性建筑提供的全市加成。按建筑的分区类型决定使用哪条规则。\n<仅首栋生效> **（默认）** = 每种标志性建筑只计算一栋的全市加成。\n<无全城加成> = 不计算办公标志性建筑的加成。\n<原版叠加> = 每栋已放置建筑均提供加成。\n**绿色加成文字** 即使加成被屏蔽仍会显示。", // 73
+            "其他独特建筑全市加成", // 74
+            "**不属于**分区标志性建筑的独特建筑所提供的全市加成。\n例如市政厅、城市银行及独特行政建筑。\n<仅首栋生效> **（默认）** = 每种建筑只计算一栋的全市加成。\n<无全城加成> = 不计算这些建筑的加成。\n<原版叠加> = 每栋建筑均提供加成。放置额外建筑需启用<允许放置多个副本>。\n普通非独特公共服务建筑不受影响。", // 75
+            "全市吸引力", // 76
+            "<仅首栋生效> = 每种符合条件的独特或标志性建筑只计算一栋的全市吸引力加成。\n<原版叠加> = 每栋建筑均提供加成。\n<无吸引力加成> = 不计算符合条件的建筑的加成。\n**显示所选规则，而非加成数值。**\n实际城市修正值见 **关于 > 将状态报告写入日志**。建筑绿色说明文字不变。", // 77
+            "公园区全市加成", // 78
+            "公园区提供的全市加成（1.7新增）。本模组<不会降低这些加成>。\n需要启用提供相应加成的公园区政策，并在该区内建有匹配的公园建筑：\n**动物园毕业率** = 动物园（学院/大学），**维护效率** = 游乐园，**患病率** = 自然保护区，**税收容忍度** = 城市公园，**公园自豪感** = 已升级的公园类型。\n沿用原版数值及游戏上限。", // 79
+            "全市加成检查", // 80
+            "最近一次自动检查的结果：比较游戏原版全市加成与模组计算结果。\n**PASS** = 仅被屏蔽的建筑失去加成；公园区加成及其他效果与原版一致。\n**CHECK** = 存在差异，请发送日志。\n载入城市、修改加成设置或执行 **关于 > 将状态报告写入日志** 后进行检查。需取消暂停并运行游戏几秒。", // 81
+            "{0} 个公园区 | 暂无全市加成", // 82
+            "{0} 个公园区 | 自豪感 {1} | 税收容忍度 {2} | 动物园毕业率 {3}/{4} | 维护 {5} | 患病率 {6}", // 83
+            "尚未检查 – 取消暂停并运行几秒", // 84
             "PASS | {0} | {1}", // 85
-            "CHECK – see log | {0} | {1}", // 86
+            "CHECK – 查看日志 | {0} | {1}", // 86
         };
 
         public LocaleZH_HANS(UniqueBldgSettings setting)

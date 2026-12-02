@@ -128,8 +128,14 @@ def check() -> int:
         # visible choices, not an older translation or literal English.
         for tooltip, choices in (
             (10, (11, 12, 13)),
-            (15, (17, 18, 19, 16)),
+            (15, (17, 18, 19)),
             (21, (22, 23, 24)),
+            (67, (11, 12, 13)),
+            (69, (11, 12, 13)),
+            (71, (11, 12, 13)),
+            (73, (11, 12, 13)),
+            (75, (11, 12, 13, 29)),
+            (77, (17, 18, 19)),
         ):
             actual = HIGHLIGHT.findall(translations[tooltip])
             expected = [translations[i] for i in choices]

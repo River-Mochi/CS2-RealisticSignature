@@ -26,20 +26,20 @@ namespace UniqueBuildings
             "Premie budynków charakterystycznych", // 3
             "Odblokowywanie budynków charakterystycznych", // 4
             "Umieszczanie", // 5
-            "Stan", // 6
+            "Obecne miasto", // 6
             "Informacje", // 7
             "Debugowanie / Dziennik", // 8
 
             // Signature Bonuses
             "Bonusy ogólnomiejskie unikatowych budynków", // 9
-            "<Tylko pierwszy egzemplarz> **(domyślnie)** = jeden bonus miejski na typ unikatowego budynku.\n<Bez premii ogólnomiejskich> = wyłącza bonusy ogólne, atrakcyjność jest osobno.\n<Zwykłe sumowanie> = każda kopia się liczy.\n**Zielony tekst premii** pozostaje na panelu nawet po zablokowaniu efektu.\nSprawdź **Akcje > Status** lub raport w dzienniku.", // 10
+            "<Tylko pierwszy egzemplarz> **(domyślnie)** = jedno źródło premii ogólnomiejskiej na typ budynku unikatowego lub charakterystycznego.\n<Bez premii ogólnomiejskich> = wyłącza ogólne premie tych budynków. Atrakcyjność jest osobna.\n<Zwykłe sumowanie> = każdy postawiony egzemplarz się liczy.\n**Zielony tekst premii** opisuje oryginalny budynek nawet po zablokowaniu premii.\nLiczby: **Stan**. Rzeczywiste modyfikatory miasta: **O modzie > Raport stanu do dziennika**.", // 10
             "Tylko pierwszy egzemplarz", // 11
             "Bez premii ogólnomiejskich", // 12
             "Zwykłe sumowanie", // 13
 
             // Independent city-wide Attractiveness
-            "Atrakcyjność całego miasta", // 14
-            "<Tylko pierwszy egzemplarz> **(domyślnie)** = jedna premia do atrakcyjności miasta na typ objętego regułą budynku unikatowego.\n<Normalne sumowanie> = wszystkie kopie.\n<Bez premii atrakcyjności> = wyłącza te bonusy miejskie.\n<Zgodnie z ustawieniem miasta> = stosuje powyższą regułę.\n**Atrakcyjność przyciąga turystów.** Wartość samego budynku nie zmienia się.\n**Zielone opisy** są stałe.", // 15
+            "Atrakcyjność globalna", // 14
+            "Jedna reguła atrakcyjności ogólnomiejskiej dla **wszystkich** budynków unikatowych i charakterystycznych, niezależnie od strefy.\n<Tylko pierwszy egzemplarz> **(domyślnie)** = jedna premia atrakcyjności na kwalifikujący się typ.\n<Normalne sumowanie> = każdy egzemplarz dodaje premię atrakcyjności.\n<Bez premii atrakcyjności> = pomija atrakcyjność ogólnomiejską tych budynków.\n**Atrakcyjność przyciąga turystów.** Atrakcyjność samego budynku się nie zmienia.\n**Zielony tekst premii** pozostaje widoczny mimo blokady.", // 15
             "Zgodnie z ustawieniem miasta", // 16
             "Tylko pierwszy egzemplarz", // 17
             "Normalne sumowanie", // 18
@@ -70,11 +70,11 @@ namespace UniqueBuildings
             "Budynki charakterystyczne", // 35
             "**Ustawione** = wszystkie budynki charakterystyczne.\n**Typy** = różne rodzaje.\n<Dodatkowe kopie> = kolejne po pierwszej danego typu.\nWlicza budynki bez premii miejskich.", // 36
             "Bonusy ogólnomiejskie budynków Signature", // 37
-            "**Aktywne / Wszystkie** = dostawcy premii według zasady ogólnej / wszyscy w mieście.\n<Zablokowane> = wykluczeni przez tę zasadę, nie wszystkie dodatkowe kopie.\n**Atrakcyjność osobno:** zablokowany dostawca może nadal ją zwiększać.\nEfekty lokalne są osobne.", // 38
+            "**Aktywne / Razem** = źródła premii budynków charakterystycznych liczone według reguł grup / wszystkie znalezione w mieście.\n<Zablokowane> = źródła wykluczone przez reguły grup, nie wszystkie dodatkowe budynki.\n**Atrakcyjność jest niezależna:** zablokowane źródło może ją nadal zwiększać, jeśli pozwala na to jej reguła.\nEfekty lokalne i własna atrakcyjność budynku są osobne.", // 38
 
             // Other Unique city-wide bonuses
             "Bonusy ogólnomiejskie innych unikatowych budynków", // 39
-            "Bonusy unikatowych budynków innych niż Signature, np. ratusza.\nAktywne / Razem = uwzględniane / wszystkie źródła. Zablokowane = wyłączone przez regułę. Zwykłe budynki usługowe nie są liczone.", // 40
+            "Premie ogólnomiejskie innych budynków unikatowych, np. ratusza.\n**Aktywne / Razem** = źródła liczone według reguły grupy / znalezione.\n<Zablokowane> = wykluczone przez regułę. Zwykłe nieunikatowe usługi nie są liczone.", // 40
 
             // Redundant mods
             "Wykryte zbędne mody", // 41
@@ -105,32 +105,30 @@ namespace UniqueBuildings
             "Otwórz dziennik", // 62
             "Otwiera dziennik moda, a jeśli jest niedostępny — folder dzienników.", // 63
 
-            // ---- NEW IN v0.9.0: still English, translate these ----
-            // Copy the wording from LocaleEN.cs. Keep **bold**, <angle>,
-            // \n line breaks and {0}/{1} placeholders exactly as they are.
-            "Status", // 64
-            "Other Unique Buildings", // 65
-            "Residential city-wide", // 66
-            "City-wide bonuses from **Residential** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Residential Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 67
-            "Commercial city-wide", // 68
-            "City-wide bonuses from **Commercial** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Commercial Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 69
-            "Industrial city-wide", // 70
-            "City-wide bonuses from **Industrial** Signature buildings. Office Signatures have their own rule below.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Industrial Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 71
-            "Office city-wide", // 72
-            "City-wide bonuses from **Office** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Office Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 73
-            "Other Unique city-wide", // 74
-            "City-wide bonuses from Unique buildings that are **not** zoned Signatures.\nIncludes buildings like city hall, city banks, and unique administration buildings.\n<First copy only> **(default)** = one city-wide bonus per building type.\n<No city-wide bonuses> = none from these buildings.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus. Extra copies need <Allow multiple copies>.\nOrdinary services that are not Unique buildings are never changed.", // 75
-            "City-wide Attractiveness", // 76
-            "<First copy only> = one city-wide Attractiveness bonus per eligible Unique or Signature type.\n<Vanilla stacking> = every copy contributes.\n<No attractiveness bonus> = eligible Unique and Signature contributions disabled.\n**Shows the selected rule, not a bonus number.**\nFor actual city modifier values, use **About > Status report to log**. Green building descriptions stay unchanged.", // 77
-            "Park district city bonus", // 78
-            "City-wide bonuses from Park districts (new in 1.7). This mod <does not reduce them>.\nThey need a Park district policy that grants the bonus plus matching park buildings in that district:\n**Zoo graduation** = zoos (college/university), **Maintenance** = amusement buildings, **Sickness** = nature reserves, **Tax tolerance** = city parks, **Park pride** = levelled park types.\nValues are vanilla, including the game's caps.", // 79
-            "City-wide bonus check", // 80
-            "Result of the last automatic check, comparing the game's own city-wide bonus result with this mod's result.\n**PASS** = only blocked copies lost their bonuses; Park district bonuses and everything else match the game.\n**CHECK** = something differs; send the log.\nThe check runs after loading a city, after changing a bonus setting, and after **About > Status report to log**. It needs the game unpaused for a few seconds.", // 81
-            "{0} Park districts | no city-wide park bonus yet", // 82
-            "{0} Park districts | Park pride {1} | Tax tolerance {2} | Zoo graduation {3}/{4} | Maintenance {5} | Sickness {6}", // 83
-            "Not run yet – unpause the game for a few seconds", // 84
+            // ---- New in v0.9.0 ----
+            "Stan", // 64
+            "Inne budynki unikatowe", // 65
+            "Mieszkalne – globalnie", // 66
+            "Premie ogólnomiejskie **mieszkalnych** budynków charakterystycznych. Strefa budynku określa regułę.\n<Tylko pierwszy egzemplarz> **(domyślnie)** = jedna premia na typ budynku charakterystycznego.\n<Bez premii ogólnomiejskich> = brak premii z mieszkalnych budynków charakterystycznych.\n<Zwykłe sumowanie> = każdy egzemplarz dodaje premię.\n**Zielony tekst premii** pozostaje widoczny mimo blokady.", // 67
+            "Handlowe – globalnie", // 68
+            "Premie ogólnomiejskie **handlowych** budynków charakterystycznych. Strefa budynku określa regułę.\n<Tylko pierwszy egzemplarz> **(domyślnie)** = jedna premia na typ budynku charakterystycznego.\n<Bez premii ogólnomiejskich> = brak premii z handlowych budynków charakterystycznych.\n<Zwykłe sumowanie> = każdy egzemplarz dodaje premię.\n**Zielony tekst premii** pozostaje widoczny mimo blokady.", // 69
+            "Przemysłowe – globalnie", // 70
+            "Premie ogólnomiejskie **przemysłowych** budynków charakterystycznych. Biurowe mają osobną regułę poniżej.\n<Tylko pierwszy egzemplarz> **(domyślnie)** = jedna premia na typ budynku charakterystycznego.\n<Bez premii ogólnomiejskich> = brak premii z przemysłowych budynków charakterystycznych.\n<Zwykłe sumowanie> = każdy egzemplarz dodaje premię.\n**Zielony tekst premii** pozostaje widoczny mimo blokady.", // 71
+            "Biurowe – globalnie", // 72
+            "Premie ogólnomiejskie **biurowych** budynków charakterystycznych. Strefa budynku określa regułę.\n<Tylko pierwszy egzemplarz> **(domyślnie)** = jedna premia na typ budynku charakterystycznego.\n<Bez premii ogólnomiejskich> = brak premii z biurowych budynków charakterystycznych.\n<Zwykłe sumowanie> = każdy egzemplarz dodaje premię.\n**Zielony tekst premii** pozostaje widoczny mimo blokady.", // 73
+            "Inne unikatowe – globalnie", // 74
+            "Premie ogólnomiejskie budynków unikatowych, które **nie** są strefowymi budynkami charakterystycznymi.\nNp. ratusz, banki miejskie i unikatowe budynki administracji.\n<Tylko pierwszy egzemplarz> **(domyślnie)** = jedna premia na typ budynku.\n<Bez premii ogólnomiejskich> = brak premii tych budynków.\n<Zwykłe sumowanie> = każdy egzemplarz dodaje premię. Dodatkowe egzemplarze wymagają <Zezwalaj na wiele egzemplarzy>.\nZwykłe nieunikatowe usługi pozostają bez zmian.", // 75
+            "Atrakcyjność miasta", // 76
+            "<Tylko pierwszy egzemplarz> = jedna premia atrakcyjności ogólnomiejskiej na kwalifikujący się typ budynku unikatowego lub charakterystycznego.\n<Normalne sumowanie> = każdy egzemplarz się liczy.\n<Bez premii atrakcyjności> = wkład tych budynków wyłączony.\n**Pokazuje wybraną regułę, nie wartość premii.**\nRzeczywiste modyfikatory: **O modzie > Raport stanu do dziennika**. Zielone opisy budynków pozostają bez zmian.", // 77
+            "Premie dzielnic parkowych", // 78
+            "Premie ogólnomiejskie dzielnic parkowych (nowość w 1.7). Mod <ich nie zmniejsza>.\nPotrzebna jest polityka dzielnicy parkowej dająca premię i odpowiednie obiekty w dzielnicy:\n**Ukończenie studiów w zoo** = zoo (college/uniwersytet), **Utrzymanie** = parki rozrywki, **Choroby** = rezerwaty przyrody, **Tolerancja podatkowa** = parki miejskie, **Duma parkowa** = typy parków z wyższym poziomem.\nOryginalne wartości wraz z limitami gry.", // 79
+            "Kontrola premii globalnych", // 80
+            "Wynik ostatniej automatycznej kontroli porównującej premie ogólnomiejskie gry i moda.\n**PASS** = tylko zablokowane egzemplarze tracą premie; premie parków i reszta są zgodne z grą.\n**CHECK** = wykryto różnicę; wyślij dziennik.\nKontrola po wczytaniu miasta, zmianie premii i po **O modzie > Raport stanu do dziennika**. Wznów grę na kilka sekund.", // 81
+            "{0} dzielnic parkowych | brak premii globalnej", // 82
+            "{0} dzielnic parkowych | Duma {1} | Tolerancja podatkowa {2} | Studia zoo {3}/{4} | Utrzymanie {5} | Choroby {6}", // 83
+            "Nie sprawdzono – wznów grę na kilka sekund", // 84
             "PASS | {0} | {1}", // 85
-            "CHECK – see log | {0} | {1}", // 86
+            "CHECK – patrz dziennik | {0} | {1}", // 86
         };
 
         public LocalePL(UniqueBldgSettings setting)

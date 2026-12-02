@@ -26,20 +26,20 @@ namespace UniqueBuildings
             "โบนัสอาคารเอกลักษณ์", // 3
             "ปลดล็อกอาคารเอกลักษณ์", // 4
             "การวางอาคาร", // 5
-            "สถานะ", // 6
+            "เมืองปัจจุบัน", // 6
             "ข้อมูล", // 7
             "ดีบัก / บันทึก", // 8
 
             // Signature Bonuses
             "โบนัสทั่วเมืองของอาคารพิเศษ", // 9
-            "<เฉพาะหลังแรก> **(ค่าเริ่มต้น)** = นับโบนัสทั่วเมืองเพียงหนึ่งหลังต่อประเภทอาคารพิเศษ\n<ไม่มีโบนัสทั่วเมือง> = ปิดโบนัสทั่วไป โดยแยกการตั้งค่าความน่าดึงดูด\n<สะสมแบบเดิม> = ทุกหลังให้โบนัส\n**ข้อความโบนัสสีเขียว** ยังแสดงคำอธิบายเดิม แม้โบนัสถูกระงับ\nดูผลได้ที่ **การทำงาน > สถานะ** หรือรายงานในล็อก", // 10
+            "<เฉพาะหลังแรก> **(ค่าเริ่มต้น)** = นับแหล่งโบนัสทั่วเมืองหนึ่งหลังต่อประเภทอาคารพิเศษหรืออาคารเอกลักษณ์\n<ไม่มีโบนัสทั่วเมือง> = ปิดโบนัสทั่วไปทั่วเมืองจากอาคารเหล่านี้ ความน่าดึงดูดตั้งค่าแยกกัน\n<สะสมแบบเดิม> = ทุกหลังที่วางให้โบนัส\n**ข้อความโบนัสสีเขียว** ในแผงอาคารแสดงคำอธิบายเดิม แม้โบนัสถูกระงับ\nดูจำนวนที่แท็บ **สถานะ** หรือค่าตัวปรับเมืองจริงที่ **เกี่ยวกับ > บันทึกรายงานสถานะลงล็อก**", // 10
             "เฉพาะหลังแรก", // 11
             "ไม่มีโบนัสทั่วเมือง", // 12
             "สะสมแบบเดิม", // 13
 
             // Independent city-wide Attractiveness
             "ความน่าดึงดูดทั่วเมือง", // 14
-            "<เฉพาะหลังแรก> **(ค่าเริ่มต้น)** = โบนัสความน่าดึงดูดทั่วเมืองหนึ่งหลังต่ออาคารพิเศษแต่ละประเภทที่เข้าเงื่อนไข\n<ซ้อนโบนัสแบบเดิม> = ทุกหลังให้โบนัส\n<ไม่มีโบนัสความน่าดึงดูด> = ปิดโบนัสทั่วเมืองประเภทนี้\n<ตามการตั้งค่าทั่วเมือง> = ใช้กฎด้านบน\n**ความน่าดึงดูดช่วยดึงดูดนักท่องเที่ยว** ค่าของตัวอาคารไม่เปลี่ยน\n**ข้อความสีเขียว** เป็นคำอธิบายคงที่", // 15
+            "กฎความน่าดึงดูดทั่วเมืองของอาคารพิเศษและอาคารเอกลักษณ์**ทั้งหมด** ไม่ว่าจะอยู่ในโซนใด\n<เฉพาะหลังแรก> **(ค่าเริ่มต้น)** = โบนัสความน่าดึงดูดทั่วเมืองหนึ่งหลังต่อประเภทที่เข้าเงื่อนไข\n<ซ้อนโบนัสแบบเดิม> = ทุกหลังให้โบนัสความน่าดึงดูดทั่วเมือง\n<ไม่มีโบนัสความน่าดึงดูด> = ไม่นับความน่าดึงดูดทั่วเมืองจากอาคารที่เข้าเงื่อนไข\n**ความน่าดึงดูดช่วยดึงดูดนักท่องเที่ยว** ความน่าดึงดูดของตัวอาคารไม่เปลี่ยน\n**ข้อความโบนัสสีเขียว** ยังแสดงแม้โบนัสถูกระงับ", // 15
             "ตามการตั้งค่าทั่วเมือง", // 16
             "เฉพาะหลังแรก", // 17
             "ซ้อนโบนัสแบบเดิม", // 18
@@ -70,11 +70,11 @@ namespace UniqueBuildings
             "อาคารเอกลักษณ์", // 35
             "**จำนวนอาคาร** = อาคารเอกลักษณ์ทั้งหมด\n**ประเภท** = ชนิดอาคารที่ต่างกัน\n<หลังเพิ่มเติม> = หลังที่เกินจากหลังแรกของแต่ละประเภท\nรวมอาคารที่ไม่มีโบนัสทั่วเมือง", // 36
             "โบนัสทั่วเมืองของอาคาร Signature", // 37
-            "**ทำงาน / ทั้งหมด** = แหล่งโบนัสที่กฎทั่วไปอนุญาต / แหล่งที่มีทั้งหมด\n<ถูกบล็อก> = ถูกกฎทั่วไปตัดออก ไม่ใช่จำนวนอาคารซ้ำทั้งหมด\n**ความน่าดึงดูดแยกต่างหาก:** แหล่งที่ถูกบล็อกอาจยังส่งผลได้\nเอฟเฟกต์ใกล้เคียงแยกกัน", // 38
+            "**ทำงาน / ทั้งหมด** = แหล่งโบนัสทั่วเมืองของอาคารเอกลักษณ์ที่นับตามกฎของกลุ่ม / แหล่งที่พบในเมือง\n<ถูกบล็อก> = แหล่งที่ถูกตัดออกตามกฎ ไม่ใช่จำนวนอาคารซ้ำทั้งหมด\n**ความน่าดึงดูดแยกต่างหาก:** แหล่งที่ถูกบล็อกยังให้ความน่าดึงดูดได้หากกฎอนุญาต\nผลกระทบใกล้เคียงและความน่าดึงดูดของตัวอาคารแยกกัน", // 38
 
             // Other Unique city-wide bonuses
             "โบนัสทั่วเมืองของอาคารพิเศษอื่น ๆ", // 39
-            "โบนัสทั่วเมืองจากอาคารพิเศษที่ไม่ใช่อาคาร Signature เช่น ศาลาว่าการเมือง\nใช้งาน / ทั้งหมด = จำนวนแหล่งโบนัสที่มีผล / ที่พบ ปิดกั้น = จำนวนที่ถูกตัดออก ไม่รวมอาคารบริการทั่วไป", // 40
+            "โบนัสทั่วเมืองจากอาคารพิเศษที่ไม่ใช่อาคารเอกลักษณ์ เช่น ศาลาว่าการเมือง\n**ทำงาน / ทั้งหมด** = แหล่งโบนัสที่นับตามกฎกลุ่ม / แหล่งที่พบ\n<ถูกบล็อก> = แหล่งที่กฎตัดออก ไม่นับบริการทั่วไปที่ไม่ใช่อาคารพิเศษ", // 40
 
             // Redundant mods
             "พบม็อดที่ทำงานซ้ำกัน", // 41
@@ -105,32 +105,30 @@ namespace UniqueBuildings
             "เปิดบันทึก", // 62
             "เปิดไฟล์บันทึกของม็อด หรือเปิดโฟลเดอร์บันทึกหากไม่มีไฟล์", // 63
 
-            // ---- NEW IN v0.9.0: still English, translate these ----
-            // Copy the wording from LocaleEN.cs. Keep **bold**, <angle>,
-            // \n line breaks and {0}/{1} placeholders exactly as they are.
-            "Status", // 64
-            "Other Unique Buildings", // 65
-            "Residential city-wide", // 66
-            "City-wide bonuses from **Residential** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Residential Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 67
-            "Commercial city-wide", // 68
-            "City-wide bonuses from **Commercial** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Commercial Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 69
-            "Industrial city-wide", // 70
-            "City-wide bonuses from **Industrial** Signature buildings. Office Signatures have their own rule below.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Industrial Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 71
-            "Office city-wide", // 72
-            "City-wide bonuses from **Office** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Office Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 73
-            "Other Unique city-wide", // 74
-            "City-wide bonuses from Unique buildings that are **not** zoned Signatures.\nIncludes buildings like city hall, city banks, and unique administration buildings.\n<First copy only> **(default)** = one city-wide bonus per building type.\n<No city-wide bonuses> = none from these buildings.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus. Extra copies need <Allow multiple copies>.\nOrdinary services that are not Unique buildings are never changed.", // 75
-            "City-wide Attractiveness", // 76
-            "<First copy only> = one city-wide Attractiveness bonus per eligible Unique or Signature type.\n<Vanilla stacking> = every copy contributes.\n<No attractiveness bonus> = eligible Unique and Signature contributions disabled.\n**Shows the selected rule, not a bonus number.**\nFor actual city modifier values, use **About > Status report to log**. Green building descriptions stay unchanged.", // 77
-            "Park district city bonus", // 78
-            "City-wide bonuses from Park districts (new in 1.7). This mod <does not reduce them>.\nThey need a Park district policy that grants the bonus plus matching park buildings in that district:\n**Zoo graduation** = zoos (college/university), **Maintenance** = amusement buildings, **Sickness** = nature reserves, **Tax tolerance** = city parks, **Park pride** = levelled park types.\nValues are vanilla, including the game's caps.", // 79
-            "City-wide bonus check", // 80
-            "Result of the last automatic check, comparing the game's own city-wide bonus result with this mod's result.\n**PASS** = only blocked copies lost their bonuses; Park district bonuses and everything else match the game.\n**CHECK** = something differs; send the log.\nThe check runs after loading a city, after changing a bonus setting, and after **About > Status report to log**. It needs the game unpaused for a few seconds.", // 81
-            "{0} Park districts | no city-wide park bonus yet", // 82
-            "{0} Park districts | Park pride {1} | Tax tolerance {2} | Zoo graduation {3}/{4} | Maintenance {5} | Sickness {6}", // 83
-            "Not run yet – unpause the game for a few seconds", // 84
+            // ---- New in v0.9.0 ----
+            "สถานะ", // 64
+            "อาคารพิเศษอื่นๆ", // 65
+            "ที่อยู่อาศัยทั่วเมือง", // 66
+            "โบนัสทั่วเมืองจากอาคารเอกลักษณ์ประเภท**ที่อยู่อาศัย** โซนของอาคารกำหนดกฎที่ใช้\n<เฉพาะหลังแรก> **(ค่าเริ่มต้น)** = โบนัสทั่วเมืองหนึ่งหลังต่อประเภทอาคารเอกลักษณ์\n<ไม่มีโบนัสทั่วเมือง> = ไม่มีโบนัสจากอาคารเอกลักษณ์ประเภทที่อยู่อาศัย\n<สะสมแบบเดิม> = ทุกหลังที่วางให้โบนัส\n**ข้อความโบนัสสีเขียว** ยังแสดงแม้โบนัสถูกระงับ", // 67
+            "พาณิชย์ทั่วเมือง", // 68
+            "โบนัสทั่วเมืองจากอาคารเอกลักษณ์ประเภท**พาณิชย์** โซนของอาคารกำหนดกฎที่ใช้\n<เฉพาะหลังแรก> **(ค่าเริ่มต้น)** = โบนัสทั่วเมืองหนึ่งหลังต่อประเภทอาคารเอกลักษณ์\n<ไม่มีโบนัสทั่วเมือง> = ไม่มีโบนัสจากอาคารเอกลักษณ์ประเภทพาณิชย์\n<สะสมแบบเดิม> = ทุกหลังที่วางให้โบนัส\n**ข้อความโบนัสสีเขียว** ยังแสดงแม้โบนัสถูกระงับ", // 69
+            "อุตสาหกรรมทั่วเมือง", // 70
+            "โบนัสทั่วเมืองจากอาคารเอกลักษณ์ประเภท**อุตสาหกรรม** อาคารสำนักงานมีกฎของตนเองด้านล่าง\n<เฉพาะหลังแรก> **(ค่าเริ่มต้น)** = โบนัสทั่วเมืองหนึ่งหลังต่อประเภทอาคารเอกลักษณ์\n<ไม่มีโบนัสทั่วเมือง> = ไม่มีโบนัสจากอาคารเอกลักษณ์ประเภทอุตสาหกรรม\n<สะสมแบบเดิม> = ทุกหลังที่วางให้โบนัส\n**ข้อความโบนัสสีเขียว** ยังแสดงแม้โบนัสถูกระงับ", // 71
+            "สำนักงานทั่วเมือง", // 72
+            "โบนัสทั่วเมืองจากอาคารเอกลักษณ์ประเภท**สำนักงาน** โซนของอาคารกำหนดกฎที่ใช้\n<เฉพาะหลังแรก> **(ค่าเริ่มต้น)** = โบนัสทั่วเมืองหนึ่งหลังต่อประเภทอาคารเอกลักษณ์\n<ไม่มีโบนัสทั่วเมือง> = ไม่มีโบนัสจากอาคารเอกลักษณ์ประเภทสำนักงาน\n<สะสมแบบเดิม> = ทุกหลังที่วางให้โบนัส\n**ข้อความโบนัสสีเขียว** ยังแสดงแม้โบนัสถูกระงับ", // 73
+            "อาคารพิเศษอื่นทั่วเมือง", // 74
+            "โบนัสทั่วเมืองจากอาคารพิเศษที่**ไม่ใช่**อาคารเอกลักษณ์ตามโซน\nรวมถึงศาลาว่าการเมือง ธนาคารเมือง และอาคารบริหารพิเศษ\n<เฉพาะหลังแรก> **(ค่าเริ่มต้น)** = โบนัสหนึ่งหลังต่อประเภทอาคาร\n<ไม่มีโบนัสทั่วเมือง> = ไม่มีโบนัสจากอาคารเหล่านี้\n<สะสมแบบเดิม> = ทุกหลังให้โบนัส การวางเพิ่มต้องเปิด <อนุญาตให้สร้างหลายหลัง>\nไม่เปลี่ยนแปลงบริการทั่วไปที่ไม่ใช่อาคารพิเศษ", // 75
+            "ความน่าดึงดูดของเมือง", // 76
+            "<เฉพาะหลังแรก> = โบนัสความน่าดึงดูดทั่วเมืองหนึ่งหลังต่อประเภทอาคารพิเศษหรืออาคารเอกลักษณ์ที่เข้าเงื่อนไข\n<ซ้อนโบนัสแบบเดิม> = ทุกหลังมีส่วนร่วม\n<ไม่มีโบนัสความน่าดึงดูด> = ปิดผลจากอาคารที่เข้าเงื่อนไข\n**แสดงกฎที่เลือก ไม่ใช่ตัวเลขโบนัส**\nดูค่าตัวปรับเมืองจริงที่ **เกี่ยวกับ > บันทึกรายงานสถานะลงล็อก** คำอธิบายสีเขียวยังเหมือนเดิม", // 77
+            "โบนัสเขตสวนสาธารณะ", // 78
+            "โบนัสทั่วเมืองจากเขตสวนสาธารณะ (ใหม่ใน 1.7) ม็อดนี้<ไม่ลดโบนัสเหล่านี้>\nต้องมีนโยบายเขตสวนสาธารณะที่ให้โบนัสและอาคารสวนที่ตรงประเภทในเขตนั้น:\n**การสำเร็จการศึกษาจากสวนสัตว์** = สวนสัตว์ (วิทยาลัย/มหาวิทยาลัย), **การบำรุงรักษา** = สวนสนุก, **การเจ็บป่วย** = เขตอนุรักษ์ธรรมชาติ, **การยอมรับภาษี** = สวนสาธารณะเมือง, **ความภูมิใจในสวน** = ประเภทสวนที่เพิ่มระดับแล้ว\nใช้ค่าของเกมเดิม รวมถึงค่าสูงสุดที่เกมกำหนด", // 79
+            "ตรวจสอบโบนัสทั่วเมือง", // 80
+            "ผลการตรวจสอบอัตโนมัติล่าสุด เปรียบเทียบโบนัสทั่วเมืองของเกมกับผลของม็อด\n**PASS** = เฉพาะอาคารที่ถูกบล็อกเสียโบนัส โบนัสเขตสวนและส่วนอื่นตรงกับเกม\n**CHECK** = มีความแตกต่าง โปรดส่งล็อก\nตรวจสอบหลังโหลดเมือง เปลี่ยนโบนัส และใช้ **เกี่ยวกับ > บันทึกรายงานสถานะลงล็อก** ต้องให้เกมเดินต่อสักครู่", // 81
+            "เขตสวน {0} แห่ง | ยังไม่มีโบนัสทั่วเมือง", // 82
+            "เขตสวน {0} แห่ง | ภูมิใจ {1} | ยอมรับภาษี {2} | จบการศึกษาสวนสัตว์ {3}/{4} | บำรุงรักษา {5} | เจ็บป่วย {6}", // 83
+            "ยังไม่ตรวจสอบ – ให้เกมเดินต่อสักครู่", // 84
             "PASS | {0} | {1}", // 85
-            "CHECK – see log | {0} | {1}", // 86
+            "CHECK – ดูล็อก | {0} | {1}", // 86
         };
 
         public LocaleTH(UniqueBldgSettings setting)

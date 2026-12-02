@@ -26,20 +26,20 @@ namespace UniqueBuildings
             "Thưởng từ công trình đặc trưng", // 3
             "Mở khóa công trình đặc trưng", // 4
             "Đặt công trình", // 5
-            "Trạng thái", // 6
+            "Thành phố hiện tại", // 6
             "Thông tin", // 7
             "Gỡ lỗi / Nhật ký", // 8
 
             // Signature Bonuses
             "Thưởng toàn thành phố từ công trình độc đáo", // 9
-            "<Chỉ bản đầu tiên> **(mặc định)** = mỗi loại công trình độc đáo chỉ đóng góp một lần thưởng toàn thành phố.\n<Không có thưởng toàn thành phố> = tắt thưởng chung; độ hấp dẫn được cài riêng.\n<Cộng dồn mặc định> = mọi bản sao đều đóng góp.\n**Chữ thưởng màu xanh lá** vẫn hiển thị mô tả gốc ngay cả khi hiệu ứng bị chặn.\nXem **Hành động > Trạng thái** hoặc báo cáo nhật ký.", // 10
+            "<Chỉ bản đầu tiên> **(mặc định)** = một nguồn thưởng toàn thành phố cho mỗi loại công trình độc đáo hoặc đặc trưng.\n<Không có thưởng toàn thành phố> = tắt thưởng chung toàn thành phố từ các công trình này. Sức hút tính riêng.\n<Cộng dồn mặc định> = mọi bản sao đã đặt đều tính.\n**Chữ thưởng màu xanh lá** trong bảng công trình mô tả công trình gốc, kể cả khi thưởng bị chặn.\nXem số lượng ở **Trạng thái** hoặc chỉ số điều chỉnh thực tế ở **Giới thiệu > Ghi báo cáo trạng thái vào nhật ký**.", // 10
             "Chỉ bản đầu tiên", // 11
             "Không có thưởng toàn thành phố", // 12
             "Cộng dồn mặc định", // 13
 
             // Independent city-wide Attractiveness
             "Sức hút toàn thành phố", // 14
-            "<Chỉ bản đầu tiên> **(mặc định)** = mỗi loại công trình độc đáo đủ điều kiện chỉ tính một thưởng hấp dẫn toàn thành phố.\n<Cộng dồn mặc định> = mọi bản sao đều tính.\n<Không có thưởng sức hút> = tắt các thưởng này.\n<Theo cài đặt toàn thành phố> = áp dụng quy tắc phía trên.\n**Độ hấp dẫn thu hút du khách.** Độ hấp dẫn riêng của từng công trình không đổi.\n**Chữ xanh lá** chỉ là mô tả cố định.", // 15
+            "Một quy tắc sức hút toàn thành phố cho **tất cả** công trình độc đáo và đặc trưng, bất kể phân khu.\n<Chỉ bản đầu tiên> **(mặc định)** = một thưởng sức hút toàn thành phố cho mỗi loại đủ điều kiện.\n<Cộng dồn mặc định> = mỗi bản sao đóng góp thưởng sức hút toàn thành phố.\n<Không có thưởng sức hút> = bỏ qua sức hút toàn thành phố từ các công trình đủ điều kiện.\n**Sức hút thu hút du khách.** Sức hút riêng của mỗi công trình không đổi.\n**Chữ thưởng màu xanh lá** vẫn hiển thị dù thưởng bị chặn.", // 15
             "Theo cài đặt toàn thành phố", // 16
             "Chỉ bản đầu tiên", // 17
             "Cộng dồn mặc định", // 18
@@ -70,11 +70,11 @@ namespace UniqueBuildings
             "Công trình đặc trưng", // 35
             "**Đã xây** = tổng công trình đặc trưng.\n**Loại** = số kiểu công trình khác nhau.\n<Bản thêm> = bản sau công trình đầu mỗi loại.\nGồm cả công trình không có thưởng toàn thành phố.", // 36
             "Thưởng toàn thành phố từ công trình Signature", // 37
-            "**Đang hoạt động / Tổng** = nguồn thưởng theo quy tắc chung / tất cả nguồn.\n<Bị chặn> = bị quy tắc chung loại bỏ, không phải mọi công trình thêm.\n**Sức hút độc lập:** nguồn bị chặn vẫn có thể góp sức hút.\nHiệu ứng xung quanh tính riêng.", // 38
+            "**Đang hoạt động / Tổng** = nguồn thưởng toàn thành phố của công trình đặc trưng được tính theo quy tắc nhóm / tìm thấy trong thành phố.\n<Bị chặn> = nguồn bị loại theo quy tắc nhóm, không phải mọi công trình thêm.\n**Sức hút độc lập:** nguồn bị chặn vẫn có thể góp sức hút nếu quy tắc cho phép.\nHiệu ứng xung quanh và sức hút riêng của công trình tính riêng.", // 38
 
             // Other Unique city-wide bonuses
             "Thưởng toàn thành phố từ công trình độc đáo khác", // 39
-            "Thưởng từ công trình độc đáo không thuộc nhóm Signature, như Tòa thị chính.\nĐang áp dụng / Tổng = số nguồn thưởng có hiệu lực / hiện có. Bị chặn = số nguồn bị loại theo thiết lập. Không tính công trình dịch vụ thông thường.", // 40
+            "Thưởng toàn thành phố từ công trình độc đáo không phải công trình đặc trưng, như tòa thị chính.\n**Đang hoạt động / Tổng** = nguồn được tính theo quy tắc nhóm / tìm thấy.\n<Bị chặn> = nguồn bị loại theo quy tắc. Không tính dịch vụ thông thường không độc đáo.", // 40
 
             // Redundant mods
             "Phát hiện mod trùng chức năng", // 41
@@ -105,32 +105,30 @@ namespace UniqueBuildings
             "Mở nhật ký", // 62
             "Mở tệp nhật ký của mod hoặc thư mục nhật ký nếu tệp không có.", // 63
 
-            // ---- NEW IN v0.9.0: still English, translate these ----
-            // Copy the wording from LocaleEN.cs. Keep **bold**, <angle>,
-            // \n line breaks and {0}/{1} placeholders exactly as they are.
-            "Status", // 64
-            "Other Unique Buildings", // 65
-            "Residential city-wide", // 66
-            "City-wide bonuses from **Residential** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Residential Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 67
-            "Commercial city-wide", // 68
-            "City-wide bonuses from **Commercial** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Commercial Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 69
-            "Industrial city-wide", // 70
-            "City-wide bonuses from **Industrial** Signature buildings. Office Signatures have their own rule below.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Industrial Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 71
-            "Office city-wide", // 72
-            "City-wide bonuses from **Office** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Office Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 73
-            "Other Unique city-wide", // 74
-            "City-wide bonuses from Unique buildings that are **not** zoned Signatures.\nIncludes buildings like city hall, city banks, and unique administration buildings.\n<First copy only> **(default)** = one city-wide bonus per building type.\n<No city-wide bonuses> = none from these buildings.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus. Extra copies need <Allow multiple copies>.\nOrdinary services that are not Unique buildings are never changed.", // 75
-            "City-wide Attractiveness", // 76
-            "<First copy only> = one city-wide Attractiveness bonus per eligible Unique or Signature type.\n<Vanilla stacking> = every copy contributes.\n<No attractiveness bonus> = eligible Unique and Signature contributions disabled.\n**Shows the selected rule, not a bonus number.**\nFor actual city modifier values, use **About > Status report to log**. Green building descriptions stay unchanged.", // 77
-            "Park district city bonus", // 78
-            "City-wide bonuses from Park districts (new in 1.7). This mod <does not reduce them>.\nThey need a Park district policy that grants the bonus plus matching park buildings in that district:\n**Zoo graduation** = zoos (college/university), **Maintenance** = amusement buildings, **Sickness** = nature reserves, **Tax tolerance** = city parks, **Park pride** = levelled park types.\nValues are vanilla, including the game's caps.", // 79
-            "City-wide bonus check", // 80
-            "Result of the last automatic check, comparing the game's own city-wide bonus result with this mod's result.\n**PASS** = only blocked copies lost their bonuses; Park district bonuses and everything else match the game.\n**CHECK** = something differs; send the log.\nThe check runs after loading a city, after changing a bonus setting, and after **About > Status report to log**. It needs the game unpaused for a few seconds.", // 81
-            "{0} Park districts | no city-wide park bonus yet", // 82
-            "{0} Park districts | Park pride {1} | Tax tolerance {2} | Zoo graduation {3}/{4} | Maintenance {5} | Sickness {6}", // 83
-            "Not run yet – unpause the game for a few seconds", // 84
+            // ---- New in v0.9.0 ----
+            "Trạng thái", // 64
+            "Công trình độc đáo khác", // 65
+            "Nhà ở toàn thành phố", // 66
+            "Thưởng toàn thành phố từ công trình đặc trưng **nhà ở**. Phân khu của công trình quyết định quy tắc.\n<Chỉ bản đầu tiên> **(mặc định)** = một thưởng toàn thành phố cho mỗi loại công trình đặc trưng.\n<Không có thưởng toàn thành phố> = không có thưởng từ công trình đặc trưng nhà ở.\n<Cộng dồn mặc định> = mỗi bản sao đã đặt cộng thưởng của nó.\n**Chữ thưởng màu xanh lá** vẫn hiển thị khi thưởng bị chặn.", // 67
+            "Thương mại toàn thành phố", // 68
+            "Thưởng toàn thành phố từ công trình đặc trưng **thương mại**. Phân khu của công trình quyết định quy tắc.\n<Chỉ bản đầu tiên> **(mặc định)** = một thưởng toàn thành phố cho mỗi loại công trình đặc trưng.\n<Không có thưởng toàn thành phố> = không có thưởng từ công trình đặc trưng thương mại.\n<Cộng dồn mặc định> = mỗi bản sao đã đặt cộng thưởng của nó.\n**Chữ thưởng màu xanh lá** vẫn hiển thị khi thưởng bị chặn.", // 69
+            "Công nghiệp toàn thành phố", // 70
+            "Thưởng toàn thành phố từ công trình đặc trưng **công nghiệp**. Văn phòng có quy tắc riêng bên dưới.\n<Chỉ bản đầu tiên> **(mặc định)** = một thưởng toàn thành phố cho mỗi loại công trình đặc trưng.\n<Không có thưởng toàn thành phố> = không có thưởng từ công trình đặc trưng công nghiệp.\n<Cộng dồn mặc định> = mỗi bản sao đã đặt cộng thưởng của nó.\n**Chữ thưởng màu xanh lá** vẫn hiển thị khi thưởng bị chặn.", // 71
+            "Văn phòng toàn thành phố", // 72
+            "Thưởng toàn thành phố từ công trình đặc trưng **văn phòng**. Phân khu của công trình quyết định quy tắc.\n<Chỉ bản đầu tiên> **(mặc định)** = một thưởng toàn thành phố cho mỗi loại công trình đặc trưng.\n<Không có thưởng toàn thành phố> = không có thưởng từ công trình đặc trưng văn phòng.\n<Cộng dồn mặc định> = mỗi bản sao đã đặt cộng thưởng của nó.\n**Chữ thưởng màu xanh lá** vẫn hiển thị khi thưởng bị chặn.", // 73
+            "Độc đáo khác toàn thành phố", // 74
+            "Thưởng toàn thành phố từ công trình độc đáo **không** phải công trình đặc trưng theo phân khu.\nGồm tòa thị chính, ngân hàng thành phố và công trình hành chính độc đáo.\n<Chỉ bản đầu tiên> **(mặc định)** = một thưởng toàn thành phố cho mỗi loại công trình.\n<Không có thưởng toàn thành phố> = không có thưởng từ các công trình này.\n<Cộng dồn mặc định> = mỗi bản sao cộng thưởng. Bản sao thêm cần <Cho phép nhiều bản sao>.\nKhông thay đổi dịch vụ thông thường không độc đáo.", // 75
+            "Sức hút của thành phố", // 76
+            "<Chỉ bản đầu tiên> = một thưởng sức hút toàn thành phố cho mỗi loại công trình độc đáo hoặc đặc trưng đủ điều kiện.\n<Cộng dồn mặc định> = mỗi bản sao đóng góp.\n<Không có thưởng sức hút> = tắt đóng góp của các công trình đủ điều kiện.\n**Hiển thị quy tắc đã chọn, không phải giá trị thưởng.**\nXem chỉ số điều chỉnh thực tế tại **Giới thiệu > Ghi báo cáo trạng thái vào nhật ký**. Mô tả xanh lá không đổi.", // 77
+            "Thưởng khu công viên", // 78
+            "Thưởng toàn thành phố từ khu công viên (mới trong 1.7). Mod này <không làm giảm chúng>.\nCần chính sách khu công viên cấp thưởng và công trình công viên phù hợp trong khu đó:\n**Tốt nghiệp sở thú** = sở thú (cao đẳng/đại học), **Bảo trì** = công viên giải trí, **Bệnh tật** = khu bảo tồn thiên nhiên, **Chấp nhận thuế** = công viên đô thị, **Niềm tự hào công viên** = loại công viên đã lên cấp.\nGiá trị gốc, kể cả giới hạn của trò chơi.", // 79
+            "Kiểm tra thưởng toàn thành phố", // 80
+            "Kết quả kiểm tra tự động gần nhất, so sánh thưởng toàn thành phố của trò chơi với kết quả mod.\n**PASS** = chỉ bản sao bị chặn mất thưởng; thưởng khu công viên và phần còn lại khớp với trò chơi.\n**CHECK** = có khác biệt; gửi nhật ký.\nKiểm tra sau khi tải thành phố, đổi thưởng và dùng **Giới thiệu > Ghi báo cáo trạng thái vào nhật ký**. Bỏ tạm dừng trò chơi vài giây.", // 81
+            "{0} khu công viên | chưa có thưởng toàn thành phố", // 82
+            "{0} khu công viên | Tự hào {1} | Chấp nhận thuế {2} | Tốt nghiệp sở thú {3}/{4} | Bảo trì {5} | Bệnh tật {6}", // 83
+            "Chưa kiểm tra – bỏ tạm dừng vài giây", // 84
             "PASS | {0} | {1}", // 85
-            "CHECK – see log | {0} | {1}", // 86
+            "CHECK – xem nhật ký | {0} | {1}", // 86
         };
 
         public LocaleVI(UniqueBldgSettings setting)

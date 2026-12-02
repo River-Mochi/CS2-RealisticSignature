@@ -26,20 +26,20 @@ namespace UniqueBuildings
             "Signaturgebäude-Boni", // 3
             "Signaturgebäude freischalten", // 4
             "Platzierung", // 5
-            "Status", // 6
+            "Aktuelle Stadt", // 6
             "Info", // 7
             "Debug / Protokoll", // 8
 
             // Signature Bonuses
             "Stadtweite Boni einzigartiger Gebäude", // 9
-            "<Nur erstes Exemplar> **(Standard)** = ein Stadtbonus pro einzigartigem Gebäudetyp.\n<Keine stadtweiten Boni> = allgemeine Boni einzigartiger Gebäude aus; Attraktivität separat.\n<Vanilla-Stapelung> = jede Kopie zählt.\n**Grüne Bonuszeilen** bleiben im Gebäude-Infobereich sichtbar, auch wenn der Bonus blockiert ist.\nWerte: **Aktionen > Status** oder **Über > Statusbericht ins Protokoll**.", // 10
+            "<Nur erstes Exemplar> **(Standard)** = eine stadtweite Bonusquelle je einzigartigem oder Signaturgebäudetyp.\n<Keine stadtweiten Boni> = allgemeine stadtweite Boni dieser Gebäude deaktivieren. Attraktivität ist separat.\n<Vanilla-Stapelung> = jedes platzierte Exemplar zählt.\n**Grüner Bonustext** zeigt im Gebäudefenster die ursprünglichen Boni, auch wenn sie blockiert sind.\nSiehe **Status** für Anzahlen oder **Über > Statusbericht ins Log** für tatsächliche Stadtmodifikatoren.", // 10
             "Nur erstes Exemplar", // 11
             "Keine stadtweiten Boni", // 12
             "Vanilla-Stapelung", // 13
 
             // Independent city-wide Attractiveness
-            "Stadtweite Attraktivität", // 14
-            "<Nur erste Kopie> **(Standard)** = Stadtattraktivität einmal pro geeignetem einzigartigem Gebäudetyp.\n<Vanilla-Stapelung> = jede Kopie zählt.\n<Kein Attraktivitätsbonus> = diese Stadtboni aus.\n<Stadtweite Einstellung übernehmen> = allgemeine Regel nutzen.\n**Attraktivität lockt Touristen an.** Der eigene Gebäudewert bleibt.\n**Grüne Bonuszeilen** sind feste Beschreibungen.", // 15
+            "Attraktivität stadtweit", // 14
+            "Eine Regel für stadtweite Attraktivität aller **einzigartigen und Signaturgebäude**, unabhängig von der Zone.\n<Nur erste Kopie> **(Standard)** = ein Attraktivitätsbonus je geeignetem Typ.\n<Vanilla-Stapelung> = jedes Exemplar trägt bei.\n<Kein Attraktivitätsbonus> = stadtweite Attraktivität dieser Gebäude wird ignoriert.\n**Attraktivität lockt Touristen an.** Die eigene Attraktivität jedes Gebäudes bleibt unverändert.\n**Grüner Bonustext** bleibt sichtbar, auch wenn der Bonus blockiert ist.", // 15
             "Stadtweite Einstellung übernehmen", // 16
             "Nur erste Kopie", // 17
             "Vanilla-Stapelung", // 18
@@ -70,11 +70,11 @@ namespace UniqueBuildings
             "Signaturgebäude", // 35
             "**Gebäude** = alle platzierten Signaturgebäude.\n**Typen** = unterschiedliche Signaturtypen.\n<Extra-Kopien> = weitere Exemplare über das erste hinaus.\nAuch Gebäude ohne Stadtbonus zählen.", // 36
             "Stadtweite Boni von Signaturgebäuden", // 37
-            "**Aktiv / Gesamt** = Stadtbonus-Quellen gemäß allgemeiner Regel / alle vorhandenen.\n<Blockiert> = durch diese Regel ausgeschlossen, nicht alle Extra-Gebäude.\n**Attraktivität ist unabhängig:** blockierte Quellen können trotzdem Attraktivität geben.\nNahbereich und Gebäudewert sind getrennt.", // 38
+            "**Aktiv / Gesamt** = gemäß Gruppenregeln berücksichtigte Signatur-Bonusquellen / alle in der Stadt gefundenen.\n<Blockiert> = durch Gruppenregeln ausgeschlossen, nicht alle zusätzlichen Gebäude.\n**Attraktivität ist unabhängig:** blockierte Quellen können weiter Attraktivität beitragen, wenn ihre Regel es erlaubt.\nNahbereichseffekte und eigene Gebäudeattraktivität sind separat.", // 38
 
             // Other Unique city-wide bonuses
             "Stadtweite Boni der anderen einzigartigen Gebäude", // 39
-            "Stadtweite Boni einzigartiger Gebäude außerhalb der Signatur-Kategorie, z. B. Rathaus.\nAktiv / Gesamt = berücksichtigte / vorhandene Bonusquellen. Blockiert = durch die Regel ausgeschlossen. Normale Gebäude zählen nicht.", // 40
+            "Stadtweite Boni anderer einzigartiger Gebäude, z. B. Rathaus.\n**Aktiv / Gesamt** = gemäß Gruppenregel berücksichtigte / gefundene Quellen.\n<Blockiert> = durch die Regel ausgeschlossen. Normale, nicht einzigartige Dienste zählen nicht.", // 40
 
             // Redundant mods
             "Überflüssige Mods erkannt", // 41
@@ -105,32 +105,30 @@ namespace UniqueBuildings
             "Protokoll öffnen", // 62
             "Öffnet die Protokolldatei des Mods oder andernfalls den Protokollordner.", // 63
 
-            // ---- NEW IN v0.9.0: still English, translate these ----
-            // Copy the wording from LocaleEN.cs. Keep **bold**, <angle>,
-            // \n line breaks and {0}/{1} placeholders exactly as they are.
+            // ---- New in v0.9.0 ----
             "Status", // 64
-            "Other Unique Buildings", // 65
-            "Residential city-wide", // 66
-            "City-wide bonuses from **Residential** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Residential Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 67
-            "Commercial city-wide", // 68
-            "City-wide bonuses from **Commercial** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Commercial Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 69
-            "Industrial city-wide", // 70
-            "City-wide bonuses from **Industrial** Signature buildings. Office Signatures have their own rule below.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Industrial Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 71
-            "Office city-wide", // 72
-            "City-wide bonuses from **Office** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Office Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 73
-            "Other Unique city-wide", // 74
-            "City-wide bonuses from Unique buildings that are **not** zoned Signatures.\nIncludes buildings like city hall, city banks, and unique administration buildings.\n<First copy only> **(default)** = one city-wide bonus per building type.\n<No city-wide bonuses> = none from these buildings.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus. Extra copies need <Allow multiple copies>.\nOrdinary services that are not Unique buildings are never changed.", // 75
-            "City-wide Attractiveness", // 76
-            "<First copy only> = one city-wide Attractiveness bonus per eligible Unique or Signature type.\n<Vanilla stacking> = every copy contributes.\n<No attractiveness bonus> = eligible Unique and Signature contributions disabled.\n**Shows the selected rule, not a bonus number.**\nFor actual city modifier values, use **About > Status report to log**. Green building descriptions stay unchanged.", // 77
-            "Park district city bonus", // 78
-            "City-wide bonuses from Park districts (new in 1.7). This mod <does not reduce them>.\nThey need a Park district policy that grants the bonus plus matching park buildings in that district:\n**Zoo graduation** = zoos (college/university), **Maintenance** = amusement buildings, **Sickness** = nature reserves, **Tax tolerance** = city parks, **Park pride** = levelled park types.\nValues are vanilla, including the game's caps.", // 79
-            "City-wide bonus check", // 80
-            "Result of the last automatic check, comparing the game's own city-wide bonus result with this mod's result.\n**PASS** = only blocked copies lost their bonuses; Park district bonuses and everything else match the game.\n**CHECK** = something differs; send the log.\nThe check runs after loading a city, after changing a bonus setting, and after **About > Status report to log**. It needs the game unpaused for a few seconds.", // 81
-            "{0} Park districts | no city-wide park bonus yet", // 82
-            "{0} Park districts | Park pride {1} | Tax tolerance {2} | Zoo graduation {3}/{4} | Maintenance {5} | Sickness {6}", // 83
-            "Not run yet – unpause the game for a few seconds", // 84
+            "Andere einzigartige Gebäude", // 65
+            "Wohnen stadtweit", // 66
+            "Stadtweite Boni von **Wohn-Signaturgebäuden**. Die Gebäudezone bestimmt die Regel.\n<Nur erstes Exemplar> **(Standard)** = ein stadtweiter Bonus je Signaturtyp.\n<Keine stadtweiten Boni> = keine Boni von Wohn-Signaturgebäuden.\n<Vanilla-Stapelung> = jedes platzierte Exemplar gibt seinen Bonus.\n**Grüner Bonustext** bleibt auch bei blockierten Boni sichtbar.", // 67
+            "Gewerbe stadtweit", // 68
+            "Stadtweite Boni von **Gewerbe-Signaturgebäuden**. Die Gebäudezone bestimmt die Regel.\n<Nur erstes Exemplar> **(Standard)** = ein stadtweiter Bonus je Signaturtyp.\n<Keine stadtweiten Boni> = keine Boni von Gewerbe-Signaturgebäuden.\n<Vanilla-Stapelung> = jedes platzierte Exemplar gibt seinen Bonus.\n**Grüner Bonustext** bleibt auch bei blockierten Boni sichtbar.", // 69
+            "Industrie stadtweit", // 70
+            "Stadtweite Boni von **Industrie-Signaturgebäuden**. Büro-Signaturgebäude haben unten ihre eigene Regel.\n<Nur erstes Exemplar> **(Standard)** = ein stadtweiter Bonus je Signaturtyp.\n<Keine stadtweiten Boni> = keine Boni von Industrie-Signaturgebäuden.\n<Vanilla-Stapelung> = jedes platzierte Exemplar gibt seinen Bonus.\n**Grüner Bonustext** bleibt auch bei blockierten Boni sichtbar.", // 71
+            "Büros stadtweit", // 72
+            "Stadtweite Boni von **Büro-Signaturgebäuden**. Die Gebäudezone bestimmt die Regel.\n<Nur erstes Exemplar> **(Standard)** = ein stadtweiter Bonus je Signaturtyp.\n<Keine stadtweiten Boni> = keine Boni von Büro-Signaturgebäuden.\n<Vanilla-Stapelung> = jedes platzierte Exemplar gibt seinen Bonus.\n**Grüner Bonustext** bleibt auch bei blockierten Boni sichtbar.", // 73
+            "Andere einzigartige stadtweit", // 74
+            "Stadtweite Boni einzigartiger Gebäude, die **keine** zonierten Signaturgebäude sind.\nZum Beispiel Rathaus, Stadtbanken und einzigartige Verwaltungsgebäude.\n<Nur erstes Exemplar> **(Standard)** = ein Stadtbonus je Gebäudetyp.\n<Keine stadtweiten Boni> = keine Boni dieser Gebäude.\n<Vanilla-Stapelung> = jedes Exemplar gibt seinen Bonus. Weitere Exemplare benötigen <Mehrere Exemplare erlauben>.\nNormale, nicht einzigartige Dienste bleiben unverändert.", // 75
+            "Stadtweite Attraktivität", // 76
+            "<Nur erste Kopie> = ein stadtweiter Attraktivitätsbonus je geeignetem einzigartigem oder Signaturtyp.\n<Vanilla-Stapelung> = jedes Exemplar trägt bei.\n<Kein Attraktivitätsbonus> = Beiträge geeigneter einzigartiger und Signaturgebäude deaktiviert.\n**Zeigt die gewählte Regel, keinen Bonuswert.**\nTatsächliche Stadtmodifikatoren: **Über > Statusbericht ins Log**. Grüne Gebäudebeschreibungen bleiben unverändert.", // 77
+            "Parkbezirksboni", // 78
+            "Stadtweite Boni von Parkbezirken (neu in 1.7). Dieser Mod <reduziert sie nicht>.\nErforderlich sind eine passende Parkbezirksrichtlinie und passende Parkgebäude im Bezirk:\n**Zoo-Abschlüsse** = Zoos (College/Universität), **Wartung** = Vergnügungsanlagen, **Krankheit** = Naturreservate, **Steuertoleranz** = Stadtparks, **Parkstolz** = aufgestufte Parktypen.\nOriginalwerte inklusive Spielobergrenzen.", // 79
+            "Stadtbonusprüfung", // 80
+            "Ergebnis der letzten automatischen Prüfung: Vergleich der stadtweiten Boni des Spiels mit dem Mod-Ergebnis.\n**PASS** = nur blockierte Exemplare verlieren Boni; Parkbezirksboni und alles andere entsprechen dem Spiel.\n**CHECK** = Abweichung; bitte Log senden.\nPrüfung nach dem Laden, nach einer Bonusänderung und nach **Über > Statusbericht ins Log**. Spiel einige Sekunden laufen lassen.", // 81
+            "{0} Parkbezirke | noch keine Stadtboni", // 82
+            "{0} Parkbezirke | Parkstolz {1} | Steuertoleranz {2} | Zoo-Abschlüsse {3}/{4} | Wartung {5} | Krankheit {6}", // 83
+            "Noch nicht geprüft – Spiel kurz laufen lassen", // 84
             "PASS | {0} | {1}", // 85
-            "CHECK – see log | {0} | {1}", // 86
+            "CHECK – siehe Log | {0} | {1}", // 86
         };
 
         public LocaleDE(UniqueBldgSettings setting)

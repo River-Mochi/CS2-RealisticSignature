@@ -26,20 +26,20 @@ namespace UniqueBuildings
             "Bonificaciones de edificios emblemáticos", // 3
             "Desbloqueo de edificios emblemáticos", // 4
             "Colocación", // 5
-            "Estado", // 6
+            "Ciudad actual", // 6
             "Información", // 7
             "Depuración / Registro", // 8
 
             // Signature Bonuses
             "Bonificaciones urbanas de edificios únicos", // 9
-            "<Solo la primera copia> **(predeterminado)** = una bonificación urbana por tipo de edificio único.\n<Sin bonificaciones globales> = desactiva las generales; el atractivo se configura aparte.\n<Acumulación normal> = todas las copias cuentan.\n**El texto verde** de la ficha sigue mostrando los valores originales aunque se bloquee la bonificación.\nConsulta **Acciones > Estado** o el informe del registro.", // 10
+            "<Solo la primera copia> **(predeterminado)** = una fuente de bonificación global por tipo de edificio único o emblemático.\n<Sin bonificaciones globales> = desactiva los bonus globales generales de estos edificios. El atractivo es independiente.\n<Acumulación normal> = cuenta cada copia colocada.\n**El texto verde** de la ficha describe el edificio original, incluso si su bonus está bloqueado.\nConsulta **Estado** para los recuentos o **Acerca de > Informe de estado al registro** para los valores reales de los modificadores urbanos.", // 10
             "Solo la primera copia", // 11
             "Sin bonificaciones globales", // 12
             "Acumulación normal", // 13
 
             // Independent city-wide Attractiveness
-            "Atractivo de toda la ciudad", // 14
-            "<Solo primera copia> **(predeterminado)** = una bonificación de atractivo urbano por tipo único compatible.\n<Acumulación original> = todas las copias cuentan.\n<Sin bonus de atractivo> = se desactivan esos efectos urbanos.\n<Seguir ajuste global> = usa la regla anterior.\n**El atractivo atrae turistas.** El valor propio de cada edificio no cambia.\n**El texto verde** sigue siendo descriptivo.", // 15
+            "Atractivo global", // 14
+            "Una regla de atractivo global para **todos** los edificios únicos y emblemáticos, sin importar su zona.\n<Solo primera copia> **(predeterminado)** = un bonus de atractivo global por tipo compatible.\n<Acumulación original> = cada copia aporta su bonus de atractivo global.\n<Sin bonus de atractivo> = ignora el atractivo global de edificios únicos y emblemáticos compatibles.\n**El atractivo atrae turistas.** El atractivo propio de cada edificio no cambia.\n**El texto verde** de la ficha sigue visible aunque se bloquee su bonus.", // 15
             "Seguir ajuste global", // 16
             "Solo primera copia", // 17
             "Acumulación original", // 18
@@ -70,11 +70,11 @@ namespace UniqueBuildings
             "Edificios emblemáticos", // 35
             "**Colocados** = total de edificios emblemáticos.\n**Tipos** = modelos diferentes.\n<Copias extra> = edificios adicionales al primero de cada tipo.\nTambién cuenta edificios sin bonos globales.", // 36
             "Bonificaciones urbanas de edificios Signature", // 37
-            "**Activos / Total** = proveedores incluidos por la regla global / todos los encontrados.\n<Bloqueados> = excluidos por esa regla, no el total de edificios extra.\n**El atractivo es independiente:** un proveedor bloqueado aún puede aportar atractivo.\nLos efectos cercanos son aparte.", // 38
+            "**Activos / Total** = proveedores globales emblemáticos contados según las reglas de grupo / encontrados en la ciudad.\n<Bloqueados> = proveedores excluidos por esas reglas, no todos los edificios extra.\n**El atractivo es independiente:** un proveedor bloqueado aún puede aportarlo si su regla lo permite.\nLos efectos cercanos y el atractivo propio son independientes.", // 38
 
             // Other Unique city-wide bonuses
             "Bonificaciones urbanas de otros edificios únicos", // 39
-            "Bonificaciones de edificios únicos que no son de tipo Signature, como el Ayuntamiento.\nActivas / Total = fuentes que cuentan / existentes. Bloqueadas = excluidas por la regla. Los servicios normales no se incluyen.", // 40
+            "Bonificaciones globales de edificios únicos no emblemáticos, como el Ayuntamiento.\n**Activos / Total** = proveedores contados por la regla de grupo / encontrados.\n<Bloqueados> = excluidos por la regla. No se cuentan servicios normales no únicos.", // 40
 
             // Redundant mods
             "Mods redundantes detectados", // 41
@@ -105,32 +105,30 @@ namespace UniqueBuildings
             "Abrir registro", // 62
             "Abre el registro del mod o, si no está disponible, la carpeta de registros.", // 63
 
-            // ---- NEW IN v0.9.0: still English, translate these ----
-            // Copy the wording from LocaleEN.cs. Keep **bold**, <angle>,
-            // \n line breaks and {0}/{1} placeholders exactly as they are.
-            "Status", // 64
-            "Other Unique Buildings", // 65
-            "Residential city-wide", // 66
-            "City-wide bonuses from **Residential** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Residential Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 67
-            "Commercial city-wide", // 68
-            "City-wide bonuses from **Commercial** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Commercial Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 69
-            "Industrial city-wide", // 70
-            "City-wide bonuses from **Industrial** Signature buildings. Office Signatures have their own rule below.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Industrial Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 71
-            "Office city-wide", // 72
-            "City-wide bonuses from **Office** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Office Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 73
-            "Other Unique city-wide", // 74
-            "City-wide bonuses from Unique buildings that are **not** zoned Signatures.\nIncludes buildings like city hall, city banks, and unique administration buildings.\n<First copy only> **(default)** = one city-wide bonus per building type.\n<No city-wide bonuses> = none from these buildings.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus. Extra copies need <Allow multiple copies>.\nOrdinary services that are not Unique buildings are never changed.", // 75
-            "City-wide Attractiveness", // 76
-            "<First copy only> = one city-wide Attractiveness bonus per eligible Unique or Signature type.\n<Vanilla stacking> = every copy contributes.\n<No attractiveness bonus> = eligible Unique and Signature contributions disabled.\n**Shows the selected rule, not a bonus number.**\nFor actual city modifier values, use **About > Status report to log**. Green building descriptions stay unchanged.", // 77
-            "Park district city bonus", // 78
-            "City-wide bonuses from Park districts (new in 1.7). This mod <does not reduce them>.\nThey need a Park district policy that grants the bonus plus matching park buildings in that district:\n**Zoo graduation** = zoos (college/university), **Maintenance** = amusement buildings, **Sickness** = nature reserves, **Tax tolerance** = city parks, **Park pride** = levelled park types.\nValues are vanilla, including the game's caps.", // 79
-            "City-wide bonus check", // 80
-            "Result of the last automatic check, comparing the game's own city-wide bonus result with this mod's result.\n**PASS** = only blocked copies lost their bonuses; Park district bonuses and everything else match the game.\n**CHECK** = something differs; send the log.\nThe check runs after loading a city, after changing a bonus setting, and after **About > Status report to log**. It needs the game unpaused for a few seconds.", // 81
-            "{0} Park districts | no city-wide park bonus yet", // 82
-            "{0} Park districts | Park pride {1} | Tax tolerance {2} | Zoo graduation {3}/{4} | Maintenance {5} | Sickness {6}", // 83
-            "Not run yet – unpause the game for a few seconds", // 84
+            // ---- New in v0.9.0 ----
+            "Estado", // 64
+            "Otros edificios únicos", // 65
+            "Residencial global", // 66
+            "Bonificaciones globales de edificios emblemáticos **residenciales**. La zona del edificio determina la regla.\n<Solo la primera copia> **(predeterminado)** = un bonus global por tipo emblemático.\n<Sin bonificaciones globales> = ninguno de emblemáticos residenciales.\n<Acumulación normal> = cada copia colocada añade su bonus.\n**El texto verde** sigue visible aunque el bonus se bloquee.", // 67
+            "Comercial global", // 68
+            "Bonificaciones globales de edificios emblemáticos **comerciales**. La zona del edificio determina la regla.\n<Solo la primera copia> **(predeterminado)** = un bonus global por tipo emblemático.\n<Sin bonificaciones globales> = ninguno de emblemáticos comerciales.\n<Acumulación normal> = cada copia colocada añade su bonus.\n**El texto verde** sigue visible aunque el bonus se bloquee.", // 69
+            "Industrial global", // 70
+            "Bonificaciones globales de edificios emblemáticos **industriales**. Los de oficinas tienen su propia regla más abajo.\n<Solo la primera copia> **(predeterminado)** = un bonus global por tipo emblemático.\n<Sin bonificaciones globales> = ninguno de emblemáticos industriales.\n<Acumulación normal> = cada copia colocada añade su bonus.\n**El texto verde** sigue visible aunque el bonus se bloquee.", // 71
+            "Oficinas global", // 72
+            "Bonificaciones globales de edificios emblemáticos **de oficinas**. La zona del edificio determina la regla.\n<Solo la primera copia> **(predeterminado)** = un bonus global por tipo emblemático.\n<Sin bonificaciones globales> = ninguno de emblemáticos de oficinas.\n<Acumulación normal> = cada copia colocada añade su bonus.\n**El texto verde** sigue visible aunque el bonus se bloquee.", // 73
+            "Otros únicos global", // 74
+            "Bonus globales de edificios únicos que **no** son emblemáticos de zona.\nIncluye ayuntamientos, bancos municipales y edificios administrativos únicos.\n<Solo la primera copia> **(predeterminado)** = un bonus global por tipo.\n<Sin bonificaciones globales> = ninguno de estos edificios.\n<Acumulación normal> = cada copia añade su bonus. Las copias extra requieren <Permitir varias copias>.\nLos servicios normales no únicos nunca se modifican.", // 75
+            "Atractivo de la ciudad", // 76
+            "<Solo primera copia> = un bonus de atractivo global por tipo único o emblemático compatible.\n<Acumulación original> = cada copia contribuye.\n<Sin bonus de atractivo> = desactiva las contribuciones compatibles.\n**Muestra la regla elegida, no el valor del bonus.**\nValores reales: **Acerca de > Informe de estado al registro**. Las descripciones verdes no cambian.", // 77
+            "Bonus de distritos de parques", // 78
+            "Bonificaciones globales de distritos de parques (novedad de 1.7). Este mod <no las reduce>.\nSe necesita una política de distrito que conceda el bonus y edificios de parque adecuados dentro del distrito:\n**Graduación de zoológico** = zoos (colegio/universidad), **Mantenimiento** = parques de atracciones, **Enfermedad** = reservas naturales, **Tolerancia fiscal** = parques urbanos, **Orgullo de parques** = tipos de parque subidos de nivel.\nValores originales, incluidos los límites del juego.", // 79
+            "Comprobación de bonus globales", // 80
+            "Última comprobación automática que compara los bonus globales del juego con el resultado del mod.\n**PASS** = solo las copias bloqueadas pierden bonus; los bonus de parques y lo demás coinciden con el juego.\n**CHECK** = hay diferencias; envía el registro.\nSe ejecuta al cargar la ciudad, cambiar una regla de bonus y usar **Acerca de > Informe de estado al registro**. Deja el juego sin pausa unos segundos.", // 81
+            "{0} distritos de parques | aún sin bonus global", // 82
+            "{0} distritos de parques | Orgullo {1} | Tolerancia fiscal {2} | Graduación zoo {3}/{4} | Mantenimiento {5} | Enfermedad {6}", // 83
+            "Sin comprobar – quita la pausa unos segundos", // 84
             "PASS | {0} | {1}", // 85
-            "CHECK – see log | {0} | {1}", // 86
+            "CHECK – ver registro | {0} | {1}", // 86
         };
 
         public LocaleES(UniqueBldgSettings setting)

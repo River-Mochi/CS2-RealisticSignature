@@ -26,20 +26,20 @@ namespace UniqueBuildings
             "Bonus degli edifici distintivi", // 3
             "Sblocco degli edifici distintivi", // 4
             "Posizionamento", // 5
-            "Stato", // 6
+            "Città attuale", // 6
             "Info", // 7
             "Debug / Registro", // 8
 
             // Signature Bonuses
             "Bonus cittadini degli edifici unici", // 9
-            "<Solo la prima copia> **(predefinito)** = un bonus cittadino per tipo di edificio unico.\n<Nessun bonus cittadino> = disattiva i bonus generali; attrattività separata.\n<Accumulo normale> = ogni copia contribuisce.\n**Le righe verdi** restano visibili anche se il bonus è bloccato.\nControlla **Azioni > Stato** o il rapporto nel registro.", // 10
+            "<Solo la prima copia> **(predefinito)** = una fonte di bonus cittadino per tipo unico o distintivo.\n<Nessun bonus cittadino> = disattiva i bonus cittadini generali di questi edifici. Attrattività separata.\n<Accumulo normale> = ogni copia piazzata conta.\n**Il testo verde** nella scheda descrive il bonus originale anche se bloccato.\nVedi **Stato** per i conteggi o **Informazioni > Rapporto di stato nel registro** per i valori reali dei modificatori cittadini.", // 10
             "Solo la prima copia", // 11
             "Nessun bonus cittadino", // 12
             "Accumulo normale", // 13
 
             // Independent city-wide Attractiveness
-            "Attrattiva cittadina", // 14
-            "<Solo prima copia> **(predefinito)** = un bonus cittadino di attrattività per tipo unico idoneo.\n<Accumulo standard> = tutte le copie contribuiscono.\n<Nessun bonus attrattiva> = questi bonus sono disattivati.\n<Segui impostazione cittadina> = applica la regola precedente.\n**L'attrattività richiama turisti.** Quella del singolo edificio resta invariata.\n**Le righe verdi** sono descrizioni statiche.", // 15
+            "Attrattività globale", // 14
+            "Una regola di attrattività cittadina per **tutti** gli edifici unici e distintivi, indipendentemente dalla zona.\n<Solo prima copia> **(predefinito)** = un bonus di attrattività globale per tipo idoneo.\n<Accumulo standard> = ogni copia aggiunge il suo bonus.\n<Nessun bonus attrattiva> = ignora l'attrattività globale degli edifici idonei.\n**L'attrattività richiama turisti.** Quella del singolo edificio resta invariata.\n**Il testo verde** resta visibile anche quando il bonus è bloccato.", // 15
             "Segui impostazione cittadina", // 16
             "Solo prima copia", // 17
             "Accumulo standard", // 18
@@ -70,11 +70,11 @@ namespace UniqueBuildings
             "Edifici distintivi", // 35
             "**Collocati** = tutti gli edifici distintivi.\n**Tipi** = modelli diversi.\n<Copie extra> = oltre il primo per tipo.\nConta anche edifici senza bonus cittadino.", // 36
             "Bonus cittadini degli edifici Signature", // 37
-            "**Attivi / Totale** = fornitori ammessi dalla regola generale / tutti quelli presenti.\n<Bloccati> = esclusi da quella regola, non tutte le copie extra.\n**Attrattiva indipendente:** i fornitori bloccati possono comunque dare attrattiva.\nEffetti locali separati.", // 38
+            "**Attivi / Totale** = fonti di bonus distintivi conteggiate dalle regole di gruppo / trovate in città.\n<Bloccati> = fonti escluse dalle regole, non tutti gli edifici extra.\n**Attrattività indipendente:** una fonte bloccata può contribuire se la relativa regola lo consente.\nEffetti locali e attrattività propria sono separati.", // 38
 
             // Other Unique city-wide bonuses
             "Bonus cittadini degli altri edifici unici", // 39
-            "Bonus degli edifici unici non Signature, come il Municipio.\nAttivi / Totale = fonti conteggiate / presenti. Bloccati = fonti escluse dalla regola. I servizi normali non sono inclusi.", // 40
+            "Bonus cittadini di edifici unici non distintivi, come il municipio.\n**Attivi / Totale** = fonti conteggiate dalla regola di gruppo / trovate.\n<Bloccati> = fonti escluse dalla regola. I servizi ordinari non unici non contano.", // 40
 
             // Redundant mods
             "Mod ridondanti rilevati", // 41
@@ -105,32 +105,30 @@ namespace UniqueBuildings
             "Apri registro", // 62
             "Apre il file di registro del mod oppure la cartella dei registri.", // 63
 
-            // ---- NEW IN v0.9.0: still English, translate these ----
-            // Copy the wording from LocaleEN.cs. Keep **bold**, <angle>,
-            // \n line breaks and {0}/{1} placeholders exactly as they are.
-            "Status", // 64
-            "Other Unique Buildings", // 65
-            "Residential city-wide", // 66
-            "City-wide bonuses from **Residential** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Residential Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 67
-            "Commercial city-wide", // 68
-            "City-wide bonuses from **Commercial** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Commercial Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 69
-            "Industrial city-wide", // 70
-            "City-wide bonuses from **Industrial** Signature buildings. Office Signatures have their own rule below.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Industrial Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 71
-            "Office city-wide", // 72
-            "City-wide bonuses from **Office** Signature buildings. A building's zone decides which rule applies.\n<First copy only> **(default)** = one city-wide bonus per Signature type.\n<No city-wide bonuses> = none from Office Signatures.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n**Green bonus text** in building panels stays visible, even when the bonus is blocked.", // 73
-            "Other Unique city-wide", // 74
-            "City-wide bonuses from Unique buildings that are **not** zoned Signatures.\nIncludes buildings like city hall, city banks, and unique administration buildings.\n<First copy only> **(default)** = one city-wide bonus per building type.\n<No city-wide bonuses> = none from these buildings.\n<Vanilla Stacked Bonuses> = every placed copy adds its bonus. Extra copies need <Allow multiple copies>.\nOrdinary services that are not Unique buildings are never changed.", // 75
-            "City-wide Attractiveness", // 76
-            "<First copy only> = one city-wide Attractiveness bonus per eligible Unique or Signature type.\n<Vanilla stacking> = every copy contributes.\n<No attractiveness bonus> = eligible Unique and Signature contributions disabled.\n**Shows the selected rule, not a bonus number.**\nFor actual city modifier values, use **About > Status report to log**. Green building descriptions stay unchanged.", // 77
-            "Park district city bonus", // 78
-            "City-wide bonuses from Park districts (new in 1.7). This mod <does not reduce them>.\nThey need a Park district policy that grants the bonus plus matching park buildings in that district:\n**Zoo graduation** = zoos (college/university), **Maintenance** = amusement buildings, **Sickness** = nature reserves, **Tax tolerance** = city parks, **Park pride** = levelled park types.\nValues are vanilla, including the game's caps.", // 79
-            "City-wide bonus check", // 80
-            "Result of the last automatic check, comparing the game's own city-wide bonus result with this mod's result.\n**PASS** = only blocked copies lost their bonuses; Park district bonuses and everything else match the game.\n**CHECK** = something differs; send the log.\nThe check runs after loading a city, after changing a bonus setting, and after **About > Status report to log**. It needs the game unpaused for a few seconds.", // 81
-            "{0} Park districts | no city-wide park bonus yet", // 82
-            "{0} Park districts | Park pride {1} | Tax tolerance {2} | Zoo graduation {3}/{4} | Maintenance {5} | Sickness {6}", // 83
-            "Not run yet – unpause the game for a few seconds", // 84
+            // ---- New in v0.9.0 ----
+            "Stato", // 64
+            "Altri edifici unici", // 65
+            "Residenziale globale", // 66
+            "Bonus cittadini degli edifici distintivi **residenziali**. La zona dell'edificio determina la regola.\n<Solo la prima copia> **(predefinito)** = un bonus cittadino per tipo distintivo.\n<Nessun bonus cittadino> = nessuno dagli edifici distintivi residenziali.\n<Accumulo normale> = ogni copia piazzata aggiunge il suo bonus.\n**Il testo verde** resta visibile anche se il bonus è bloccato.", // 67
+            "Commerciale globale", // 68
+            "Bonus cittadini degli edifici distintivi **commerciali**. La zona dell'edificio determina la regola.\n<Solo la prima copia> **(predefinito)** = un bonus cittadino per tipo distintivo.\n<Nessun bonus cittadino> = nessuno dagli edifici distintivi commerciali.\n<Accumulo normale> = ogni copia piazzata aggiunge il suo bonus.\n**Il testo verde** resta visibile anche se il bonus è bloccato.", // 69
+            "Industriale globale", // 70
+            "Bonus cittadini degli edifici distintivi **industriali**. Gli uffici distintivi hanno una regola separata qui sotto.\n<Solo la prima copia> **(predefinito)** = un bonus cittadino per tipo distintivo.\n<Nessun bonus cittadino> = nessuno dagli edifici distintivi industriali.\n<Accumulo normale> = ogni copia piazzata aggiunge il suo bonus.\n**Il testo verde** resta visibile anche se il bonus è bloccato.", // 71
+            "Uffici globale", // 72
+            "Bonus cittadini degli edifici distintivi **per uffici**. La zona dell'edificio determina la regola.\n<Solo la prima copia> **(predefinito)** = un bonus cittadino per tipo distintivo.\n<Nessun bonus cittadino> = nessuno dagli edifici distintivi per uffici.\n<Accumulo normale> = ogni copia piazzata aggiunge il suo bonus.\n**Il testo verde** resta visibile anche se il bonus è bloccato.", // 73
+            "Altri unici globale", // 74
+            "Bonus cittadini degli edifici unici che **non** sono distintivi di zona.\nAd esempio municipio, banche cittadine ed edifici amministrativi unici.\n<Solo la prima copia> **(predefinito)** = un bonus cittadino per tipo.\n<Nessun bonus cittadino> = nessuno da questi edifici.\n<Accumulo normale> = ogni copia aggiunge il suo bonus. Le copie extra richiedono <Consenti più copie>.\nI servizi ordinari non unici non vengono modificati.", // 75
+            "Attrattività cittadina", // 76
+            "<Solo prima copia> = un bonus di attrattività globale per tipo unico o distintivo idoneo.\n<Accumulo standard> = ogni copia contribuisce.\n<Nessun bonus attrattiva> = contributi idonei disattivati.\n**Mostra la regola scelta, non un valore del bonus.**\nValori reali: **Informazioni > Rapporto di stato nel registro**. Le descrizioni verdi non cambiano.", // 77
+            "Bonus dei distretti parco", // 78
+            "Bonus cittadini dei distretti parco (novità 1.7). Il mod <non li riduce>.\nServono una politica di distretto che concede il bonus e gli edifici parco corrispondenti nel distretto:\n**Diplomi zoo** = zoo (college/università), **Manutenzione** = parchi divertimento, **Malattia** = riserve naturali, **Tolleranza fiscale** = parchi cittadini, **Orgoglio dei parchi** = tipi di parco saliti di livello.\nValori originali, inclusi i limiti del gioco.", // 79
+            "Verifica bonus globali", // 80
+            "Ultima verifica automatica dei bonus cittadini del gioco rispetto al risultato del mod.\n**PASS** = solo le copie bloccate perdono i bonus; quelli dei parchi e tutto il resto corrispondono al gioco.\n**CHECK** = differenza; invia il registro.\nVerifica al caricamento, dopo una modifica ai bonus e dopo **Informazioni > Rapporto di stato nel registro**. Lascia il gioco senza pausa per qualche secondo.", // 81
+            "{0} distretti parco | nessun bonus globale per ora", // 82
+            "{0} distretti parco | Orgoglio {1} | Tolleranza fiscale {2} | Diplomi zoo {3}/{4} | Manutenzione {5} | Malattia {6}", // 83
+            "Non verificato – togli la pausa per qualche secondo", // 84
             "PASS | {0} | {1}", // 85
-            "CHECK – see log | {0} | {1}", // 86
+            "CHECK – vedi registro | {0} | {1}", // 86
         };
 
         public LocaleIT(UniqueBldgSettings setting)
