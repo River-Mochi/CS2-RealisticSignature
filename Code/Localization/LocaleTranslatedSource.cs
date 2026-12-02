@@ -9,6 +9,8 @@
 // File: Localization/LocaleTranslatedSource.cs
 // Entries follow the Options section order in LocaleEN.cs.
 // LocaleEN.cs remains the source of truth.
+// Index 16 is retired (the removed "Follow city-wide setting" option);
+// it stays reserved so later indexes never shift.
 
 namespace UniqueBuildings
 {
@@ -32,14 +34,17 @@ namespace UniqueBuildings
             Dictionary<string, int> indexCounts)
         {
             string[] t = Text;
-            if (t.Length != 64)
-                throw new InvalidOperationException("Signature locale must have all 64 entries.");
+            if (t.Length != 87)
+                throw new InvalidOperationException("Signature locale must have all 87 entries.");
 
             return new Dictionary<string, string>
-                { { m_Setting.GetSettingsLocaleID(), t[0] },
+            {
+                { m_Setting.GetSettingsLocaleID(), t[0] },
                 { m_Setting.GetOptionTabLocaleID(UniqueBldgSettings.ActionsTab), t[1] },
+                { m_Setting.GetOptionTabLocaleID(UniqueBldgSettings.StatusTab), t[64] },
                 { m_Setting.GetOptionTabLocaleID(UniqueBldgSettings.AboutTab), t[2] },
                 { m_Setting.GetOptionGroupLocaleID(UniqueBldgSettings.BonusGroup), t[3] },
+                { m_Setting.GetOptionGroupLocaleID(UniqueBldgSettings.OtherUniqueGroup), t[65] },
                 { m_Setting.GetOptionGroupLocaleID(UniqueBldgSettings.UnlockGroup), t[4] },
                 { m_Setting.GetOptionGroupLocaleID(UniqueBldgSettings.PlacementGroup), t[5] },
                 { m_Setting.GetOptionGroupLocaleID(UniqueBldgSettings.SignatureStatusGroup), t[6] },
@@ -47,12 +52,21 @@ namespace UniqueBuildings
                 { m_Setting.GetOptionGroupLocaleID(UniqueBldgSettings.DebugGroup), t[8] },
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.SignatureBonuses)), t[9] },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.SignatureBonuses)), t[10] },
+                { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.ResidentialSignatureBonuses)), t[66] },
+                { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.ResidentialSignatureBonuses)), t[67] },
+                { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.CommercialSignatureBonuses)), t[68] },
+                { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.CommercialSignatureBonuses)), t[69] },
+                { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.IndustrialSignatureBonuses)), t[70] },
+                { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.IndustrialSignatureBonuses)), t[71] },
+                { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.OfficeSignatureBonuses)), t[72] },
+                { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.OfficeSignatureBonuses)), t[73] },
+                { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.OtherUniqueBonuses)), t[74] },
+                { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.OtherUniqueBonuses)), t[75] },
                 { m_Setting.GetEnumValueLocaleID(SignatureBonusMode.FirstCopyOnly), t[11] },
                 { m_Setting.GetEnumValueLocaleID(SignatureBonusMode.NoBonuses), t[12] },
                 { m_Setting.GetEnumValueLocaleID(SignatureBonusMode.VanillaStacking), t[13] },
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.AttractivenessBonuses)), t[14] },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.AttractivenessBonuses)), t[15] },
-                { m_Setting.GetEnumValueLocaleID(SignatureAttractivenessMode.FollowCityWide), t[16] },
                 { m_Setting.GetEnumValueLocaleID(SignatureAttractivenessMode.FirstCopyOnly), t[17] },
                 { m_Setting.GetEnumValueLocaleID(SignatureAttractivenessMode.VanillaStacking), t[18] },
                 { m_Setting.GetEnumValueLocaleID(SignatureAttractivenessMode.NoBonuses), t[19] },
@@ -77,8 +91,12 @@ namespace UniqueBuildings
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.StatusCityWideEffects)), t[38] },
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.StatusOtherUniqueBonuses)), t[39] },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.StatusOtherUniqueBonuses)), t[40] },
-                { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.StatusAttractivenessMode)), t[14] },
-                { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.StatusAttractivenessMode)), t[15] },
+                { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.StatusAttractivenessMode)), t[76] },
+                { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.StatusAttractivenessMode)), t[77] },
+                { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.StatusParkDistrictBonus)), t[78] },
+                { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.StatusParkDistrictBonus)), t[79] },
+                { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.StatusBonusCheck)), t[80] },
+                { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.StatusBonusCheck)), t[81] },
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.StatusRedundantMods)), t[41] },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.StatusRedundantMods)), t[42] },
                 { LocaleEN.KeyStatusNoCity, t[43] },
@@ -92,6 +110,11 @@ namespace UniqueBuildings
                 { LocaleEN.KeyStatusSignatureSummaryLine, t[51] },
                 { LocaleEN.KeyStatusCityProvidersLine, t[52] },
                 { LocaleEN.KeyStatusNone, t[53] },
+                { LocaleEN.KeyStatusParkBonusNone, t[82] },
+                { LocaleEN.KeyStatusParkBonusLine, t[83] },
+                { LocaleEN.KeyStatusCheckNotRun, t[84] },
+                { LocaleEN.KeyStatusCheckPass, t[85] },
+                { LocaleEN.KeyStatusCheckFail, t[86] },
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.ModNameDisplay)), t[54] },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.ModNameDisplay)), t[55] },
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.ModVersionDisplay)), t[56] },

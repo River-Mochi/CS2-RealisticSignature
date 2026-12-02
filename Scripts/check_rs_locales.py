@@ -5,7 +5,7 @@
 # See LICENSE and LICENSE-EXCEPTION in the project root.
 # ================= </copyright> ======================
 #
-# Checks the 64-entry array localization used by Realistic Signature.
+# Checks the array localization used by Realistic Signature.
 # Run from the repository root: py Scripts/check_rs_locales.py
 
 from __future__ import annotations
@@ -31,7 +31,11 @@ LOCALES = ROOT / "Code" / "Localization"
 ENTRY = re.compile(r'^\s*("(?:\\.|[^"\\])*"),\s*//\s*(\d+)\s*$')
 INDEX = re.compile(r'^t\[(\d+)\]$')
 HIGHLIGHT = re.compile(r'<([^<>\n]+)>')
-NUM_ENTRIES = 64
+NUM_ENTRIES = 87
+
+# Index 16 held the removed "Follow city-wide setting" option. It stays
+# reserved in every language file so later indexes never shift.
+RETIRED_ENTRIES = {16}
 
 
 def normalize_source_key(expression: str) -> str:
@@ -92,8 +96,14 @@ def check() -> int:
             errors.append(f"Mapper key {key} does not refer to a numbered t[index]")
             continue
         mapper_indexes.append(int(match.group(1)))
-    if set(mapper_indexes) != set(range(NUM_ENTRIES)):
-        errors.append("The mapper does not use all 64 translation entries")
+    expected_indexes = set(range(NUM_ENTRIES)) - RETIRED_ENTRIES
+    if set(mapper_indexes) != expected_indexes:
+        unmapped = sorted(expected_indexes - set(mapper_indexes))
+        retired_used = sorted(set(mapper_indexes) & RETIRED_ENTRIES)
+        errors.append(
+            f"The mapper must use every translation entry except "
+            f"{sorted(RETIRED_ENTRIES)}; unmapped={unmapped}, "
+            f"retired but mapped={retired_used}")
 
     english_by_key = {key: literal_text(value) for key, value in english}
     languages = sorted(
