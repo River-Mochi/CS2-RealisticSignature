@@ -29,6 +29,13 @@ namespace UniqueBuildings
         public const string KeyStatusCityProvidersLine = "RealisticSignature.Status.CityProviders";
         public const string KeyStatusNone = "RealisticSignature.Status.None";
 
+        // English only for now; translated locales fall back to these entries.
+        public const string KeyStatusParkBonusNone = "RealisticSignature.Status.ParkBonusNone";
+        public const string KeyStatusParkBonusLine = "RealisticSignature.Status.ParkBonusLine";
+        public const string KeyStatusCheckNotRun = "RealisticSignature.Status.CheckNotRun";
+        public const string KeyStatusCheckPass = "RealisticSignature.Status.CheckPass";
+        public const string KeyStatusCheckFail = "RealisticSignature.Status.CheckFail";
+
         private readonly UniqueBldgSettings m_Setting;
 
         public LocaleEN(UniqueBldgSettings setting)
@@ -188,6 +195,20 @@ namespace UniqueBuildings
                     "<Follow city-wide setting> = use the general rule above.\n" +
                     "**Shows the selected rule, not a bonus number.**\n" +
                     "For actual city modifier values, use **About > Status report to log**. Green building descriptions stay unchanged." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.StatusParkDistrictBonus)), "Park district city bonus" },
+                { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.StatusParkDistrictBonus)),
+                    "City-wide bonuses from Park districts (new in 1.7). This mod <does not reduce them>.\n" +
+                    "They need a Park district policy that grants the bonus plus matching park buildings in that district:\n" +
+                    "**Zoo graduation** = zoos (college/university), **Maintenance** = amusement buildings, " +
+                    "**Sickness** = nature reserves, **Tax tolerance** = city parks, **Park pride** = levelled park types.\n" +
+                    "Values are vanilla, including the game's caps." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.StatusBonusCheck)), "City-wide bonus check" },
+                { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.StatusBonusCheck)),
+                    "Result of the last automatic check, comparing the game's own city-wide bonus result with this mod's result.\n" +
+                    "**PASS** = only blocked copies lost their bonuses; Park district bonuses and everything else match the game.\n" +
+                    "**CHECK** = something differs; send the log.\n" +
+                    "The check runs after loading a city, after changing a bonus setting, and after **About > Status report to log**. " +
+                    "It needs the game unpaused for a few seconds." },
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.StatusRedundantMods)), "Redundant mods detected" },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.StatusRedundantMods)),
                     "**None** = no known redundant Unique-placement mod detected.\n" +
@@ -207,6 +228,11 @@ namespace UniqueBuildings
                 { KeyStatusSignatureSummaryLine, "{0} placed | {1} types | {2} extra copies" },
                 { KeyStatusCityProvidersLine, "{0}/{1} active | {2} blocked" },
                 { KeyStatusNone, "None" },
+                { KeyStatusParkBonusNone, "{0} Park districts | no city-wide park bonus yet" },
+                { KeyStatusParkBonusLine, "{0} Park districts | Park pride {1} | Tax tolerance {2} | Zoo graduation {3}/{4} | Maintenance {5} | Sickness {6}" },
+                { KeyStatusCheckNotRun, "Not run yet – unpause the game for a few seconds" },
+                { KeyStatusCheckPass, "PASS | {0} | {1}" },
+                { KeyStatusCheckFail, "CHECK – see log | {0} | {1}" },
 
                 // About
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.ModNameDisplay)), "Mod" },

@@ -53,7 +53,28 @@ namespace UniqueBuildings
         {
             base.OnGameLoaded(serializationContext);
             m_LastVerifyKey = string.Empty;
+            SignatureScanState.ClearVerifyResult();
             RequestVerification("city load");
+        }
+
+        /// <summary>
+        /// Current Park (leisure) district city bonus, computed with the same
+        /// inputs vanilla CityModifierUpdateSystem uses. For the Status panel.
+        /// </summary>
+        public bool TryGetParkBonus(
+            out CityModifierUpdateSystem.LeisureCityBonus bonus,
+            out int parkDistricts)
+        {
+            bonus = default;
+            parkDistricts = 0;
+
+            if (m_CityQuery.CalculateEntityCount() != 1)
+                return false;
+
+            CompleteDependency();
+            bonus = GetLeisureCityBonus(m_CityQuery.GetSingletonEntity());
+            parkDistricts = m_LeisureDistrictQuery.CalculateEntityCount();
+            return true;
         }
 
         private void CreateVerificationQueries()
@@ -158,6 +179,14 @@ namespace UniqueBuildings
             bool changesPass = unexpected.Count == 0;
             bool expectNoChange = citySuppressed == 0 && attrSuppressed == 0;
             bool noChangePass = !expectNoChange || modChanges.Count == 0;
+
+            // Keep the Status row current even when the log line is skipped.
+            // Periodic debug passes keep the last requested reason.
+            SignatureScanState.SetVerifyResult(
+                parityPass && changesPass && leisureKept && noChangePass,
+                forced || !SignatureScanState.HasVerifyResult
+                    ? reason
+                    : SignatureScanState.VerifyReason);
 
             string key = $"{parityPass}|{changesPass}|{leisureKept}|{noChangePass}|" +
                 $"{cityMode}|{attrMode}|{citySuppressed}|{attrSuppressed}|" +

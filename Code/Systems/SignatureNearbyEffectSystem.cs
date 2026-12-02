@@ -37,6 +37,7 @@ namespace UniqueBuildings
         private UpdateSystem m_UpdateSystem = null!;
         private NearbySignatureMode m_AppliedMode = NearbySignatureMode.Vanilla;
         private bool m_NeedsReconcile = true;
+        private int m_LastPeriodicRemoved = -1;
 
         protected override void OnCreate()
         {
@@ -310,8 +311,23 @@ namespace UniqueBuildings
 
             m_AppliedMode = mode;
 #if DEBUG
-            if (logResult)
+            if (logResult && periodicRemovalOnly)
             {
+                // Runs every 256 ticks: log only when the count changes.
+                // Removed > 0 here is expected for efficiency-scaled Unique
+                // duplicates (e.g. service buildings) that vanilla re-adds.
+                if (removed != m_LastPeriodicRemoved)
+                {
+                    LogUtils.Info($"{Mod.ModTag} Nearby periodic check: Mode={mode} | " +
+                        $"duplicate effects vanilla re-added and mod removed={removed} " +
+                        "(logged again only when this changes).");
+                }
+
+                m_LastPeriodicRemoved = removed;
+            }
+            else if (logResult)
+            {
+                m_LastPeriodicRemoved = -1;
                 LogUtils.Info($"{Mod.ModTag} Nearby Signature reconcile ({reason}): " +
                     $"Mode={mode} | Eligible={buildings.Count} | " +
                     $"Types={firstByPrefab.Count} | ActiveEffects={enabled} | Removed={removed}.");

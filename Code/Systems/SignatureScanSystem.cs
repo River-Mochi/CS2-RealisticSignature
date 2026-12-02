@@ -208,6 +208,23 @@ namespace UniqueBuildings
                 }
             }
 
+            SignatureCityModifierFilterSystem? filter =
+                World.GetExistingSystemManaged<SignatureCityModifierFilterSystem>();
+            if (filter != null &&
+                filter.TryGetParkBonus(
+                    out CityModifierUpdateSystem.LeisureCityBonus parkBonus,
+                    out int parkDistricts))
+            {
+                SignatureScanState.SetParkBonus(
+                    parkDistricts,
+                    parkBonus.m_ParkPride,
+                    parkBonus.m_TaxTolerance,
+                    parkBonus.m_MaintenanceEfficiency,
+                    parkBonus.m_SicknessChance,
+                    parkBonus.m_ZooGraduation.x,
+                    parkBonus.m_ZooGraduation.y);
+            }
+
             SignatureScanState.SetSnapshot(
                 simulationFrame,
                 signaturePrefabs.Length,

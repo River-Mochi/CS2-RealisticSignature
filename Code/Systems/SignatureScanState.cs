@@ -36,6 +36,37 @@ namespace UniqueBuildings
 
         public static int OtherUniqueTotalProviders { get; private set; }
 
+        // 1.7 Park (leisure) district city bonus, same inputs as vanilla.
+        public static bool HasParkBonus { get; private set; }
+
+        public static int ParkDistricts { get; private set; }
+
+        public static float ParkPride { get; private set; }
+
+        public static float ParkTaxTolerance { get; private set; }
+
+        public static float ParkMaintenance { get; private set; }
+
+        public static float ParkSickness { get; private set; }
+
+        public static float ParkZooCollege { get; private set; }
+
+        public static float ParkZooUniversity { get; private set; }
+
+        // Last [1.7 Verify] result. Kept across Clear(): Clear() runs on every
+        // bonus reconcile, but the check result only changes on a vanilla tick.
+        public static bool HasVerifyResult { get; private set; }
+
+        public static bool VerifyPassed { get; private set; }
+
+        public static string VerifyReason { get; private set; } = string.Empty;
+
+        public static System.DateTime VerifyTime { get; private set; }
+
+        public static bool ParkBonusActive =>
+            ParkPride != 0f || ParkTaxTolerance != 0f || ParkMaintenance != 0f ||
+            ParkSickness != 0f || ParkZooCollege != 0f || ParkZooUniversity != 0f;
+
         public static int OtherUniqueBlockedProviders =>
             System.Math.Max(0, OtherUniqueTotalProviders - OtherUniqueActiveProviders);
 
@@ -88,6 +119,48 @@ namespace UniqueBuildings
             s_UiVersion++;
         }
 
+        public static void SetParkBonus(
+            int districts,
+            float parkPride,
+            float taxTolerance,
+            float maintenance,
+            float sickness,
+            float zooCollege,
+            float zooUniversity)
+        {
+            HasParkBonus = true;
+            ParkDistricts = districts;
+            ParkPride = parkPride;
+            ParkTaxTolerance = taxTolerance;
+            ParkMaintenance = maintenance;
+            ParkSickness = sickness;
+            ParkZooCollege = zooCollege;
+            ParkZooUniversity = zooUniversity;
+        }
+
+        public static void SetVerifyResult(bool passed, string reason)
+        {
+            bool changed = !HasVerifyResult || VerifyPassed != passed ||
+                VerifyReason != reason;
+
+            HasVerifyResult = true;
+            VerifyPassed = passed;
+            VerifyReason = reason ?? string.Empty;
+            VerifyTime = System.DateTime.Now;
+
+            // Debug builds check every 256 ticks; refresh the UI only on change.
+            if (changed)
+                s_UiVersion++;
+        }
+
+        public static void ClearVerifyResult()
+        {
+            HasVerifyResult = false;
+            VerifyPassed = false;
+            VerifyReason = string.Empty;
+            s_UiVersion++;
+        }
+
         public static void Clear()
         {
             HasSnapshot = false;
@@ -100,6 +173,7 @@ namespace UniqueBuildings
             TotalCityWideProviders = 0;
             OtherUniqueActiveProviders = 0;
             OtherUniqueTotalProviders = 0;
+            HasParkBonus = false;
 
             s_UiVersion++;
         }

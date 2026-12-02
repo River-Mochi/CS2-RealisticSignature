@@ -233,6 +233,76 @@ namespace UniqueBuildings
         }
 
         [Exclude]
+        [SettingsUIValueVersion(typeof(SignatureScanState), nameof(SignatureScanState.GetUiVersion))]
+        [SettingsUISection(ActionsTab, SignatureStatusGroup)]
+        public LocalizedString StatusParkDistrictBonus
+        {
+            get
+            {
+                if (!IsCityLoaded())
+                    return LocalizedString.Value("—");
+
+                RefreshStatusIfNeeded();
+
+                if (!SignatureScanState.HasSnapshot || !SignatureScanState.HasParkBonus)
+                    return LocalizedString.Id(LocaleEN.KeyStatusLoading);
+
+                if (!SignatureScanState.ParkBonusActive)
+                {
+                    return LocalizedString.Value(LocaleUtils.SafeFormat(
+                        LocaleEN.KeyStatusParkBonusNone,
+                        "{0} Park districts | no city-wide park bonus yet",
+                        SignatureScanState.ParkDistricts));
+                }
+
+                return LocalizedString.Value(LocaleUtils.SafeFormat(
+                    LocaleEN.KeyStatusParkBonusLine,
+                    "{0} Park districts | Park pride {1} | Tax tolerance {2} | Zoo graduation {3}/{4} | Maintenance {5} | Sickness {6}",
+                    SignatureScanState.ParkDistricts,
+                    Signed(SignatureScanState.ParkPride),
+                    Signed(SignatureScanState.ParkTaxTolerance),
+                    Signed(SignatureScanState.ParkZooCollege),
+                    Signed(SignatureScanState.ParkZooUniversity),
+                    Signed(SignatureScanState.ParkMaintenance * 100f) + "%",
+                    Signed(SignatureScanState.ParkSickness * 100f) + "%"));
+            }
+        }
+
+        [Exclude]
+        [SettingsUIValueVersion(typeof(SignatureScanState), nameof(SignatureScanState.GetUiVersion))]
+        [SettingsUISection(ActionsTab, SignatureStatusGroup)]
+        public LocalizedString StatusBonusCheck
+        {
+            get
+            {
+                if (!IsCityLoaded())
+                    return LocalizedString.Value("—");
+
+                if (!SignatureScanState.HasVerifyResult)
+                    return LocalizedString.Id(LocaleEN.KeyStatusCheckNotRun);
+
+                string time = SignatureScanState.VerifyTime.ToString(
+                    "HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+
+                return LocalizedString.Value(LocaleUtils.SafeFormat(
+                    SignatureScanState.VerifyPassed
+                        ? LocaleEN.KeyStatusCheckPass
+                        : LocaleEN.KeyStatusCheckFail,
+                    SignatureScanState.VerifyPassed
+                        ? "PASS | {0} | {1}"
+                        : "CHECK – see log | {0} | {1}",
+                    SignatureScanState.VerifyReason,
+                    time));
+            }
+        }
+
+        private static string Signed(float value)
+        {
+            return value.ToString(
+                "+0.##;-0.##;0", System.Globalization.CultureInfo.InvariantCulture);
+        }
+
+        [Exclude]
         [SettingsUIValueVersion(typeof(UniqueModsCompatibility), nameof(UniqueModsCompatibility.GetUiVersion))]
         [SettingsUISection(ActionsTab, SignatureStatusGroup)]
         public LocalizedString StatusRedundantMods =>
