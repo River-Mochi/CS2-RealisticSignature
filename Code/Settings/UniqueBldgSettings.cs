@@ -38,6 +38,8 @@ namespace UniqueBuildings
 
     public enum SignatureAttractivenessMode
     {
+        // Retired in settings version 2: with one rule per zone there is no
+        // single city-wide rule to follow. Kept so old saves still load.
         FollowCityWide = 0,
         FirstCopyOnly = 1,
         VanillaStacking = 2,
@@ -45,19 +47,21 @@ namespace UniqueBuildings
     }
 
     [FileLocation("ModsSettings/RealisticSignatureBuildings/RealisticSignatureBuildings")]
-    [SettingsUITabOrder(ActionsTab, AboutTab)]
+    [SettingsUITabOrder(ActionsTab, StatusTab, AboutTab)]
     [SettingsUIGroupOrder(
-        BonusGroup, UnlockGroup, PlacementGroup, SignatureStatusGroup,
-        AboutInfoGroup, DebugGroup)]
+        BonusGroup, OtherUniqueGroup, UnlockGroup, PlacementGroup,
+        SignatureStatusGroup, AboutInfoGroup, DebugGroup)]
     [SettingsUIShowGroupName(
-        BonusGroup, UnlockGroup, PlacementGroup, SignatureStatusGroup,
-        DebugGroup)]
+        BonusGroup, OtherUniqueGroup, UnlockGroup, PlacementGroup,
+        SignatureStatusGroup, DebugGroup)]
     public sealed class UniqueBldgSettings : ModSetting
     {
         public const string ActionsTab = "Actions";
+        public const string StatusTab = "Status";
         public const string AboutTab = "About";
 
         public const string BonusGroup = "Bonuses";
+        public const string OtherUniqueGroup = "OtherUnique";
         public const string UnlockGroup = "Unlocks";
         public const string PlacementGroup = "Placement";
         public const string SignatureStatusGroup = "SignatureStatus";
@@ -103,11 +107,6 @@ namespace UniqueBuildings
         [SettingsUISection(ActionsTab, BonusGroup)]
         public SignatureBonusMode OfficeSignatureBonuses { get; set; }
 
-        [SettingsUIDropdown(typeof(UniqueBldgSettings), nameof(GetSignatureBonusDropdownItems))]
-        [SettingsUISetter(typeof(UniqueBldgSettings), nameof(SetOtherUniqueBonuses))]
-        [SettingsUISection(ActionsTab, BonusGroup)]
-        public SignatureBonusMode OtherUniqueBonuses { get; set; }
-
         [SettingsUIDropdown(typeof(UniqueBldgSettings), nameof(GetAttractivenessDropdownItems))]
         [SettingsUISetter(typeof(UniqueBldgSettings), nameof(SetAttractivenessBonuses))]
         [SettingsUISection(ActionsTab, BonusGroup)]
@@ -117,6 +116,15 @@ namespace UniqueBuildings
         [SettingsUISetter(typeof(UniqueBldgSettings), nameof(SetNearbySignatureEffects))]
         [SettingsUISection(ActionsTab, BonusGroup)]
         public NearbySignatureMode NearbySignatureEffects { get; set; }
+
+        // --------------------
+        // Other Unique buildings (not zoned Signatures)
+        // --------------------
+
+        [SettingsUIDropdown(typeof(UniqueBldgSettings), nameof(GetSignatureBonusDropdownItems))]
+        [SettingsUISetter(typeof(UniqueBldgSettings), nameof(SetOtherUniqueBonuses))]
+        [SettingsUISection(ActionsTab, OtherUniqueGroup)]
+        public SignatureBonusMode OtherUniqueBonuses { get; set; }
 
         // --------------------
         // Signature Unlocks
@@ -153,7 +161,7 @@ namespace UniqueBuildings
 
         [Exclude]
         [SettingsUIValueVersion(typeof(UniquePlacementState), nameof(UniquePlacementState.GetUiVersion))]
-        [SettingsUISection(ActionsTab, SignatureStatusGroup)]
+        [SettingsUISection(StatusTab, SignatureStatusGroup)]
         public LocalizedString StatusPlacementRule
         {
             get
@@ -171,7 +179,7 @@ namespace UniqueBuildings
 
         [Exclude]
         [SettingsUIValueVersion(typeof(SignatureScanState), nameof(SignatureScanState.GetUiVersion))]
-        [SettingsUISection(ActionsTab, SignatureStatusGroup)]
+        [SettingsUISection(StatusTab, SignatureStatusGroup)]
         public LocalizedString StatusSignatureSummary
         {
             get
@@ -195,7 +203,7 @@ namespace UniqueBuildings
 
         [Exclude]
         [SettingsUIValueVersion(typeof(SignatureScanState), nameof(SignatureScanState.GetUiVersion))]
-        [SettingsUISection(ActionsTab, SignatureStatusGroup)]
+        [SettingsUISection(StatusTab, SignatureStatusGroup)]
         public LocalizedString StatusCityWideEffects
         {
             get
@@ -219,7 +227,7 @@ namespace UniqueBuildings
 
         [Exclude]
         [SettingsUIValueVersion(typeof(SignatureScanState), nameof(SignatureScanState.GetUiVersion))]
-        [SettingsUISection(ActionsTab, SignatureStatusGroup)]
+        [SettingsUISection(StatusTab, SignatureStatusGroup)]
         public LocalizedString StatusOtherUniqueBonuses
         {
             get
@@ -243,7 +251,7 @@ namespace UniqueBuildings
 
         [Exclude]
         [SettingsUIValueVersion(typeof(SignatureScanState), nameof(SignatureScanState.GetUiVersion))]
-        [SettingsUISection(ActionsTab, SignatureStatusGroup)]
+        [SettingsUISection(StatusTab, SignatureStatusGroup)]
         public LocalizedString StatusAttractivenessMode
         {
             get
@@ -263,7 +271,7 @@ namespace UniqueBuildings
 
         [Exclude]
         [SettingsUIValueVersion(typeof(SignatureScanState), nameof(SignatureScanState.GetUiVersion))]
-        [SettingsUISection(ActionsTab, SignatureStatusGroup)]
+        [SettingsUISection(StatusTab, SignatureStatusGroup)]
         public LocalizedString StatusParkDistrictBonus
         {
             get
@@ -299,7 +307,7 @@ namespace UniqueBuildings
 
         [Exclude]
         [SettingsUIValueVersion(typeof(SignatureScanState), nameof(SignatureScanState.GetUiVersion))]
-        [SettingsUISection(ActionsTab, SignatureStatusGroup)]
+        [SettingsUISection(StatusTab, SignatureStatusGroup)]
         public LocalizedString StatusBonusCheck
         {
             get
@@ -333,7 +341,7 @@ namespace UniqueBuildings
 
         [Exclude]
         [SettingsUIValueVersion(typeof(UniqueModsCompatibility), nameof(UniqueModsCompatibility.GetUiVersion))]
-        [SettingsUISection(ActionsTab, SignatureStatusGroup)]
+        [SettingsUISection(StatusTab, SignatureStatusGroup)]
         public LocalizedString StatusRedundantMods =>
             UniqueModsCompatibility.HasRedundantMods
                 ? LocalizedString.Value(UniqueModsCompatibility.StatusText)
@@ -422,21 +430,32 @@ namespace UniqueBuildings
         }
 
         /// <summary>
-        /// One-time copy of the old single city-wide rule into every
-        /// category, so players keep their previous choice. Call after load.
+        /// Brings older saved settings forward, so players keep their previous
+        /// choice. Call after load. Version 1 copies the old single city-wide
+        /// rule into every category; version 2 drops the retired
+        /// "Follow city-wide setting" Attractiveness option.
         /// </summary>
         public bool MigrateLegacySettings()
         {
-            if (SettingsVersion >= 1)
+            if (SettingsVersion >= 2)
                 return false;
 
-            SignatureBonusMode legacy = BonusRules.Normalize(SignatureBonuses);
-            ResidentialSignatureBonuses = legacy;
-            CommercialSignatureBonuses = legacy;
-            IndustrialSignatureBonuses = legacy;
-            OfficeSignatureBonuses = legacy;
-            OtherUniqueBonuses = legacy;
-            SettingsVersion = 1;
+            if (SettingsVersion < 1)
+            {
+                SignatureBonusMode legacy = BonusRules.Normalize(SignatureBonuses);
+                ResidentialSignatureBonuses = legacy;
+                CommercialSignatureBonuses = legacy;
+                IndustrialSignatureBonuses = legacy;
+                OfficeSignatureBonuses = legacy;
+                OtherUniqueBonuses = legacy;
+            }
+
+            // One rule per category now, so "follow the city-wide rule" has
+            // nothing single to follow. Keep the closest standalone rule.
+            if (AttractivenessBonuses == SignatureAttractivenessMode.FollowCityWide)
+                AttractivenessBonuses = SignatureAttractivenessMode.FirstCopyOnly;
+
+            SettingsVersion = 2;
             return true;
         }
 
@@ -547,12 +566,6 @@ namespace UniqueBuildings
                     value = (int)SignatureAttractivenessMode.NoBonuses,
                     displayName = LocalizedString.Id(
                         GetEnumValueLocaleID(SignatureAttractivenessMode.NoBonuses)),
-                },
-                new()
-                {
-                    value = (int)SignatureAttractivenessMode.FollowCityWide,
-                    displayName = LocalizedString.Id(
-                        GetEnumValueLocaleID(SignatureAttractivenessMode.FollowCityWide)),
                 },
             };
         }

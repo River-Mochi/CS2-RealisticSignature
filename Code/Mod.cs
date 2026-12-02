@@ -142,9 +142,13 @@ namespace UniqueBuildings
                 {
                     setting.ApplyAndSave();
                     LogUtils.Info(
-                        $"{ModTag} Settings migrated: old city-wide rule " +
-                        $"{setting.SignatureBonuses} copied to Residential, Commercial, " +
-                        "Industrial, Office and Other Unique rules.");
+                        $"{ModTag} Settings migrated to version {setting.SettingsVersion}: " +
+                        $"Residential={setting.ResidentialSignatureBonuses}, " +
+                        $"Commercial={setting.CommercialSignatureBonuses}, " +
+                        $"Industrial={setting.IndustrialSignatureBonuses}, " +
+                        $"Office={setting.OfficeSignatureBonuses}, " +
+                        $"OtherUnique={setting.OtherUniqueBonuses}, " +
+                        $"Attractiveness={setting.AttractivenessBonuses}.");
                 }
             }
             catch (Exception ex)

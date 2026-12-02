@@ -153,15 +153,17 @@ namespace UniqueBuildings
             };
         }
 
-        /// <summary>City-wide Attractiveness rule for a category.</summary>
+        /// <summary>
+        /// City-wide Attractiveness rule. The same rule applies to every
+        /// category: Attractiveness has its own standalone setting.
+        /// </summary>
         public SignatureBonusMode AttractivenessMode(UniqueBonusCategory category)
         {
             return Attractiveness switch
             {
-                SignatureAttractivenessMode.FirstCopyOnly => SignatureBonusMode.FirstCopyOnly,
                 SignatureAttractivenessMode.VanillaStacking => SignatureBonusMode.VanillaStacking,
                 SignatureAttractivenessMode.NoBonuses => SignatureBonusMode.NoBonuses,
-                _ => CityMode(category),
+                _ => SignatureBonusMode.FirstCopyOnly,
             };
         }
 
@@ -186,11 +188,12 @@ namespace UniqueBuildings
                 : SignatureBonusMode.FirstCopyOnly;
         }
 
+        // FollowCityWide is retired (see MigrateLegacySettings); a stale saved
+        // value falls back to First copy only.
         private static SignatureAttractivenessMode NormalizeAttractiveness(
             SignatureAttractivenessMode mode)
         {
-            return mode == SignatureAttractivenessMode.FollowCityWide ||
-                   mode == SignatureAttractivenessMode.VanillaStacking ||
+            return mode == SignatureAttractivenessMode.VanillaStacking ||
                    mode == SignatureAttractivenessMode.NoBonuses
                 ? mode
                 : SignatureAttractivenessMode.FirstCopyOnly;

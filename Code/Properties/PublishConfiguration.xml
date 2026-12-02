@@ -53,9 +53,10 @@ My own city Import cost was -45.29% with Vanilla stacked bonuses. I never run ou
 ### Good to know
 
 * Hover over Options menu rows for tool tips (see the 3rd panel).
+* This mod does not adjust Appeal. Each building copy draws its own visitors, the way a commerical shop does. It is not a city-wide buff that stacks.
 * Note about a building's green bonus text: the info panel always shows the original bonus details, even when this mod reduces or disables them. This is only a display limitation — the actual bonuses are controlled correctly. Check Options → Actions → Status or use the About tab → Status report buttons to verify details.
 * In 1.7 being a Signature building no longer makes it Unique on its own; only buildings the game marked Unique get the one-copy limit.
-* Park district bonuses are not removed by the mod: city bonuses (park pride, tax tolerance, zoo graduation, maintenance, sickness).
+* Park district city bonuses (new in 1.7) are not changed by this mod. The game already caps them: they come from district policies and park buildings, not from stacking Signature copies, so there is nothing to limit. If you own the Park DLC, your Park district bonuses work exactly as in vanilla.
 
 
 ## Support and Feedback

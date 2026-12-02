@@ -384,7 +384,7 @@ namespace UniqueBuildings
         {
             return mode switch
             {
-                SignatureAttractivenessMode.FollowCityWide => "Follow each category's rule",
+                SignatureAttractivenessMode.FollowCityWide => "First copy only (retired option)",
                 SignatureAttractivenessMode.VanillaStacking => "Vanilla stacking",
                 SignatureAttractivenessMode.FirstCopyOnly => "First copy only",
                 SignatureAttractivenessMode.NoBonuses => "No attractiveness bonus",

@@ -54,13 +54,17 @@ namespace UniqueBuildings
 
                 // Tabs
                 { m_Setting.GetOptionTabLocaleID(UniqueBldgSettings.ActionsTab), "Actions" },
+                { m_Setting.GetOptionTabLocaleID(UniqueBldgSettings.StatusTab), "Status" },
                 { m_Setting.GetOptionTabLocaleID(UniqueBldgSettings.AboutTab), "About" },
 
                 // Groups
                 { m_Setting.GetOptionGroupLocaleID(UniqueBldgSettings.BonusGroup), "Signature Bonuses" },
+                { m_Setting.GetOptionGroupLocaleID(UniqueBldgSettings.OtherUniqueGroup),
+                    "Other Unique Buildings" },
                 { m_Setting.GetOptionGroupLocaleID(UniqueBldgSettings.UnlockGroup), "Signature Unlocks" },
                 { m_Setting.GetOptionGroupLocaleID(UniqueBldgSettings.PlacementGroup), "Placement" },
-                { m_Setting.GetOptionGroupLocaleID(UniqueBldgSettings.SignatureStatusGroup), "Status" },
+                { m_Setting.GetOptionGroupLocaleID(UniqueBldgSettings.SignatureStatusGroup),
+                    "Current City" },
                 { m_Setting.GetOptionGroupLocaleID(UniqueBldgSettings.AboutInfoGroup), "Info" },
                 { m_Setting.GetOptionGroupLocaleID(UniqueBldgSettings.DebugGroup), "Debug / Logging" },
 
@@ -73,55 +77,55 @@ namespace UniqueBuildings
                     "<No city-wide bonuses> = disable general city-wide bonuses from Unique and Signature buildings. Attractiveness is separate.\n" +
                     "<Vanilla Stacked Bonuses> = count the bonus from every placed copy.\n" +
                     "**Green bonus text** in building panels describes the original building, even when its bonus is blocked.\n" +
-                    "See **Actions > Status** for counts, or **About > Status report to log** for actual city modifier values."
+                    "See the **Status** tab for counts, or **About > Status report to log** for actual city modifier values."
                 },
 
-                // Per-category city-wide bonus rules
+                // Per-zone city-wide bonus rules
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.ResidentialSignatureBonuses)),
-                    "Residential Signature city-wide bonuses" },
+                    "Residential city-wide" },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.ResidentialSignatureBonuses)),
-                    "City-wide bonuses from **Residential** Signature buildings. The building's zone decides its group.\n" +
+                    "City-wide bonuses from **Residential** Signature buildings. A building's zone decides which rule applies.\n" +
                     "<First copy only> **(default)** = one city-wide bonus per Signature type.\n" +
-                    "<No city-wide bonuses> = none from this group.\n" +
+                    "<No city-wide bonuses> = none from Residential Signatures.\n" +
                     "<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n" +
                     "**Green bonus text** in building panels stays visible, even when the bonus is blocked." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.CommercialSignatureBonuses)),
-                    "Commercial Signature city-wide bonuses" },
+                    "Commercial city-wide" },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.CommercialSignatureBonuses)),
-                    "City-wide bonuses from **Commercial** Signature buildings. The building's zone decides its group.\n" +
+                    "City-wide bonuses from **Commercial** Signature buildings. A building's zone decides which rule applies.\n" +
                     "<First copy only> **(default)** = one city-wide bonus per Signature type.\n" +
-                    "<No city-wide bonuses> = none from this group.\n" +
+                    "<No city-wide bonuses> = none from Commercial Signatures.\n" +
                     "<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n" +
                     "**Green bonus text** in building panels stays visible, even when the bonus is blocked." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.IndustrialSignatureBonuses)),
-                    "Industrial Signature city-wide bonuses" },
+                    "Industrial city-wide" },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.IndustrialSignatureBonuses)),
-                    "City-wide bonuses from **Industrial** Signature buildings (not Office). The building's zone decides its group.\n" +
+                    "City-wide bonuses from **Industrial** Signature buildings. Office Signatures have their own rule below.\n" +
                     "<First copy only> **(default)** = one city-wide bonus per Signature type.\n" +
-                    "<No city-wide bonuses> = none from this group.\n" +
+                    "<No city-wide bonuses> = none from Industrial Signatures.\n" +
                     "<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n" +
                     "**Green bonus text** in building panels stays visible, even when the bonus is blocked." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.OfficeSignatureBonuses)),
-                    "Office Signature city-wide bonuses" },
+                    "Office city-wide" },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.OfficeSignatureBonuses)),
-                    "City-wide bonuses from **Office** Signature buildings. The building's zone decides its group.\n" +
+                    "City-wide bonuses from **Office** Signature buildings. A building's zone decides which rule applies.\n" +
                     "<First copy only> **(default)** = one city-wide bonus per Signature type.\n" +
-                    "<No city-wide bonuses> = none from this group.\n" +
+                    "<No city-wide bonuses> = none from Office Signatures.\n" +
                     "<Vanilla Stacked Bonuses> = every placed copy adds its bonus.\n" +
                     "**Green bonus text** in building panels stays visible, even when the bonus is blocked." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.OtherUniqueBonuses)),
-                    "Other Unique city-wide bonuses" },
+                    "Other Unique city-wide" },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.OtherUniqueBonuses)),
-                    "City-wide bonuses from Unique buildings that are not zoned Signatures.\n" +
-                    "Includes buildings like **City Hall**, **city banks** and **unique administration buildings**.\n" +
+                    "City-wide bonuses from Unique buildings that are **not** zoned Signatures.\n" +
+                    "Includes buildings like city hall, city banks, and unique administration buildings.\n" +
                     "<First copy only> **(default)** = one city-wide bonus per building type.\n" +
-                    "<No city-wide bonuses> = none from this group.\n" +
+                    "<No city-wide bonuses> = none from these buildings.\n" +
                     "<Vanilla Stacked Bonuses> = every placed copy adds its bonus. Extra copies need <Allow multiple copies>.\n" +
-                    "Ordinary non-Unique services are never changed." },
+                    "Ordinary services that are not Unique buildings are never changed." },
 
                 { m_Setting.GetEnumValueLocaleID(SignatureBonusMode.FirstCopyOnly),
                     "First copy only"
@@ -135,16 +139,14 @@ namespace UniqueBuildings
 
                 // Independent city-wide Attractiveness
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.AttractivenessBonuses)),
-                    "City-wide Attractiveness" },
+                    "Attractiveness city-wide" },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.AttractivenessBonuses)),
-                    "<First copy only> **(default)** = one city-wide Attractiveness bonus per eligible Unique or Signature type.\n" +
+                    "One rule for city-wide Attractiveness from **all** Unique and Signature buildings, whatever their zone.\n" +
+                    "<First copy only> **(default)** = one city-wide Attractiveness bonus per eligible type.\n" +
                     "<Vanilla stacking> = every copy contributes its city-wide Attractiveness bonus.\n" +
                     "<No attractiveness bonus> = city-wide Attractiveness from eligible Unique and Signature buildings is ignored.\n" +
-                    "<Follow each group's rule> = use the Signature or Other Unique rule above for each building.\n" +
                     "**Attractiveness helps attract tourists.** Each building's own attractiveness is unchanged.\n" +
                     "**Green bonus text** in a building's information panel stays visible, even if its bonus is blocked." },
-                { m_Setting.GetEnumValueLocaleID(SignatureAttractivenessMode.FollowCityWide),
-                    "Follow each group's rule" },
                 { m_Setting.GetEnumValueLocaleID(SignatureAttractivenessMode.FirstCopyOnly),
                     "First copy only" },
                 { m_Setting.GetEnumValueLocaleID(SignatureAttractivenessMode.VanillaStacking),
@@ -239,7 +241,6 @@ namespace UniqueBuildings
                     "<First copy only> = one city-wide Attractiveness bonus per eligible Unique or Signature type.\n" +
                     "<Vanilla stacking> = every copy contributes.\n" +
                     "<No attractiveness bonus> = eligible Unique and Signature contributions disabled.\n" +
-                    "<Follow each group's rule> = use the Signature or Other Unique rule above for each building.\n" +
                     "**Shows the selected rule, not a bonus number.**\n" +
                     "For actual city modifier values, use **About > Status report to log**. Green building descriptions stay unchanged." },
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.StatusParkDistrictBonus)), "Park district city bonus" },
