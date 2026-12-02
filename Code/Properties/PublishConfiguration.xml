@@ -121,13 +121,11 @@ tags: unlimited signature buildings
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog>
 - Updated for game version 1.7.0.
-- New: a separate city-wide bonus rule for each zone (RICO: Residential, Industrial, Commercial, Office), so you can mix and match instead of using one rule for everything.
-- New: Other Unique buildings that are not zoned Signatures, like City Hall and city banks, have their own rule and their own Options section.
-- New: Options now has a Status tab, so city details are separate from the settings on the Actions tab.
-- Changed: City-wide Attractiveness now has three choices. "Follow city-wide setting" is gone, because there is no longer a single city-wide rule to follow; it becomes First copy only.
-- Your previous city-wide bonus choice carries over automatically into all of the new rules.
+- New: a separate city-wide bonus rule for each zone type (RICO: Residential, Industrial, Commercial, Office), so you can mix and match instead of using one rule for everything.
+- New: Other Unique buildings that are not zoned Signatures, like City Hall and City Banks, have their own rule and Options section.
+- New: Options > Status tab, with details
 - Updated: Park district city-wide bonuses new in 1.7 are not removed when this mod filters Signature bonuses.
-- Fixed: "Allow multiple Unique buildings" ON/OFF works correctly with the new 1.7 Unique rules.
+- Fixed: "Allow multiple Unique buildings" ON/OFF works with new 1.7 Unique rules.
 - 1.7 changed how the game decides which buildings get full-strength nearby effects, so the mod now follows the same rule.
 - New: Status panel shows Park district bonuses and a PASS/CHECK result for the city-wide bonus filter.
 </ChangeLog>
