@@ -98,8 +98,9 @@ namespace UniqueBuildings
 
         public override int GetUpdateInterval(SystemUpdatePhase phase)
         {
-            // Vanilla LocalEffectUpdateSystem rebuilds non-Signature
-            // nearby effects every 256 simulation ticks.
+            // Vanilla LocalEffectUpdateSystem rebuilds non-PlaceableZoned
+            // nearby effects every 256 simulation ticks (1.7+; was
+            // non-Signature before).
             return phase == SystemUpdatePhase.GameSimulation ? 256 : 1;
         }
 
@@ -130,7 +131,7 @@ namespace UniqueBuildings
             bool afterVanillaSimulation =
                 m_UpdateSystem.currentPhase == SystemUpdatePhase.GameSimulation;
 
-            // Non-Signature local effects can reappear when vanilla updates
+            // Non-PlaceableZoned local effects can reappear when vanilla updates
             // building efficiency every 256 ticks, without an Updated tag.
             // Always reapply a non-Vanilla rule after that refresh.
             if (!afterVanillaSimulation &&
@@ -320,9 +321,10 @@ namespace UniqueBuildings
 
         private float GetProviderEfficiency(Entity building)
         {
-            // Vanilla applies local-effect efficiency to ordinary services,
-            // but Signature effects use full strength.
-            if (EntityManager.HasComponent<Signature>(building) ||
+            // Mirrors vanilla LocalEffectSystem: ordinary services scale by
+            // efficiency, PlaceableZoned buildings (1.7+: all Signature
+            // buildings plus converted placeable parks) use full strength.
+            if (EntityManager.HasComponent<PlaceableZoned>(building) ||
                 !EntityManager.HasBuffer<Efficiency>(building))
             {
                 return 1f;

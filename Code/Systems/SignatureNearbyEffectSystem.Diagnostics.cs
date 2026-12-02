@@ -221,11 +221,22 @@ namespace UniqueBuildings
             int available = 0;
             int active = 0;
             int expected = 0;
+            int fullStrength = 0;
+            int efficiencyScaled = 0;
+            int signatureWithoutPlaceableZoned = 0;
 
             foreach (Entity building in buildings)
             {
                 Entity prefab =
                     EntityManager.GetComponentData<PrefabRef>(building).m_Prefab;
+
+                bool placeableZoned = EntityManager.HasComponent<PlaceableZoned>(building);
+                if (placeableZoned || !EntityManager.HasBuffer<Efficiency>(building))
+                    fullStrength++;
+                else
+                    efficiencyScaled++;
+                if (!placeableZoned && EntityManager.HasComponent<Signature>(building))
+                    signatureWithoutPlaceableZoned++;
 
                 bool keep = mode == NearbySignatureMode.Vanilla ||
                     (mode == NearbySignatureMode.FirstCopyOnly &&
@@ -263,6 +274,10 @@ namespace UniqueBuildings
                 $"{available - active} disabled");
             report.AppendLine($"    Rule check: " +
                 (active == expected ? "PASS" : $"CHECK - expected {expected} active"));
+            report.AppendLine($"    [1.7 Verify] Strength: full (PlaceableZoned/no efficiency)={fullStrength} | " +
+                $"efficiency-scaled={efficiencyScaled} | " +
+                $"Signature missing PlaceableZoned={signatureWithoutPlaceableZoned} " +
+                $"({(signatureWithoutPlaceableZoned == 0 ? "PASS" : "CHECK - expected 0")})");
         }
 
         private static string ModeLabel(NearbySignatureMode mode)

@@ -599,6 +599,11 @@ namespace UniqueBuildings
                         SignatureCityModifierFilterSystem>();
 
             filterSystem?.RefreshNow(cityMode, attractivenessMode);
+
+            // Log a [1.7 Verify] comparison against the next real vanilla
+            // city-modifier tick so the applied rule can be checked from the log.
+            filterSystem?.RequestVerification(
+                $"rule applied: city-wide={cityMode}, attractiveness={attractivenessMode}");
         }
 
         private void RestoreOwnedChangesForDispose(

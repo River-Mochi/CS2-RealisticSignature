@@ -189,7 +189,7 @@ namespace UniqueBuildings
                         LocalEffectSystem>(
                             SystemUpdatePhase.Modification5);
 
-                    // Vanilla periodically refreshes service-building local
+                    // Vanilla periodically refreshes non-PlaceableZoned local
                     // effects, so reapply non-Vanilla Unique rules afterward.
                     updateSystem.UpdateAfter<
                         SignatureNearbyEffectSystem,

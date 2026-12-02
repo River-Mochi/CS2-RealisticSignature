@@ -9,11 +9,15 @@
 // File: Systems/SignatureCityModifierFilterSystem.cs
 // Rebuilds derived city modifiers while excluding suppressed Signature
 // providers, with optional independent city-wide Attractiveness filtering.
+// 1.7+: also re-applies vanilla's leisure-district city bonuses (zoo
+// graduation, park pride, maintenance, sickness, tax tolerance), which
+// RefreshCityModifiers now adds on top of policy/building modifiers.
 
 namespace UniqueBuildings
 {
     using CS2Shared.RiverMochi;
     using Game;
+    using Game.Areas;
     using Game.Buildings;
     using Game.City;
     using Game.Common;
@@ -24,6 +28,7 @@ namespace UniqueBuildings
     using Unity.Collections;
     using Unity.Entities;
     using Unity.Jobs;
+    using Unity.Mathematics;
 
     public sealed partial class SignatureCityModifierFilterSystem :
         GameSystemBase
@@ -34,6 +39,11 @@ namespace UniqueBuildings
         private EntityQuery m_AttractivenessSuppressedProviderQuery;
         private EntityQuery m_CityQuery;
         private EntityQuery m_UpdatedCityQuery;
+        private EntityQuery m_LeisureDistrictQuery;
+        private EntityQuery m_LeisureConfigQuery;
+
+        private ComponentLookup<LeisureDistrict> m_LeisureDistrictData;
+        private BufferLookup<DistrictModifier> m_DistrictModifiers;
 
         private UpdateSystem m_UpdateSystem = null!;
 
@@ -120,6 +130,25 @@ namespace UniqueBuildings
                 ComponentType.ReadOnly<Game.City.City>(),
                 ComponentType.ReadOnly<Updated>());
 
+            // Same inputs vanilla CityModifierUpdateSystem uses to build
+            // LeisureCityBonus, so our rebuild keeps leisure district bonuses.
+            m_LeisureDistrictQuery = GetEntityQuery(
+                ComponentType.ReadOnly<LeisureDistrict>(),
+                ComponentType.Exclude<Deleted>(),
+                ComponentType.Exclude<Temp>());
+
+            m_LeisureConfigQuery = new EntityQueryBuilder(Allocator.Temp)
+                .WithAll<LeisureConfigData>()
+                .WithOptions(EntityQueryOptions.IncludeSystems)
+                .Build(this);
+
+            m_LeisureDistrictData =
+                GetComponentLookup<LeisureDistrict>(isReadOnly: true);
+            m_DistrictModifiers =
+                GetBufferLookup<DistrictModifier>(isReadOnly: true);
+
+            CreateVerificationQueries();
+
             m_RefreshData =
                 new CityModifierUpdateSystem
                     .CityModifierRefreshData(this);
@@ -137,32 +166,55 @@ namespace UniqueBuildings
 
         protected override void OnUpdate()
         {
-            if (m_SuppressedCityProviderQuery.IsEmptyIgnoreFilter &&
-                m_AttractivenessSuppressedProviderQuery.IsEmptyIgnoreFilter)
-                return;
+            bool simulationPass =
+                m_UpdateSystem.currentPhase == SystemUpdatePhase.GameSimulation;
 
-            // In Modification4 we only need to correct a city-wide
-            // modifier rebuild when the city was actually updated.
-            //
-            // In GameSimulation this system has the same 256-tick
-            // interval as vanilla CityModifierUpdateSystem and runs
-            // immediately after it, so always correct that rebuild.
-            if (m_UpdateSystem.currentPhase ==
-                    SystemUpdatePhase.Modification4 &&
-                m_UpdatedCityQuery.IsEmptyIgnoreFilter)
+            // In GameSimulation this system has the same 256-tick interval as
+            // vanilla CityModifierUpdateSystem and runs immediately after it,
+            // so the buffer still holds the real vanilla result here.
+            float2[]? vanillaModifiers =
+                simulationPass && ShouldVerifyThisPass()
+                    ? TryCaptureVanillaModifiers()
+                    : null;
+
+            bool hasSuppression =
+                !m_SuppressedCityProviderQuery.IsEmptyIgnoreFilter ||
+                !m_AttractivenessSuppressedProviderQuery.IsEmptyIgnoreFilter;
+
+            // No suppressed provider means the vanilla result is already correct.
+            // In Modification4 only correct a rebuild when the city was updated.
+            bool rebuild = hasSuppression &&
+                (simulationPass ||
+                 m_UpdateSystem.currentPhase != SystemUpdatePhase.Modification4 ||
+                 !m_UpdatedCityQuery.IsEmptyIgnoreFilter);
+
+            if (rebuild)
             {
-                return;
+                try
+                {
+                    RefreshNow();
+                }
+                catch (System.Exception ex)
+                {
+                    LogUtils.Warn(
+                        $"{Mod.ModTag} City-wide Signature bonus " +
+                        $"filter failed: " +
+                        $"{ex.GetType().Name}: {ex.Message}",
+                        ex);
+                }
             }
+
+            if (vanillaModifiers == null)
+                return;
 
             try
             {
-                RefreshNow();
+                LogVerification(vanillaModifiers, rebuild);
             }
             catch (System.Exception ex)
             {
                 LogUtils.Warn(
-                    $"{Mod.ModTag} City-wide Signature bonus " +
-                    $"filter failed: " +
+                    $"{Mod.ModTag} [1.7 Verify] city-wide check failed: " +
                     $"{ex.GetType().Name}: {ex.Message}",
                     ex);
             }
@@ -195,6 +247,9 @@ namespace UniqueBuildings
 
             m_RefreshData.Update(this);
 
+            CityModifierUpdateSystem.LeisureCityBonus leisureBonus =
+                GetLeisureCityBonus(cityEntity);
+
             NativeList<ArchetypeChunk>
                 effectProviderChunks =
                     m_EffectProviderQuery
@@ -225,10 +280,14 @@ namespace UniqueBuildings
                     modifiers,
                     policies,
                     effectProviderChunks,
-                    tempModifierList);
+                    tempModifierList,
+                    in leisureBonus);
 
                 if (attractivenessMode != cityMode)
-                    ReplaceAttractivenessModifier(modifiers, policies);
+                {
+                    ReplaceAttractivenessModifier(
+                        modifiers, policies, in leisureBonus);
+                }
             }
             finally
             {
@@ -236,9 +295,37 @@ namespace UniqueBuildings
             }
         }
 
+        private CityModifierUpdateSystem.LeisureCityBonus
+            GetLeisureCityBonus(Entity cityEntity)
+        {
+            m_LeisureDistrictData.Update(this);
+            m_DistrictModifiers.Update(this);
+
+            // Vanilla uses default config if the singleton is missing.
+            m_LeisureConfigQuery.TryGetSingleton(
+                out LeisureConfigData leisureConfig);
+
+            DynamicBuffer<LeisureTypeLevel> leisureTypeLevels =
+                EntityManager.HasBuffer<LeisureTypeLevel>(cityEntity)
+                    ? EntityManager.GetBuffer<LeisureTypeLevel>(
+                        cityEntity, isReadOnly: true)
+                    : default;
+
+            using NativeArray<Entity> leisureDistricts =
+                m_LeisureDistrictQuery.ToEntityArray(Allocator.Temp);
+
+            return CityModifierUpdateSystem.GetLeisureCityBonus(
+                leisureDistricts,
+                m_LeisureDistrictData,
+                m_DistrictModifiers,
+                in leisureConfig,
+                leisureTypeLevels);
+        }
+
         private void ReplaceAttractivenessModifier(
             DynamicBuffer<CityModifier> modifiers,
-            DynamicBuffer<Policy> policies)
+            DynamicBuffer<Policy> policies,
+            in CityModifierUpdateSystem.LeisureCityBonus leisureBonus)
         {
             // NativeArray's indexer mutates the struct, so this must not be
             // a readonly "using" local (CS1654). Dispose in finally instead.
@@ -261,8 +348,10 @@ namespace UniqueBuildings
                     job.Complete();
                     using NativeList<CityModifierData> temp =
                         new(10, Allocator.Temp);
+                    // Leisure bonuses never touch Attractiveness; pass the
+                    // same value so this pass matches the main rebuild.
                     m_RefreshData.RefreshCityModifiers(
-                        modifiers, policies, chunks, temp);
+                        modifiers, policies, chunks, temp, in leisureBonus);
                     found = index < modifiers.Length;
                     if (found)
                         attractiveness = modifiers[index];

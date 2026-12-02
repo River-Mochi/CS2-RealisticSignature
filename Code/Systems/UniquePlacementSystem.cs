@@ -249,8 +249,8 @@ namespace UniqueBuildings
             }
             else
             {
-                // Recover vanilla uniqueness on canonical Unique/Signature
-                // prefabs even when our ownership list was reset by a city load.
+                // Recover vanilla uniqueness on canonical UniqueObject prefabs
+                // even when our ownership list was reset by a city load.
                 restoredByUs = RestoreOwnedUniqueFlags(
                     notifyUi: true, recoverVanillaFlags: true);
             }
@@ -265,6 +265,8 @@ namespace UniqueBuildings
                 restrictedAfter,
                 anarchyState,
                 UniqueModsCompatibility.GetUiVersion());
+
+            LogClassification(placeablePrefabs, allowMultiple, reason);
 
             int unrestrictedBefore =
                 totalKnownUnique - restrictedBefore;
@@ -328,9 +330,13 @@ namespace UniqueBuildings
 
         private bool IsUniquePrefab(Entity entity, PlaceableObjectData data)
         {
+            // 1.7+: SignatureBuilding no longer sets PlacementFlags.Unique or
+            // adds Game.Objects.UniqueObject. Only the UniqueObject prefab
+            // component does (legacy Signature prefabs get one added by
+            // SignatureBuilding.UpgradeLegacyPrefab). SignatureBuildingData
+            // alone therefore does not mean vanilla treats a prefab as Unique.
             return (data.m_Flags & PlacementFlags.Unique) != 0 ||
                    m_UniqueRemovedByUs.Contains(entity) ||
-                   EntityManager.HasComponent<SignatureBuildingData>(entity) ||
                    EntityManager.HasComponent<UniqueObjectData>(entity);
         }
 
@@ -384,17 +390,17 @@ namespace UniqueBuildings
 
             if (recoverVanillaFlags)
             {
-                // Decompiled vanilla UniqueObject.Initialize and
-                // SignatureBuilding.Initialize both unconditionally set Unique.
-                // Therefore these two prefab components prove the original
-                // vanilla flag, even if our ownership was lost on city load.
-                // Do not guess for prefabs with neither component.
+                // 1.7+: decompiled vanilla UniqueObject.Initialize is the only
+                // code that sets Unique (SignatureBuilding.Initialize no longer
+                // does). UniqueObjectData therefore proves the original vanilla
+                // flag, even if our ownership was lost on city load. Do not
+                // guess for Signature prefabs without UniqueObject: vanilla
+                // allows multiple copies of those.
                 foreach (Entity prefab in m_KnownUniquePrefabs)
                 {
                     if (!EntityManager.Exists(prefab) ||
                         !EntityManager.HasComponent<PlaceableObjectData>(prefab) ||
-                        (!EntityManager.HasComponent<UniqueObjectData>(prefab) &&
-                         !EntityManager.HasComponent<SignatureBuildingData>(prefab)))
+                        !EntityManager.HasComponent<UniqueObjectData>(prefab))
                     {
                         continue;
                     }
@@ -415,6 +421,97 @@ namespace UniqueBuildings
             }
 
             return restored;
+        }
+
+        // [1.7 Verify] One line per reconcile (city load / Options change).
+        // Proves which prefabs vanilla 1.7 treats as Unique and that the mod
+        // never adds Unique to Signature prefabs without UniqueObject.
+        private void LogClassification(
+            NativeArray<Entity> placeablePrefabs, bool allowMultiple, string reason)
+        {
+            int uniqueObjects = 0;
+            int uniqueObjectsRestricted = 0;
+            int signatures = 0;
+            int signaturesWithUniqueObject = 0;
+            int signaturesWithoutUniqueObject = 0;
+            int signaturesWithoutUniqueObjectRestricted = 0;
+            int otherRestricted = 0;
+            List<string> nonUniqueSignatures = new();
+            PrefabSystem? prefabSystem = World.GetExistingSystemManaged<PrefabSystem>();
+
+            for (int i = 0; i < placeablePrefabs.Length; i++)
+            {
+                Entity prefab = placeablePrefabs[i];
+                if (!EntityManager.Exists(prefab) ||
+                    !EntityManager.HasComponent<PlaceableObjectData>(prefab))
+                {
+                    continue;
+                }
+
+                bool restricted =
+                    (EntityManager.GetComponentData<PlaceableObjectData>(prefab).m_Flags &
+                     PlacementFlags.Unique) != 0;
+                bool hasUniqueObject = EntityManager.HasComponent<UniqueObjectData>(prefab);
+                bool isSignature = EntityManager.HasComponent<SignatureBuildingData>(prefab);
+
+                if (hasUniqueObject)
+                {
+                    uniqueObjects++;
+                    if (restricted)
+                        uniqueObjectsRestricted++;
+                }
+                else if (restricted && !isSignature)
+                {
+                    otherRestricted++;
+                }
+
+                if (!isSignature)
+                    continue;
+
+                signatures++;
+                if (hasUniqueObject)
+                {
+                    signaturesWithUniqueObject++;
+                    continue;
+                }
+
+                signaturesWithoutUniqueObject++;
+                if (restricted)
+                    signaturesWithoutUniqueObjectRestricted++;
+
+                if (nonUniqueSignatures.Count < 10)
+                {
+                    nonUniqueSignatures.Add(
+                        prefabSystem != null &&
+                        prefabSystem.TryGetPrefab<PrefabBase>(prefab, out PrefabBase p)
+                            ? p.name
+                            : $"Prefab {prefab.Index}:{prefab.Version}");
+                }
+            }
+
+            bool redundant = UniqueModsCompatibility.HasRedundantMods;
+            int expectedRestricted = allowMultiple ? 0 : uniqueObjects;
+            bool uniqueRulePass = redundant || uniqueObjectsRestricted == expectedRestricted;
+            bool signatureRulePass = signaturesWithoutUniqueObjectRestricted == 0;
+
+            LogUtils.Info(
+                $"{Mod.ModTag} [1.7 Verify] Unique placement ({reason}): " +
+                $"{(uniqueRulePass && signatureRulePass ? "ALL PASS" : "CHECK")} | " +
+                $"AllowMultiple={(allowMultiple ? "ON" : "OFF")} | " +
+                $"UniqueObject prefabs={uniqueObjects}, still limited to 1={uniqueObjectsRestricted} " +
+                $"(expected {(redundant ? "n/a: other Unique mod active" : expectedRestricted.ToString())}) | " +
+                $"Signature prefabs={signatures}: with UniqueObject={signaturesWithUniqueObject}, " +
+                $"without={signaturesWithoutUniqueObject} (vanilla 1.7 allows copies) | " +
+                $"Signature without UniqueObject but limited={signaturesWithoutUniqueObjectRestricted} (expected 0) | " +
+                $"Other limited prefabs without UniqueObject={otherRestricted}.");
+
+            if (nonUniqueSignatures.Count > 0)
+            {
+                LogUtils.Info(
+                    $"{Mod.ModTag} [1.7 Verify]   Signature prefabs without UniqueObject" +
+                    $"{(signaturesWithoutUniqueObject > nonUniqueSignatures.Count ? " (first 10)" : string.Empty)}: " +
+                    string.Join(", ", nonUniqueSignatures));
+            }
         }
 
         private int CountRestrictedUnique()
