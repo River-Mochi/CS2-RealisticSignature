@@ -106,8 +106,7 @@ tags: unlimited signature buildings
 <RequiredDLC Value="" />
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog>
-- Fixed city-wide and nearby bonus controls for other Unique buildings, not just Signatures.
-- Improved Multiple Copies switching and Options Status.
+- Updated for 1.7.0 game patch.
 </ChangeLog>
 
 <!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme"-->
