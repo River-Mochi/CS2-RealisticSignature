@@ -107,7 +107,11 @@ tags: unlimited signature buildings
 <RequiredDLC Value="" />
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog>
-- Updated for 1.7.0 game patch.
+- Updated for game version 1.7.0.
+- Fixed: city-wide bonus filter keeps the new 1.7 Park district city bonuses (park pride, tax tolerance, zoo graduation, maintenance, sickness).
+- Fixed: Unique placement follows new 1.7 rules. Allow multiple ON/OFF restores limits correctly.
+- Fixed: Signature nearby neighborhood effects use full strength again, matching 1.7.
+- New: the Status report and Compare buttons write [1.7 Verify] PASS/CHECK lines to the log.
 </ChangeLog>
 
 <!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme"-->
