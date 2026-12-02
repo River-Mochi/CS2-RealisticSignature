@@ -430,9 +430,9 @@ namespace UniqueBuildings
         }
 
         /// <summary>
-        /// Brings older saved settings forward, so players keep their previous
-        /// choice. Call after load. Version 1 copies the old single city-wide
-        /// rule into every category; version 2 drops the retired
+        /// Brings older saved settings forward, so players keep the behaviour
+        /// they had. Call after load. Version 1 copies the old single
+        /// city-wide rule into every category; version 2 resolves the retired
         /// "Follow city-wide setting" Attractiveness option.
         /// </summary>
         public bool MigrateLegacySettings()
@@ -440,9 +440,10 @@ namespace UniqueBuildings
             if (SettingsVersion >= 2)
                 return false;
 
+            SignatureBonusMode legacy = BonusRules.Normalize(SignatureBonuses);
+
             if (SettingsVersion < 1)
             {
-                SignatureBonusMode legacy = BonusRules.Normalize(SignatureBonuses);
                 ResidentialSignatureBonuses = legacy;
                 CommercialSignatureBonuses = legacy;
                 IndustrialSignatureBonuses = legacy;
@@ -450,13 +451,32 @@ namespace UniqueBuildings
                 OtherUniqueBonuses = legacy;
             }
 
-            // One rule per category now, so "follow the city-wide rule" has
-            // nothing single to follow. Keep the closest standalone rule.
+            // One rule per zone now, so "follow the city-wide rule" has
+            // nothing single to follow. Old saves had one rule for every
+            // building, so that rule IS what Follow resolved to: keep it, to
+            // leave attractiveness behaving exactly as the player had it.
+            // A version 1 save may already have diverged per zone, so there
+            // is no single equivalent; fall back to the default.
             if (AttractivenessBonuses == SignatureAttractivenessMode.FollowCityWide)
-                AttractivenessBonuses = SignatureAttractivenessMode.FirstCopyOnly;
+            {
+                AttractivenessBonuses = SettingsVersion < 1
+                    ? AsAttractivenessMode(legacy)
+                    : SignatureAttractivenessMode.FirstCopyOnly;
+            }
 
             SettingsVersion = 2;
             return true;
+        }
+
+        /// <summary>The standalone Attractiveness rule matching a city-wide rule.</summary>
+        private static SignatureAttractivenessMode AsAttractivenessMode(SignatureBonusMode mode)
+        {
+            return mode switch
+            {
+                SignatureBonusMode.VanillaStacking => SignatureAttractivenessMode.VanillaStacking,
+                SignatureBonusMode.NoBonuses => SignatureAttractivenessMode.NoBonuses,
+                _ => SignatureAttractivenessMode.FirstCopyOnly,
+            };
         }
 
         private void SetResidentialSignatureBonuses(int value) =>
