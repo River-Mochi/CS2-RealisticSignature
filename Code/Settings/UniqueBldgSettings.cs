@@ -38,9 +38,12 @@ namespace UniqueBuildings
 
     public enum SignatureAttractivenessMode
     {
-        // Retired in settings version 2: with one rule per zone there is no
-        // single city-wide rule to follow. Kept so old saves still load.
+        // Legacy v0.8.x to v0.9.0: main bonus dropdown split into 5 rules,
+        // so Attractiveness can no longer follow a single dropdown.
+        // Kept so old saved settings still load/migrate. Not exposed in Options.
         FollowCityWide = 0,
+
+        // Do not renumber these values; players' saved settings depend on them.
         FirstCopyOnly = 1,
         VanillaStacking = 2,
         NoBonuses = 3,
@@ -49,10 +52,10 @@ namespace UniqueBuildings
     [FileLocation("ModsSettings/RealisticSignatureBuildings/RealisticSignatureBuildings")]
     [SettingsUITabOrder(ActionsTab, StatusTab, AboutTab)]
     [SettingsUIGroupOrder(
-        BonusGroup, OtherUniqueGroup, UnlockGroup, PlacementGroup,
+        PlacementGroup, UnlockGroup, BonusGroup, OtherUniqueGroup, SharedEffectsGroup,
         SignatureStatusGroup, AboutInfoGroup, DebugGroup)]
     [SettingsUIShowGroupName(
-        BonusGroup, OtherUniqueGroup, UnlockGroup, PlacementGroup,
+        PlacementGroup, UnlockGroup, BonusGroup, OtherUniqueGroup, SharedEffectsGroup,
         SignatureStatusGroup, DebugGroup)]
     public sealed class UniqueBldgSettings : ModSetting
     {
@@ -62,6 +65,7 @@ namespace UniqueBuildings
 
         public const string BonusGroup = "Bonuses";
         public const string OtherUniqueGroup = "OtherUnique";
+        public const string SharedEffectsGroup = "SharedEffects";
         public const string UnlockGroup = "Unlocks";
         public const string PlacementGroup = "Placement";
         public const string SignatureStatusGroup = "SignatureStatus";
@@ -109,12 +113,12 @@ namespace UniqueBuildings
 
         [SettingsUIDropdown(typeof(UniqueBldgSettings), nameof(GetAttractivenessDropdownItems))]
         [SettingsUISetter(typeof(UniqueBldgSettings), nameof(SetAttractivenessBonuses))]
-        [SettingsUISection(ActionsTab, BonusGroup)]
+        [SettingsUISection(ActionsTab, SharedEffectsGroup)]
         public SignatureAttractivenessMode AttractivenessBonuses { get; set; }
 
         [SettingsUIDropdown(typeof(UniqueBldgSettings), nameof(GetNearbyEffectDropdownItems))]
         [SettingsUISetter(typeof(UniqueBldgSettings), nameof(SetNearbySignatureEffects))]
-        [SettingsUISection(ActionsTab, BonusGroup)]
+        [SettingsUISection(ActionsTab, SharedEffectsGroup)]
         public NearbySignatureMode NearbySignatureEffects { get; set; }
 
         // --------------------

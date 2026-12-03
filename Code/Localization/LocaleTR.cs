@@ -32,14 +32,14 @@ namespace UniqueBuildings
 
             // Signature Bonuses
             "Benzersiz binaların şehir geneli bonusları", // 9
-            "<Yalnızca ilk kopya> **(varsayılan)** = benzersiz veya imza bina türü başına bir şehir geneli bonus kaynağı.\n<Şehir geneli bonusları yok> = bu binaların genel şehir bonuslarını kapatır. Çekicilik ayrıdır.\n<Vanilla birikimi> = yerleştirilen her kopya sayılır.\n**Yeşil bonus yazıları** bonus engellense bile binanın orijinal açıklamasını gösterir.\nSayılar için **Durum**, gerçek şehir değiştiricileri için **Hakkında > Durum raporunu günlüğe yaz** bölümüne bakın.", // 10
+            "• <Yalnızca ilk kopya> **(varsayılan)** = benzersiz veya imza bina türü başına bir şehir geneli bonus kaynağı.\n• <Şehir geneli bonusları yok> = bu binaların genel şehir bonuslarını kapatır. Çekicilik ayrıdır.\n• <Vanilla birikimi> = yerleştirilen her kopya sayılır.\nNot: Bina bilgi panelindeki <yeşil bonus yazıları> bonus kapatılsa da görünür. Bunlar bina açıklamasının bir parçasıdır.\nSayılar için **Durum**, gerçek şehir değiştiricileri için **Hakkında > Durum raporunu günlüğe yaz** bölümüne bakın.", // 10
             "Yalnızca ilk kopya", // 11
             "Şehir geneli bonusları yok", // 12
             "Vanilla birikimi", // 13
 
             // Independent city-wide Attractiveness
             "Şehir geneli çekicilik", // 14
-            "Bölgesi ne olursa olsun **tüm** benzersiz ve imza binaların şehir geneli çekiciliği için tek kural.\n<Yalnızca ilk kopya> **(varsayılan)** = uygun tür başına bir şehir geneli çekicilik bonusu.\n<Vanilla birikimi> = her kopya şehir geneli çekicilik bonusunu ekler.\n<Çekicilik bonusu yok> = uygun benzersiz ve imza binaların şehir geneli çekiciliği yok sayılır.\n**Çekicilik turist çeker.** Her binanın kendi çekiciliği değişmez.\n**Yeşil bonus yazıları** bonus engellense bile görünür.", // 15
+            "Bölgesi ne olursa olsun **tüm** benzersiz ve imza binaların şehir geneli çekiciliği için tek kural.\n• <Yalnızca ilk kopya> **(varsayılan)** = uygun tür başına bir şehir geneli çekicilik bonusu.\n• <Vanilla birikimi> = her kopya şehir geneli çekicilik bonusunu ekler.\n• <Çekicilik bonusu yok> = uygun benzersiz ve imza binaların şehir geneli çekiciliği yok sayılır.\n**Çekicilik turist çeker.** Her binanın kendi çekiciliği değişmez.\nNot: Bina bilgi panelindeki <yeşil bonus yazıları> bonus kapatılsa da görünür. Bunlar bina açıklamasının bir parçasıdır.", // 15
             "Şehir geneli ayarını izle", // 16
             "Yalnızca ilk kopya", // 17
             "Vanilla birikimi", // 18
@@ -47,7 +47,7 @@ namespace UniqueBuildings
 
             // Nearby Signature effects
             "Yakın çevre etkileri", // 20
-            "<Vanilla yakın çevre etkileri> **(varsayılan)** = Uygun benzersiz veya imza binaların her kopyası yakın çevre etkilerini korur.\n<Yalnızca ilk kopya> = tür başına bir kopya.\n<Yakın çevre etkileri yok> = normal etkileri kapatır; terk edilmiş binaların cezaları korunur.\n**Bina çekiciliği** değişmez.", // 21
+            "• <Vanilla yakın çevre etkileri> **(varsayılan)** = Uygun benzersiz veya imza binaların her kopyası yakın çevre etkilerini korur.\n• <Yalnızca ilk kopya> = tür başına bir kopya.\n• <Yakın çevre etkileri yok> = normal etkileri kapatır; terk edilmiş binaların cezaları korunur.\n**Bina çekiciliği** değişmez.", // 21
             "Vanilla yakın çevre etkileri", // 22
             "Yalnızca ilk kopya", // 23
             "Yakın çevre etkileri yok", // 24
@@ -109,17 +109,17 @@ namespace UniqueBuildings
             "Durum", // 64
             "Diğer benzersiz binalar", // 65
             "Konut şehir geneli", // 66
-            "**Konut** imza binalarının şehir geneli bonusları. Kuralı binanın bölgesi belirler.\n<Yalnızca ilk kopya> **(varsayılan)** = imza bina türü başına bir şehir geneli bonus.\n<Şehir geneli bonusları yok> = Konut imza binalarından bonus yok.\n<Vanilla birikimi> = yerleştirilen her kopya bonusunu ekler.\n**Yeşil bonus yazıları** bonus engellense bile görünür.", // 67
+            "**Konut** imza binalarının şehir geneli bonusları. Kuralı binanın bölgesi belirler.\n• <Yalnızca ilk kopya> **(varsayılan)** = imza bina türü başına bir şehir geneli bonus.\n• <Şehir geneli bonusları yok> = Konut imza binalarından bonus yok.\n• <Vanilla birikimi> = yerleştirilen her kopya bonusunu ekler.\nNot: Bina bilgi panelindeki <yeşil bonus yazıları> bonus kapatılsa da görünür. Bunlar bina açıklamasının bir parçasıdır.", // 67
             "Ticaret şehir geneli", // 68
-            "**Ticaret** imza binalarının şehir geneli bonusları. Kuralı binanın bölgesi belirler.\n<Yalnızca ilk kopya> **(varsayılan)** = imza bina türü başına bir şehir geneli bonus.\n<Şehir geneli bonusları yok> = Ticaret imza binalarından bonus yok.\n<Vanilla birikimi> = yerleştirilen her kopya bonusunu ekler.\n**Yeşil bonus yazıları** bonus engellense bile görünür.", // 69
+            "**Ticaret** imza binalarının şehir geneli bonusları. Kuralı binanın bölgesi belirler.\n• <Yalnızca ilk kopya> **(varsayılan)** = imza bina türü başına bir şehir geneli bonus.\n• <Şehir geneli bonusları yok> = Ticaret imza binalarından bonus yok.\n• <Vanilla birikimi> = yerleştirilen her kopya bonusunu ekler.\nNot: Bina bilgi panelindeki <yeşil bonus yazıları> bonus kapatılsa da görünür. Bunlar bina açıklamasının bir parçasıdır.", // 69
             "Sanayi şehir geneli", // 70
-            "**Sanayi** imza binalarının şehir geneli bonusları. Ofis imza binalarının aşağıda ayrı kuralı vardır.\n<Yalnızca ilk kopya> **(varsayılan)** = imza bina türü başına bir şehir geneli bonus.\n<Şehir geneli bonusları yok> = Sanayi imza binalarından bonus yok.\n<Vanilla birikimi> = yerleştirilen her kopya bonusunu ekler.\n**Yeşil bonus yazıları** bonus engellense bile görünür.", // 71
+            "**Sanayi** imza binalarının şehir geneli bonusları. Ofis imza binalarının aşağıda ayrı kuralı vardır.\n• <Yalnızca ilk kopya> **(varsayılan)** = imza bina türü başına bir şehir geneli bonus.\n• <Şehir geneli bonusları yok> = Sanayi imza binalarından bonus yok.\n• <Vanilla birikimi> = yerleştirilen her kopya bonusunu ekler.\nNot: Bina bilgi panelindeki <yeşil bonus yazıları> bonus kapatılsa da görünür. Bunlar bina açıklamasının bir parçasıdır.", // 71
             "Ofis şehir geneli", // 72
-            "**Ofis** imza binalarının şehir geneli bonusları. Kuralı binanın bölgesi belirler.\n<Yalnızca ilk kopya> **(varsayılan)** = imza bina türü başına bir şehir geneli bonus.\n<Şehir geneli bonusları yok> = Ofis imza binalarından bonus yok.\n<Vanilla birikimi> = yerleştirilen her kopya bonusunu ekler.\n**Yeşil bonus yazıları** bonus engellense bile görünür.", // 73
+            "**Ofis** imza binalarının şehir geneli bonusları. Kuralı binanın bölgesi belirler.\n• <Yalnızca ilk kopya> **(varsayılan)** = imza bina türü başına bir şehir geneli bonus.\n• <Şehir geneli bonusları yok> = Ofis imza binalarından bonus yok.\n• <Vanilla birikimi> = yerleştirilen her kopya bonusunu ekler.\nNot: Bina bilgi panelindeki <yeşil bonus yazıları> bonus kapatılsa da görünür. Bunlar bina açıklamasının bir parçasıdır.", // 73
             "Diğer benzersiz şehir geneli", // 74
-            "Bölgelere ait imza binası **olmayan** benzersiz binaların şehir geneli bonusları.\nBelediye binaları, şehir bankaları ve benzersiz yönetim binaları gibi.\n<Yalnızca ilk kopya> **(varsayılan)** = bina türü başına bir şehir geneli bonus.\n<Şehir geneli bonusları yok> = bu binalardan bonus yok.\n<Vanilla birikimi> = her kopya bonusunu ekler. Ek kopyalar için <Birden fazla kopyaya izin ver> gerekir.\nBenzersiz olmayan normal hizmetler asla değiştirilmez.", // 75
+            "Bölgelere ait imza binası **olmayan** benzersiz binaların şehir geneli bonusları.\nBelediye binaları, şehir bankaları ve benzersiz yönetim binaları gibi.\n• <Yalnızca ilk kopya> **(varsayılan)** = bina türü başına bir şehir geneli bonus.\n• <Şehir geneli bonusları yok> = bu binalardan bonus yok.\n• <Vanilla birikimi> = her kopya bonusunu ekler. Ek kopyalar için <Birden fazla kopyaya izin ver> gerekir.\nBenzersiz olmayan normal hizmetler asla değiştirilmez.", // 75
             "Şehrin çekiciliği", // 76
-            "<Yalnızca ilk kopya> = uygun benzersiz veya imza bina türü başına bir şehir geneli çekicilik bonusu.\n<Vanilla birikimi> = her kopya katkıda bulunur.\n<Çekicilik bonusu yok> = uygun binaların katkıları kapalı.\n**Bonus sayısı değil, seçilen kural gösterilir.**\nGerçek şehir değiştiricileri için **Hakkında > Durum raporunu günlüğe yaz**. Yeşil bina açıklamaları değişmez.", // 77
+            "• <Yalnızca ilk kopya> = uygun benzersiz veya imza bina türü başına bir şehir geneli çekicilik bonusu.\n• <Vanilla birikimi> = her kopya katkıda bulunur.\n• <Çekicilik bonusu yok> = uygun binaların katkıları kapalı.\n**Bonus sayısı değil, seçilen kural gösterilir.**\nGerçek şehir değiştiricileri için **Hakkında > Durum raporunu günlüğe yaz**. Yeşil bina açıklamaları değişmez.", // 77
             "Park bölgesi şehir bonusu", // 78
             "Park bölgelerinin şehir geneli bonusları (1.7 ile yeni). Bu mod <bunları azaltmaz>.\nBonus veren park bölgesi politikası ve o bölgede uygun park binaları gerekir:\n**Hayvanat bahçesi mezuniyeti** = hayvanat bahçeleri (yüksekokul/üniversite), **Bakım** = eğlence parkları, **Hastalık** = doğa koruma alanları, **Vergi toleransı** = şehir parkları, **Park gururu** = seviyesi yükseltilmiş park türleri.\nDeğerler oyun sınırları dahil orijinaldir.", // 79
             "Şehir bonusu kontrolü", // 80
@@ -129,6 +129,7 @@ namespace UniqueBuildings
             "Kontrol edilmedi – oyunu birkaç saniye çalıştırın", // 84
             "PASS | {0} | {1}", // 85
             "CHECK – günlüğe bakın | {0} | {1}", // 86
+            "Çekicilik ve yakın çevre etkileri", // 87
         };
 
         public LocaleTR(UniqueBldgSettings setting)

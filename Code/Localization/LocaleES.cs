@@ -32,14 +32,14 @@ namespace UniqueBuildings
 
             // Signature Bonuses
             "Bonificaciones urbanas de edificios únicos", // 9
-            "<Solo la primera copia> **(predeterminado)** = una fuente de bonificación global por tipo de edificio único o emblemático.\n<Sin bonificaciones globales> = desactiva los bonus globales generales de estos edificios. El atractivo es independiente.\n<Acumulación normal> = cuenta cada copia colocada.\n**El texto verde** de la ficha describe el edificio original, incluso si su bonus está bloqueado.\nConsulta **Estado** para los recuentos o **Acerca de > Informe de estado al registro** para los valores reales de los modificadores urbanos.", // 10
+            "• <Solo la primera copia> **(predeterminado)** = una fuente de bonificación global por tipo de edificio único o emblemático.\n• <Sin bonificaciones globales> = desactiva los bonus globales generales de estos edificios. El atractivo es independiente.\n• <Acumulación normal> = cuenta cada copia colocada.\nNota: <el texto verde de las bonificaciones> sigue visible en la ficha aunque se desactive el bonus. Forma parte de la descripción del edificio.\nConsulta **Estado** para los recuentos o **Acerca de > Informe de estado al registro** para los valores reales de los modificadores urbanos.", // 10
             "Solo la primera copia", // 11
             "Sin bonificaciones globales", // 12
             "Acumulación normal", // 13
 
             // Independent city-wide Attractiveness
             "Atractivo global", // 14
-            "Una regla de atractivo global para **todos** los edificios únicos y emblemáticos, sin importar su zona.\n<Solo primera copia> **(predeterminado)** = un bonus de atractivo global por tipo compatible.\n<Acumulación original> = cada copia aporta su bonus de atractivo global.\n<Sin bonus de atractivo> = ignora el atractivo global de edificios únicos y emblemáticos compatibles.\n**El atractivo atrae turistas.** El atractivo propio de cada edificio no cambia.\n**El texto verde** de la ficha sigue visible aunque se bloquee su bonus.", // 15
+            "Una regla de atractivo global para **todos** los edificios únicos y emblemáticos, sin importar su zona.\n• <Solo primera copia> **(predeterminado)** = un bonus de atractivo global por tipo compatible.\n• <Acumulación original> = cada copia aporta su bonus de atractivo global.\n• <Sin bonus de atractivo> = ignora el atractivo global de edificios únicos y emblemáticos compatibles.\n**El atractivo atrae turistas.** El atractivo propio de cada edificio no cambia.\nNota: <el texto verde de las bonificaciones> sigue visible en la ficha aunque se desactive el bonus. Forma parte de la descripción del edificio.", // 15
             "Seguir ajuste global", // 16
             "Solo primera copia", // 17
             "Acumulación original", // 18
@@ -47,7 +47,7 @@ namespace UniqueBuildings
 
             // Nearby Signature effects
             "Efectos de proximidad", // 20
-            "<Efectos cercanos normales> **(predeterminado)** = Cada copia compatible de un edificio único o emblemático conserva sus efectos cercanos.\n<Solo la primera copia> = una copia por tipo.\n<Sin efectos cercanos> = desactiva los normales; conserva las penalizaciones por abandono.\n**El atractivo del edificio** no cambia.", // 21
+            "• <Efectos cercanos normales> **(predeterminado)** = Cada copia compatible de un edificio único o emblemático conserva sus efectos cercanos.\n• <Solo la primera copia> = una copia por tipo.\n• <Sin efectos cercanos> = desactiva los normales; conserva las penalizaciones por abandono.\n**El atractivo del edificio** no cambia.", // 21
             "Efectos cercanos normales", // 22
             "Solo la primera copia", // 23
             "Sin efectos cercanos", // 24
@@ -109,17 +109,17 @@ namespace UniqueBuildings
             "Estado", // 64
             "Otros edificios únicos", // 65
             "Residencial global", // 66
-            "Bonificaciones globales de edificios emblemáticos **residenciales**. La zona del edificio determina la regla.\n<Solo la primera copia> **(predeterminado)** = un bonus global por tipo emblemático.\n<Sin bonificaciones globales> = ninguno de emblemáticos residenciales.\n<Acumulación normal> = cada copia colocada añade su bonus.\n**El texto verde** sigue visible aunque el bonus se bloquee.", // 67
+            "Bonificaciones globales de edificios emblemáticos **residenciales**. La zona del edificio determina la regla.\n• <Solo la primera copia> **(predeterminado)** = un bonus global por tipo emblemático.\n• <Sin bonificaciones globales> = ninguno de emblemáticos residenciales.\n• <Acumulación normal> = cada copia colocada añade su bonus.\nNota: <el texto verde de las bonificaciones> sigue visible en la ficha aunque se desactive el bonus. Forma parte de la descripción del edificio.", // 67
             "Comercial global", // 68
-            "Bonificaciones globales de edificios emblemáticos **comerciales**. La zona del edificio determina la regla.\n<Solo la primera copia> **(predeterminado)** = un bonus global por tipo emblemático.\n<Sin bonificaciones globales> = ninguno de emblemáticos comerciales.\n<Acumulación normal> = cada copia colocada añade su bonus.\n**El texto verde** sigue visible aunque el bonus se bloquee.", // 69
+            "Bonificaciones globales de edificios emblemáticos **comerciales**. La zona del edificio determina la regla.\n• <Solo la primera copia> **(predeterminado)** = un bonus global por tipo emblemático.\n• <Sin bonificaciones globales> = ninguno de emblemáticos comerciales.\n• <Acumulación normal> = cada copia colocada añade su bonus.\nNota: <el texto verde de las bonificaciones> sigue visible en la ficha aunque se desactive el bonus. Forma parte de la descripción del edificio.", // 69
             "Industrial global", // 70
-            "Bonificaciones globales de edificios emblemáticos **industriales**. Los de oficinas tienen su propia regla más abajo.\n<Solo la primera copia> **(predeterminado)** = un bonus global por tipo emblemático.\n<Sin bonificaciones globales> = ninguno de emblemáticos industriales.\n<Acumulación normal> = cada copia colocada añade su bonus.\n**El texto verde** sigue visible aunque el bonus se bloquee.", // 71
+            "Bonificaciones globales de edificios emblemáticos **industriales**. Los de oficinas tienen su propia regla más abajo.\n• <Solo la primera copia> **(predeterminado)** = un bonus global por tipo emblemático.\n• <Sin bonificaciones globales> = ninguno de emblemáticos industriales.\n• <Acumulación normal> = cada copia colocada añade su bonus.\nNota: <el texto verde de las bonificaciones> sigue visible en la ficha aunque se desactive el bonus. Forma parte de la descripción del edificio.", // 71
             "Oficinas global", // 72
-            "Bonificaciones globales de edificios emblemáticos **de oficinas**. La zona del edificio determina la regla.\n<Solo la primera copia> **(predeterminado)** = un bonus global por tipo emblemático.\n<Sin bonificaciones globales> = ninguno de emblemáticos de oficinas.\n<Acumulación normal> = cada copia colocada añade su bonus.\n**El texto verde** sigue visible aunque el bonus se bloquee.", // 73
+            "Bonificaciones globales de edificios emblemáticos **de oficinas**. La zona del edificio determina la regla.\n• <Solo la primera copia> **(predeterminado)** = un bonus global por tipo emblemático.\n• <Sin bonificaciones globales> = ninguno de emblemáticos de oficinas.\n• <Acumulación normal> = cada copia colocada añade su bonus.\nNota: <el texto verde de las bonificaciones> sigue visible en la ficha aunque se desactive el bonus. Forma parte de la descripción del edificio.", // 73
             "Otros únicos global", // 74
-            "Bonus globales de edificios únicos que **no** son emblemáticos de zona.\nIncluye ayuntamientos, bancos municipales y edificios administrativos únicos.\n<Solo la primera copia> **(predeterminado)** = un bonus global por tipo.\n<Sin bonificaciones globales> = ninguno de estos edificios.\n<Acumulación normal> = cada copia añade su bonus. Las copias extra requieren <Permitir varias copias>.\nLos servicios normales no únicos nunca se modifican.", // 75
+            "Bonus globales de edificios únicos que **no** son emblemáticos de zona.\nIncluye ayuntamientos, bancos municipales y edificios administrativos únicos.\n• <Solo la primera copia> **(predeterminado)** = un bonus global por tipo.\n• <Sin bonificaciones globales> = ninguno de estos edificios.\n• <Acumulación normal> = cada copia añade su bonus. Las copias extra requieren <Permitir varias copias>.\nLos servicios normales no únicos nunca se modifican.", // 75
             "Atractivo de la ciudad", // 76
-            "<Solo primera copia> = un bonus de atractivo global por tipo único o emblemático compatible.\n<Acumulación original> = cada copia contribuye.\n<Sin bonus de atractivo> = desactiva las contribuciones compatibles.\n**Muestra la regla elegida, no el valor del bonus.**\nValores reales: **Acerca de > Informe de estado al registro**. Las descripciones verdes no cambian.", // 77
+            "• <Solo primera copia> = un bonus de atractivo global por tipo único o emblemático compatible.\n• <Acumulación original> = cada copia contribuye.\n• <Sin bonus de atractivo> = desactiva las contribuciones compatibles.\n**Muestra la regla elegida, no el valor del bonus.**\nValores reales: **Acerca de > Informe de estado al registro**. Las descripciones verdes no cambian.", // 77
             "Bonus de distritos de parques", // 78
             "Bonificaciones globales de distritos de parques (novedad de 1.7). Este mod <no las reduce>.\nSe necesita una política de distrito que conceda el bonus y edificios de parque adecuados dentro del distrito:\n**Graduación de zoológico** = zoos (colegio/universidad), **Mantenimiento** = parques de atracciones, **Enfermedad** = reservas naturales, **Tolerancia fiscal** = parques urbanos, **Orgullo de parques** = tipos de parque subidos de nivel.\nValores originales, incluidos los límites del juego.", // 79
             "Comprobación de bonus globales", // 80
@@ -129,6 +129,7 @@ namespace UniqueBuildings
             "Sin comprobar – quita la pausa unos segundos", // 84
             "PASS | {0} | {1}", // 85
             "CHECK – ver registro | {0} | {1}", // 86
+            "Atractivo y efectos de proximidad", // 87
         };
 
         public LocaleES(UniqueBldgSettings setting)

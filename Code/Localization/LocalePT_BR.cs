@@ -32,14 +32,14 @@ namespace UniqueBuildings
 
             // Signature Bonuses
             "Bônus urbanos de edifícios únicos", // 9
-            "<Só a primeira cópia> **(padrão)** = uma fonte de bônus para a cidade por tipo de edifício único ou emblemático.\n<Sem bônus para a cidade> = desativa os bônus gerais para a cidade desses edifícios. Atratividade separada.\n<Acúmulo padrão> = cada cópia colocada conta.\n**O texto verde** no painel descreve o edifício original, mesmo se o bônus estiver bloqueado.\nConfira **Status** para contagens ou **Sobre > Relatório de status no log** para valores reais dos modificadores da cidade.", // 10
+            "• <Só a primeira cópia> **(padrão)** = uma fonte de bônus para a cidade por tipo de edifício único ou emblemático.\n• <Sem bônus para a cidade> = desativa os bônus gerais para a cidade desses edifícios. Atratividade separada.\n• <Acúmulo padrão> = cada cópia colocada conta.\nNota: <o texto verde dos bônus> no painel do edifício continua visível mesmo com o bônus desativado. Faz parte da descrição do edifício.\nConfira **Status** para contagens ou **Sobre > Relatório de status no log** para valores reais dos modificadores da cidade.", // 10
             "Só a primeira cópia", // 11
             "Sem bônus para a cidade", // 12
             "Acúmulo padrão", // 13
 
             // Independent city-wide Attractiveness
             "Atratividade global", // 14
-            "Uma regra para a atratividade global de **todos** os edifícios únicos e emblemáticos, independentemente da zona.\n<Só a primeira cópia> **(padrão)** = um bônus de atratividade global por tipo elegível.\n<Acúmulo padrão> = cada cópia contribui com seu bônus de atratividade global.\n<Sem bônus de atratividade> = ignora a atratividade global desses edifícios elegíveis.\n**A atratividade atrai turistas.** A atratividade própria de cada edifício não muda.\n**O texto verde** continua visível mesmo com o bônus bloqueado.", // 15
+            "Uma regra para a atratividade global de **todos** os edifícios únicos e emblemáticos, independentemente da zona.\n• <Só a primeira cópia> **(padrão)** = um bônus de atratividade global por tipo elegível.\n• <Acúmulo padrão> = cada cópia contribui com seu bônus de atratividade global.\n• <Sem bônus de atratividade> = ignora a atratividade global desses edifícios elegíveis.\n**A atratividade atrai turistas.** A atratividade própria de cada edifício não muda.\nNota: <o texto verde dos bônus> no painel do edifício continua visível mesmo com o bônus desativado. Faz parte da descrição do edifício.", // 15
             "Seguir configuração geral", // 16
             "Só a primeira cópia", // 17
             "Acúmulo padrão", // 18
@@ -47,7 +47,7 @@ namespace UniqueBuildings
 
             // Nearby Signature effects
             "Efeitos na vizinhança", // 20
-            "<Efeitos próximos padrão> **(padrão)** = Cada cópia elegível de edifício único ou emblemático mantém seus efeitos próximos.\n<Só a primeira cópia> = uma por tipo.\n<Sem efeitos próximos> = desativa os efeitos normais; penalidades de edifícios abandonados continuam.\n**A atratividade do edifício** não muda.", // 21
+            "• <Efeitos próximos padrão> **(padrão)** = Cada cópia elegível de edifício único ou emblemático mantém seus efeitos próximos.\n• <Só a primeira cópia> = uma por tipo.\n• <Sem efeitos próximos> = desativa os efeitos normais; penalidades de edifícios abandonados continuam.\n**A atratividade do edifício** não muda.", // 21
             "Efeitos próximos padrão", // 22
             "Só a primeira cópia", // 23
             "Sem efeitos próximos", // 24
@@ -109,17 +109,17 @@ namespace UniqueBuildings
             "Status", // 64
             "Outros edifícios únicos", // 65
             "Residencial global", // 66
-            "Bônus para a cidade de edifícios emblemáticos **residenciais**. A zona do edifício determina a regra.\n<Só a primeira cópia> **(padrão)** = um bônus para a cidade por tipo emblemático.\n<Sem bônus para a cidade> = nenhum bônus dos emblemáticos residenciais.\n<Acúmulo padrão> = cada cópia colocada soma seu bônus.\n**O texto verde** continua visível mesmo quando o bônus é bloqueado.", // 67
+            "Bônus para a cidade de edifícios emblemáticos **residenciais**. A zona do edifício determina a regra.\n• <Só a primeira cópia> **(padrão)** = um bônus para a cidade por tipo emblemático.\n• <Sem bônus para a cidade> = nenhum bônus dos emblemáticos residenciais.\n• <Acúmulo padrão> = cada cópia colocada soma seu bônus.\nNota: <o texto verde dos bônus> no painel do edifício continua visível mesmo com o bônus desativado. Faz parte da descrição do edifício.", // 67
             "Comercial global", // 68
-            "Bônus para a cidade de edifícios emblemáticos **comerciais**. A zona do edifício determina a regra.\n<Só a primeira cópia> **(padrão)** = um bônus para a cidade por tipo emblemático.\n<Sem bônus para a cidade> = nenhum bônus dos emblemáticos comerciais.\n<Acúmulo padrão> = cada cópia colocada soma seu bônus.\n**O texto verde** continua visível mesmo quando o bônus é bloqueado.", // 69
+            "Bônus para a cidade de edifícios emblemáticos **comerciais**. A zona do edifício determina a regra.\n• <Só a primeira cópia> **(padrão)** = um bônus para a cidade por tipo emblemático.\n• <Sem bônus para a cidade> = nenhum bônus dos emblemáticos comerciais.\n• <Acúmulo padrão> = cada cópia colocada soma seu bônus.\nNota: <o texto verde dos bônus> no painel do edifício continua visível mesmo com o bônus desativado. Faz parte da descrição do edifício.", // 69
             "Industrial global", // 70
-            "Bônus para a cidade de edifícios emblemáticos **industriais**. Os escritórios têm sua própria regra abaixo.\n<Só a primeira cópia> **(padrão)** = um bônus para a cidade por tipo emblemático.\n<Sem bônus para a cidade> = nenhum bônus dos emblemáticos industriais.\n<Acúmulo padrão> = cada cópia colocada soma seu bônus.\n**O texto verde** continua visível mesmo quando o bônus é bloqueado.", // 71
+            "Bônus para a cidade de edifícios emblemáticos **industriais**. Os escritórios têm sua própria regra abaixo.\n• <Só a primeira cópia> **(padrão)** = um bônus para a cidade por tipo emblemático.\n• <Sem bônus para a cidade> = nenhum bônus dos emblemáticos industriais.\n• <Acúmulo padrão> = cada cópia colocada soma seu bônus.\nNota: <o texto verde dos bônus> no painel do edifício continua visível mesmo com o bônus desativado. Faz parte da descrição do edifício.", // 71
             "Escritórios global", // 72
-            "Bônus para a cidade de edifícios emblemáticos **de escritórios**. A zona do edifício determina a regra.\n<Só a primeira cópia> **(padrão)** = um bônus para a cidade por tipo emblemático.\n<Sem bônus para a cidade> = nenhum bônus dos emblemáticos de escritórios.\n<Acúmulo padrão> = cada cópia colocada soma seu bônus.\n**O texto verde** continua visível mesmo quando o bônus é bloqueado.", // 73
+            "Bônus para a cidade de edifícios emblemáticos **de escritórios**. A zona do edifício determina a regra.\n• <Só a primeira cópia> **(padrão)** = um bônus para a cidade por tipo emblemático.\n• <Sem bônus para a cidade> = nenhum bônus dos emblemáticos de escritórios.\n• <Acúmulo padrão> = cada cópia colocada soma seu bônus.\nNota: <o texto verde dos bônus> no painel do edifício continua visível mesmo com o bônus desativado. Faz parte da descrição do edifício.", // 73
             "Outros únicos global", // 74
-            "Bônus para a cidade de edifícios únicos que **não** são emblemáticos de zona.\nInclui prefeitura, bancos municipais e edifícios administrativos únicos.\n<Só a primeira cópia> **(padrão)** = um bônus para a cidade por tipo.\n<Sem bônus para a cidade> = nenhum bônus desses edifícios.\n<Acúmulo padrão> = cada cópia soma seu bônus. Cópias extras exigem <Permitir várias cópias>.\nServiços comuns não únicos nunca são alterados.", // 75
+            "Bônus para a cidade de edifícios únicos que **não** são emblemáticos de zona.\nInclui prefeitura, bancos municipais e edifícios administrativos únicos.\n• <Só a primeira cópia> **(padrão)** = um bônus para a cidade por tipo.\n• <Sem bônus para a cidade> = nenhum bônus desses edifícios.\n• <Acúmulo padrão> = cada cópia soma seu bônus. Cópias extras exigem <Permitir várias cópias>.\nServiços comuns não únicos nunca são alterados.", // 75
             "Atratividade da cidade", // 76
-            "<Só a primeira cópia> = um bônus de atratividade global por tipo único ou emblemático elegível.\n<Acúmulo padrão> = cada cópia contribui.\n<Sem bônus de atratividade> = contribuições elegíveis desativadas.\n**Mostra a regra selecionada, não um valor de bônus.**\nValores reais: **Sobre > Relatório de status no log**. As descrições verdes não mudam.", // 77
+            "• <Só a primeira cópia> = um bônus de atratividade global por tipo único ou emblemático elegível.\n• <Acúmulo padrão> = cada cópia contribui.\n• <Sem bônus de atratividade> = contribuições elegíveis desativadas.\n**Mostra a regra selecionada, não um valor de bônus.**\nValores reais: **Sobre > Relatório de status no log**. As descrições verdes não mudam.", // 77
             "Bônus de distritos de parques", // 78
             "Bônus globais de distritos de parques (novidade da 1.7). Este mod <não os reduz>.\nÉ preciso uma política de distrito que conceda o bônus e edifícios de parque correspondentes no distrito:\n**Formatura do zoológico** = zoológicos (faculdade/universidade), **Manutenção** = parques de diversão, **Doenças** = reservas naturais, **Tolerância fiscal** = parques urbanos, **Orgulho dos parques** = tipos de parque com níveis elevados.\nValores originais, incluindo os limites do jogo.", // 79
             "Verificação de bônus globais", // 80
@@ -129,6 +129,7 @@ namespace UniqueBuildings
             "Não verificado – tire a pausa por alguns segundos", // 84
             "PASS | {0} | {1}", // 85
             "CHECK – veja o log | {0} | {1}", // 86
+            "Atratividade e efeitos na vizinhança", // 87
         };
 
         public LocalePT_BR(UniqueBldgSettings setting)

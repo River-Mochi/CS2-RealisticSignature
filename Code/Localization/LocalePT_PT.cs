@@ -32,14 +32,14 @@ namespace UniqueBuildings
 
             // Signature Bonuses
             "Bónus urbanos de edifícios únicos", // 9
-            "<Só a primeira cópia> **(predefinição)** = uma fonte de bónus global por tipo de edifício único ou emblemático.\n<Sem bónus globais> = desativa os bónus globais gerais destes edifícios. Atratividade separada.\n<Acumulação normal> = cada cópia colocada conta.\n**O texto verde** no painel descreve o edifício original, mesmo se o bónus estiver bloqueado.\nConsulta **Estado** para as contagens ou **Sobre > Relatório de estado no registo** para os valores reais dos modificadores da cidade.", // 10
+            "• <Só a primeira cópia> **(predefinição)** = uma fonte de bónus global por tipo de edifício único ou emblemático.\n• <Sem bónus globais> = desativa os bónus globais gerais destes edifícios. Atratividade separada.\n• <Acumulação normal> = cada cópia colocada conta.\nNota: <o texto verde dos bónus> no painel do edifício continua visível mesmo com o bónus desativado. Faz parte da descrição do edifício.\nConsulta **Estado** para as contagens ou **Sobre > Relatório de estado no registo** para os valores reais dos modificadores da cidade.", // 10
             "Só a primeira cópia", // 11
             "Sem bónus globais", // 12
             "Acumulação normal", // 13
 
             // Independent city-wide Attractiveness
             "Atratividade global", // 14
-            "Uma regra de atratividade global de **todos** os edifícios únicos e emblemáticos, independentemente da zona.\n<Só a primeira cópia> **(predefinição)** = um bónus de atratividade global por tipo elegível.\n<Acumulação normal> = cada cópia contribui com o seu bónus de atratividade global.\n<Sem bónus de atratividade> = ignora a atratividade global destes edifícios elegíveis.\n**A atratividade atrai turistas.** A atratividade própria de cada edifício mantém-se.\n**O texto verde** continua visível mesmo com o bónus bloqueado.", // 15
+            "Uma regra de atratividade global de **todos** os edifícios únicos e emblemáticos, independentemente da zona.\n• <Só a primeira cópia> **(predefinição)** = um bónus de atratividade global por tipo elegível.\n• <Acumulação normal> = cada cópia contribui com o seu bónus de atratividade global.\n• <Sem bónus de atratividade> = ignora a atratividade global destes edifícios elegíveis.\n**A atratividade atrai turistas.** A atratividade própria de cada edifício mantém-se.\nNota: <o texto verde dos bónus> no painel do edifício continua visível mesmo com o bónus desativado. Faz parte da descrição do edifício.", // 15
             "Seguir definição geral", // 16
             "Só a primeira cópia", // 17
             "Acumulação normal", // 18
@@ -47,7 +47,7 @@ namespace UniqueBuildings
 
             // Nearby Signature effects
             "Efeitos nas proximidades", // 20
-            "<Efeitos normais nas proximidades> **(predefinição)** = Cada cópia elegível de edifício único ou emblemático mantém os efeitos nas proximidades.\n<Só a primeira cópia> = uma por tipo.\n<Sem efeitos nas proximidades> = desativa os efeitos normais; as penalizações por abandono mantêm-se.\n**A atratividade do edifício** não muda.", // 21
+            "• <Efeitos normais nas proximidades> **(predefinição)** = Cada cópia elegível de edifício único ou emblemático mantém os efeitos nas proximidades.\n• <Só a primeira cópia> = uma por tipo.\n• <Sem efeitos nas proximidades> = desativa os efeitos normais; as penalizações por abandono mantêm-se.\n**A atratividade do edifício** não muda.", // 21
             "Efeitos normais nas proximidades", // 22
             "Só a primeira cópia", // 23
             "Sem efeitos nas proximidades", // 24
@@ -109,17 +109,17 @@ namespace UniqueBuildings
             "Estado", // 64
             "Outros edifícios únicos", // 65
             "Residencial global", // 66
-            "Bónus globais de edifícios emblemáticos **residenciais**. A zona do edifício determina a regra.\n<Só a primeira cópia> **(predefinição)** = um bónus global por tipo emblemático.\n<Sem bónus globais> = nenhum bónus dos emblemáticos residenciais.\n<Acumulação normal> = cada cópia colocada adiciona o seu bónus.\n**O texto verde** mantém-se visível mesmo com o bónus bloqueado.", // 67
+            "Bónus globais de edifícios emblemáticos **residenciais**. A zona do edifício determina a regra.\n• <Só a primeira cópia> **(predefinição)** = um bónus global por tipo emblemático.\n• <Sem bónus globais> = nenhum bónus dos emblemáticos residenciais.\n• <Acumulação normal> = cada cópia colocada adiciona o seu bónus.\nNota: <o texto verde dos bónus> no painel do edifício continua visível mesmo com o bónus desativado. Faz parte da descrição do edifício.", // 67
             "Comercial global", // 68
-            "Bónus globais de edifícios emblemáticos **comerciais**. A zona do edifício determina a regra.\n<Só a primeira cópia> **(predefinição)** = um bónus global por tipo emblemático.\n<Sem bónus globais> = nenhum bónus dos emblemáticos comerciais.\n<Acumulação normal> = cada cópia colocada adiciona o seu bónus.\n**O texto verde** mantém-se visível mesmo com o bónus bloqueado.", // 69
+            "Bónus globais de edifícios emblemáticos **comerciais**. A zona do edifício determina a regra.\n• <Só a primeira cópia> **(predefinição)** = um bónus global por tipo emblemático.\n• <Sem bónus globais> = nenhum bónus dos emblemáticos comerciais.\n• <Acumulação normal> = cada cópia colocada adiciona o seu bónus.\nNota: <o texto verde dos bónus> no painel do edifício continua visível mesmo com o bónus desativado. Faz parte da descrição do edifício.", // 69
             "Industrial global", // 70
-            "Bónus globais de edifícios emblemáticos **industriais**. Os escritórios têm a sua própria regra abaixo.\n<Só a primeira cópia> **(predefinição)** = um bónus global por tipo emblemático.\n<Sem bónus globais> = nenhum bónus dos emblemáticos industriais.\n<Acumulação normal> = cada cópia colocada adiciona o seu bónus.\n**O texto verde** mantém-se visível mesmo com o bónus bloqueado.", // 71
+            "Bónus globais de edifícios emblemáticos **industriais**. Os escritórios têm a sua própria regra abaixo.\n• <Só a primeira cópia> **(predefinição)** = um bónus global por tipo emblemático.\n• <Sem bónus globais> = nenhum bónus dos emblemáticos industriais.\n• <Acumulação normal> = cada cópia colocada adiciona o seu bónus.\nNota: <o texto verde dos bónus> no painel do edifício continua visível mesmo com o bónus desativado. Faz parte da descrição do edifício.", // 71
             "Escritórios global", // 72
-            "Bónus globais de edifícios emblemáticos **de escritórios**. A zona do edifício determina a regra.\n<Só a primeira cópia> **(predefinição)** = um bónus global por tipo emblemático.\n<Sem bónus globais> = nenhum bónus dos emblemáticos de escritórios.\n<Acumulação normal> = cada cópia colocada adiciona o seu bónus.\n**O texto verde** mantém-se visível mesmo com o bónus bloqueado.", // 73
+            "Bónus globais de edifícios emblemáticos **de escritórios**. A zona do edifício determina a regra.\n• <Só a primeira cópia> **(predefinição)** = um bónus global por tipo emblemático.\n• <Sem bónus globais> = nenhum bónus dos emblemáticos de escritórios.\n• <Acumulação normal> = cada cópia colocada adiciona o seu bónus.\nNota: <o texto verde dos bónus> no painel do edifício continua visível mesmo com o bónus desativado. Faz parte da descrição do edifício.", // 73
             "Outros únicos global", // 74
-            "Bónus globais de edifícios únicos que **não** são emblemáticos de zona.\nInclui câmara municipal, bancos municipais e edifícios administrativos únicos.\n<Só a primeira cópia> **(predefinição)** = um bónus global por tipo.\n<Sem bónus globais> = nenhum bónus destes edifícios.\n<Acumulação normal> = cada cópia adiciona o seu bónus. As cópias extra requerem <Permitir várias cópias>.\nOs serviços comuns não únicos nunca são alterados.", // 75
+            "Bónus globais de edifícios únicos que **não** são emblemáticos de zona.\nInclui câmara municipal, bancos municipais e edifícios administrativos únicos.\n• <Só a primeira cópia> **(predefinição)** = um bónus global por tipo.\n• <Sem bónus globais> = nenhum bónus destes edifícios.\n• <Acumulação normal> = cada cópia adiciona o seu bónus. As cópias extra requerem <Permitir várias cópias>.\nOs serviços comuns não únicos nunca são alterados.", // 75
             "Atratividade da cidade", // 76
-            "<Só a primeira cópia> = um bónus de atratividade global por tipo único ou emblemático elegível.\n<Acumulação normal> = cada cópia contribui.\n<Sem bónus de atratividade> = contribuições elegíveis desativadas.\n**Mostra a regra selecionada, não um valor de bónus.**\nValores reais: **Sobre > Relatório de estado no registo**. As descrições verdes mantêm-se.", // 77
+            "• <Só a primeira cópia> = um bónus de atratividade global por tipo único ou emblemático elegível.\n• <Acumulação normal> = cada cópia contribui.\n• <Sem bónus de atratividade> = contribuições elegíveis desativadas.\n**Mostra a regra selecionada, não um valor de bónus.**\nValores reais: **Sobre > Relatório de estado no registo**. As descrições verdes mantêm-se.", // 77
             "Bónus de distritos de parques", // 78
             "Bónus globais de distritos de parques (novidade da 1.7). Este mod <não os reduz>.\nÉ necessária uma política de distrito que conceda o bónus e edifícios de parque correspondentes no distrito:\n**Graduação do zoo** = zoos (instituto superior/universidade), **Manutenção** = parques de diversões, **Doenças** = reservas naturais, **Tolerância fiscal** = parques urbanos, **Orgulho dos parques** = tipos de parque com níveis elevados.\nValores originais, incluindo os limites do jogo.", // 79
             "Verificação de bónus globais", // 80
@@ -129,6 +129,7 @@ namespace UniqueBuildings
             "Não verificado – retira a pausa por alguns segundos", // 84
             "PASS | {0} | {1}", // 85
             "CHECK – ver registo | {0} | {1}", // 86
+            "Atratividade e efeitos nas proximidades", // 87
         };
 
         public LocalePT_PT(UniqueBldgSettings setting)

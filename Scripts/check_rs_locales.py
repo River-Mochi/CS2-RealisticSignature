@@ -31,7 +31,7 @@ LOCALES = ROOT / "Code" / "Localization"
 ENTRY = re.compile(r'^\s*("(?:\\.|[^"\\])*"),\s*//\s*(\d+)\s*$')
 INDEX = re.compile(r'^t\[(\d+)\]$')
 HIGHLIGHT = re.compile(r'<([^<>\n]+)>')
-NUM_ENTRIES = 87
+NUM_ENTRIES = 88
 
 # Index 16 held the removed "Follow city-wide setting" option. It stays
 # reserved in every language file so later indexes never shift.
@@ -137,13 +137,24 @@ def check() -> int:
             (75, (11, 12, 13, 29)),
             (77, (17, 18, 19)),
         ):
-            actual = HIGHLIGHT.findall(translations[tooltip])
+            # Only bullet lines describe dropdown choices. A separate green
+            # note describes the building's original bonus text.
+            actual = HIGHLIGHT.findall("\n".join(
+                line for line in translations[tooltip].splitlines()
+                if line.startswith("• ")
+            ))
             expected = [translations[i] for i in choices]
             if actual != expected:
                 errors.append(
                     f"{path.name} #{tooltip}: green option names don't match "
                     f"dropdown choices: {actual!r} vs {expected!r}"
                 )
+
+        for tooltip in (10, 15, 67, 69, 71, 73):
+            notes = [line for line in translations[tooltip].splitlines()
+                     if not line.startswith("• ") and HIGHLIGHT.search(line)]
+            if len(notes) != 1:
+                errors.append(f"{path.name} #{tooltip}: missing or extra green note")
 
         for (key, _), index in zip(mapped, mapper_indexes):
             en_value = english_by_key.get(key, "")

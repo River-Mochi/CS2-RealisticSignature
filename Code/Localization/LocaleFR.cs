@@ -32,14 +32,14 @@ namespace UniqueBuildings
 
             // Signature Bonuses
             "Bonus urbains des bâtiments uniques", // 9
-            "<Première copie uniquement> **(par défaut)** = une source de bonus global par type unique ou emblématique.\n<Aucun bonus global> = désactive les bonus globaux généraux de ces bâtiments. Attractivité séparée.\n<Cumul normal du jeu> = chaque exemplaire placé compte.\n**Le texte vert** de la fiche décrit le bâtiment d'origine même si le bonus est bloqué.\nVoir **Statut** pour les nombres ou **À propos > Rapport d'état dans le journal** pour les valeurs réelles des modificateurs de la ville.", // 10
+            "• <Première copie uniquement> **(par défaut)** = une source de bonus global par type unique ou emblématique.\n• <Aucun bonus global> = désactive les bonus globaux généraux de ces bâtiments. Attractivité séparée.\n• <Cumul normal du jeu> = chaque exemplaire placé compte.\nNote : <le texte vert des bonus> reste visible dans la fiche même si le bonus est désactivé. Il fait partie de la description du bâtiment.\nVoir **Statut** pour les nombres ou **À propos > Rapport d'état dans le journal** pour les valeurs réelles des modificateurs de la ville.", // 10
             "Première copie uniquement", // 11
             "Aucun bonus global", // 12
             "Cumul normal du jeu", // 13
 
             // Independent city-wide Attractiveness
             "Attractivité globale", // 14
-            "Une règle d'attractivité globale pour **tous** les bâtiments uniques et emblématiques, quelle que soit leur zone.\n<Première copie uniquement> **(par défaut)** = un bonus d'attractivité globale par type éligible.\n<Cumul normal du jeu> = chaque exemplaire ajoute son bonus.\n<Aucun bonus d'attrait> = ignore l'attractivité globale de ces bâtiments éligibles.\n**L'attractivité attire les touristes.** L'attractivité propre de chaque bâtiment reste inchangée.\n**Le texte vert** reste visible même si le bonus est bloqué.", // 15
+            "Une règle d'attractivité globale pour **tous** les bâtiments uniques et emblématiques, quelle que soit leur zone.\n• <Première copie uniquement> **(par défaut)** = un bonus d'attractivité globale par type éligible.\n• <Cumul normal du jeu> = chaque exemplaire ajoute son bonus.\n• <Aucun bonus d'attrait> = ignore l'attractivité globale de ces bâtiments éligibles.\n**L'attractivité attire les touristes.** L'attractivité propre de chaque bâtiment reste inchangée.\nNote : <le texte vert des bonus> reste visible dans la fiche même si le bonus est désactivé. Il fait partie de la description du bâtiment.", // 15
             "Suivre le réglage global", // 16
             "Première copie uniquement", // 17
             "Cumul normal du jeu", // 18
@@ -47,7 +47,7 @@ namespace UniqueBuildings
 
             // Nearby Signature effects
             "Effets de proximité", // 20
-            "<Effets de proximité normaux> **(par défaut)** = Chaque exemplaire unique ou emblématique éligible conserve ses effets de proximité.\n<Première copie uniquement> = un exemplaire par type.\n<Aucun effet de proximité> = désactive les effets normaux, mais conserve les pénalités d'abandon.\n**L'attractivité propre** du bâtiment ne change pas.", // 21
+            "• <Effets de proximité normaux> **(par défaut)** = Chaque exemplaire unique ou emblématique éligible conserve ses effets de proximité.\n• <Première copie uniquement> = un exemplaire par type.\n• <Aucun effet de proximité> = désactive les effets normaux, mais conserve les pénalités d'abandon.\n**L'attractivité propre** du bâtiment ne change pas.", // 21
             "Effets de proximité normaux", // 22
             "Première copie uniquement", // 23
             "Aucun effet de proximité", // 24
@@ -109,17 +109,17 @@ namespace UniqueBuildings
             "Statut", // 64
             "Autres bâtiments uniques", // 65
             "Résidentiel global", // 66
-            "Bonus globaux des bâtiments emblématiques **résidentiels**. La zone du bâtiment détermine la règle.\n<Première copie uniquement> **(par défaut)** = un bonus global par type emblématique.\n<Aucun bonus global> = aucun bonus des bâtiments emblématiques résidentiels.\n<Cumul normal du jeu> = chaque exemplaire placé ajoute son bonus.\n**Le texte vert** reste visible même si le bonus est bloqué.", // 67
+            "Bonus globaux des bâtiments emblématiques **résidentiels**. La zone du bâtiment détermine la règle.\n• <Première copie uniquement> **(par défaut)** = un bonus global par type emblématique.\n• <Aucun bonus global> = aucun bonus des bâtiments emblématiques résidentiels.\n• <Cumul normal du jeu> = chaque exemplaire placé ajoute son bonus.\nNote : <le texte vert des bonus> reste visible dans la fiche même si le bonus est désactivé. Il fait partie de la description du bâtiment.", // 67
             "Commercial global", // 68
-            "Bonus globaux des bâtiments emblématiques **commerciaux**. La zone du bâtiment détermine la règle.\n<Première copie uniquement> **(par défaut)** = un bonus global par type emblématique.\n<Aucun bonus global> = aucun bonus des bâtiments emblématiques commerciaux.\n<Cumul normal du jeu> = chaque exemplaire placé ajoute son bonus.\n**Le texte vert** reste visible même si le bonus est bloqué.", // 69
+            "Bonus globaux des bâtiments emblématiques **commerciaux**. La zone du bâtiment détermine la règle.\n• <Première copie uniquement> **(par défaut)** = un bonus global par type emblématique.\n• <Aucun bonus global> = aucun bonus des bâtiments emblématiques commerciaux.\n• <Cumul normal du jeu> = chaque exemplaire placé ajoute son bonus.\nNote : <le texte vert des bonus> reste visible dans la fiche même si le bonus est désactivé. Il fait partie de la description du bâtiment.", // 69
             "Industriel global", // 70
-            "Bonus globaux des bâtiments emblématiques **industriels**. Les bureaux ont leur propre règle ci-dessous.\n<Première copie uniquement> **(par défaut)** = un bonus global par type emblématique.\n<Aucun bonus global> = aucun bonus des bâtiments emblématiques industriels.\n<Cumul normal du jeu> = chaque exemplaire placé ajoute son bonus.\n**Le texte vert** reste visible même si le bonus est bloqué.", // 71
+            "Bonus globaux des bâtiments emblématiques **industriels**. Les bureaux ont leur propre règle ci-dessous.\n• <Première copie uniquement> **(par défaut)** = un bonus global par type emblématique.\n• <Aucun bonus global> = aucun bonus des bâtiments emblématiques industriels.\n• <Cumul normal du jeu> = chaque exemplaire placé ajoute son bonus.\nNote : <le texte vert des bonus> reste visible dans la fiche même si le bonus est désactivé. Il fait partie de la description du bâtiment.", // 71
             "Bureaux global", // 72
-            "Bonus globaux des bâtiments emblématiques **de bureaux**. La zone du bâtiment détermine la règle.\n<Première copie uniquement> **(par défaut)** = un bonus global par type emblématique.\n<Aucun bonus global> = aucun bonus des bâtiments emblématiques de bureaux.\n<Cumul normal du jeu> = chaque exemplaire placé ajoute son bonus.\n**Le texte vert** reste visible même si le bonus est bloqué.", // 73
+            "Bonus globaux des bâtiments emblématiques **de bureaux**. La zone du bâtiment détermine la règle.\n• <Première copie uniquement> **(par défaut)** = un bonus global par type emblématique.\n• <Aucun bonus global> = aucun bonus des bâtiments emblématiques de bureaux.\n• <Cumul normal du jeu> = chaque exemplaire placé ajoute son bonus.\nNote : <le texte vert des bonus> reste visible dans la fiche même si le bonus est désactivé. Il fait partie de la description du bâtiment.", // 73
             "Autres uniques global", // 74
-            "Bonus globaux des bâtiments uniques qui ne sont **pas** des emblématiques zonés.\nPar exemple hôtel de ville, banques municipales et bâtiments administratifs uniques.\n<Première copie uniquement> **(par défaut)** = un bonus global par type.\n<Aucun bonus global> = aucun bonus de ces bâtiments.\n<Cumul normal du jeu> = chaque exemplaire ajoute son bonus. Les copies supplémentaires nécessitent <Autoriser plusieurs copies>.\nLes services ordinaires non uniques ne sont jamais modifiés.", // 75
+            "Bonus globaux des bâtiments uniques qui ne sont **pas** des emblématiques zonés.\nPar exemple hôtel de ville, banques municipales et bâtiments administratifs uniques.\n• <Première copie uniquement> **(par défaut)** = un bonus global par type.\n• <Aucun bonus global> = aucun bonus de ces bâtiments.\n• <Cumul normal du jeu> = chaque exemplaire ajoute son bonus. Les copies supplémentaires nécessitent <Autoriser plusieurs copies>.\nLes services ordinaires non uniques ne sont jamais modifiés.", // 75
             "Attractivité de la ville", // 76
-            "<Première copie uniquement> = un bonus d'attractivité globale par type unique ou emblématique éligible.\n<Cumul normal du jeu> = chaque exemplaire contribue.\n<Aucun bonus d'attrait> = contributions éligibles désactivées.\n**Affiche la règle choisie, pas une valeur de bonus.**\nValeurs réelles : **À propos > Rapport d'état dans le journal**. Les descriptions vertes restent inchangées.", // 77
+            "• <Première copie uniquement> = un bonus d'attractivité globale par type unique ou emblématique éligible.\n• <Cumul normal du jeu> = chaque exemplaire contribue.\n• <Aucun bonus d'attrait> = contributions éligibles désactivées.\n**Affiche la règle choisie, pas une valeur de bonus.**\nValeurs réelles : **À propos > Rapport d'état dans le journal**. Les descriptions vertes restent inchangées.", // 77
             "Bonus des districts de parc", // 78
             "Bonus globaux des districts de parc (nouveauté 1.7). Ce mod <ne les réduit pas>.\nIl faut une politique de district accordant le bonus et des bâtiments de parc correspondants dans le district :\n**Diplômes du zoo** = zoos (collège/université), **Entretien** = parcs d'attractions, **Maladie** = réserves naturelles, **Tolérance fiscale** = parcs urbains, **Fierté des parcs** = types de parc ayant gagné des niveaux.\nValeurs du jeu, plafonds compris.", // 79
             "Vérification des bonus globaux", // 80
@@ -129,6 +129,7 @@ namespace UniqueBuildings
             "Non vérifié – reprenez le jeu quelques secondes", // 84
             "PASS | {0} | {1}", // 85
             "CHECK – voir journal | {0} | {1}", // 86
+            "Attractivité et effets de proximité", // 87
         };
 
         public LocaleFR(UniqueBldgSettings setting)

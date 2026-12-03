@@ -37,7 +37,9 @@ namespace UniqueBuildings
         private UpdateSystem m_UpdateSystem = null!;
         private NearbySignatureMode m_AppliedMode = NearbySignatureMode.Vanilla;
         private bool m_NeedsReconcile = true;
+#if DEBUG
         private int m_LastPeriodicRemoved = -1;
+#endif
         private Dictionary<Entity, Entity> m_LastFirstByPrefab = new();
 
         protected override void OnCreate()

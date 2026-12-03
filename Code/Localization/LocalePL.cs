@@ -32,14 +32,14 @@ namespace UniqueBuildings
 
             // Signature Bonuses
             "Bonusy ogólnomiejskie unikatowych budynków", // 9
-            "<Tylko pierwszy egzemplarz> **(domyślnie)** = jedno źródło premii ogólnomiejskiej na typ budynku unikatowego lub charakterystycznego.\n<Bez premii ogólnomiejskich> = wyłącza ogólne premie tych budynków. Atrakcyjność jest osobna.\n<Zwykłe sumowanie> = każdy postawiony egzemplarz się liczy.\n**Zielony tekst premii** opisuje oryginalny budynek nawet po zablokowaniu premii.\nLiczby: **Stan**. Rzeczywiste modyfikatory miasta: **O modzie > Raport stanu do dziennika**.", // 10
+            "• <Tylko pierwszy egzemplarz> **(domyślnie)** = jedno źródło premii ogólnomiejskiej na typ budynku unikatowego lub charakterystycznego.\n• <Bez premii ogólnomiejskich> = wyłącza ogólne premie tych budynków. Atrakcyjność jest osobna.\n• <Zwykłe sumowanie> = każdy postawiony egzemplarz się liczy.\nUwaga: <zielony tekst premii> w panelu budynku pozostaje widoczny nawet po wyłączeniu premii. To część opisu budynku.\nLiczby: **Stan**. Rzeczywiste modyfikatory miasta: **O modzie > Raport stanu do dziennika**.", // 10
             "Tylko pierwszy egzemplarz", // 11
             "Bez premii ogólnomiejskich", // 12
             "Zwykłe sumowanie", // 13
 
             // Independent city-wide Attractiveness
             "Atrakcyjność globalna", // 14
-            "Jedna reguła atrakcyjności ogólnomiejskiej dla **wszystkich** budynków unikatowych i charakterystycznych, niezależnie od strefy.\n<Tylko pierwszy egzemplarz> **(domyślnie)** = jedna premia atrakcyjności na kwalifikujący się typ.\n<Normalne sumowanie> = każdy egzemplarz dodaje premię atrakcyjności.\n<Bez premii atrakcyjności> = pomija atrakcyjność ogólnomiejską tych budynków.\n**Atrakcyjność przyciąga turystów.** Atrakcyjność samego budynku się nie zmienia.\n**Zielony tekst premii** pozostaje widoczny mimo blokady.", // 15
+            "Jedna reguła atrakcyjności ogólnomiejskiej dla **wszystkich** budynków unikatowych i charakterystycznych, niezależnie od strefy.\n• <Tylko pierwszy egzemplarz> **(domyślnie)** = jedna premia atrakcyjności na kwalifikujący się typ.\n• <Normalne sumowanie> = każdy egzemplarz dodaje premię atrakcyjności.\n• <Bez premii atrakcyjności> = pomija atrakcyjność ogólnomiejską tych budynków.\n**Atrakcyjność przyciąga turystów.** Atrakcyjność samego budynku się nie zmienia.\nUwaga: <zielony tekst premii> w panelu budynku pozostaje widoczny nawet po wyłączeniu premii. To część opisu budynku.", // 15
             "Zgodnie z ustawieniem miasta", // 16
             "Tylko pierwszy egzemplarz", // 17
             "Normalne sumowanie", // 18
@@ -47,7 +47,7 @@ namespace UniqueBuildings
 
             // Nearby Signature effects
             "Efekty w pobliżu", // 20
-            "<Zwykłe efekty w pobliżu> **(domyślnie)** = Każdy kwalifikujący się egzemplarz budynku unikatowego lub charakterystycznego zachowuje efekty w pobliżu.\n<Tylko pierwszy egzemplarz> = jedna na typ.\n<Bez efektów w pobliżu> = wyłącza zwykłe efekty, ale nie kary opuszczonych budynków.\n**Atrakcyjność budynku** nie zmienia się.", // 21
+            "• <Zwykłe efekty w pobliżu> **(domyślnie)** = Każdy kwalifikujący się egzemplarz budynku unikatowego lub charakterystycznego zachowuje efekty w pobliżu.\n• <Tylko pierwszy egzemplarz> = jedna na typ.\n• <Bez efektów w pobliżu> = wyłącza zwykłe efekty, ale nie kary opuszczonych budynków.\n**Atrakcyjność budynku** nie zmienia się.", // 21
             "Zwykłe efekty w pobliżu", // 22
             "Tylko pierwszy egzemplarz", // 23
             "Bez efektów w pobliżu", // 24
@@ -109,17 +109,17 @@ namespace UniqueBuildings
             "Stan", // 64
             "Inne budynki unikatowe", // 65
             "Mieszkalne – globalnie", // 66
-            "Premie ogólnomiejskie **mieszkalnych** budynków charakterystycznych. Strefa budynku określa regułę.\n<Tylko pierwszy egzemplarz> **(domyślnie)** = jedna premia na typ budynku charakterystycznego.\n<Bez premii ogólnomiejskich> = brak premii z mieszkalnych budynków charakterystycznych.\n<Zwykłe sumowanie> = każdy egzemplarz dodaje premię.\n**Zielony tekst premii** pozostaje widoczny mimo blokady.", // 67
+            "Premie ogólnomiejskie **mieszkalnych** budynków charakterystycznych. Strefa budynku określa regułę.\n• <Tylko pierwszy egzemplarz> **(domyślnie)** = jedna premia na typ budynku charakterystycznego.\n• <Bez premii ogólnomiejskich> = brak premii z mieszkalnych budynków charakterystycznych.\n• <Zwykłe sumowanie> = każdy egzemplarz dodaje premię.\nUwaga: <zielony tekst premii> w panelu budynku pozostaje widoczny nawet po wyłączeniu premii. To część opisu budynku.", // 67
             "Handlowe – globalnie", // 68
-            "Premie ogólnomiejskie **handlowych** budynków charakterystycznych. Strefa budynku określa regułę.\n<Tylko pierwszy egzemplarz> **(domyślnie)** = jedna premia na typ budynku charakterystycznego.\n<Bez premii ogólnomiejskich> = brak premii z handlowych budynków charakterystycznych.\n<Zwykłe sumowanie> = każdy egzemplarz dodaje premię.\n**Zielony tekst premii** pozostaje widoczny mimo blokady.", // 69
+            "Premie ogólnomiejskie **handlowych** budynków charakterystycznych. Strefa budynku określa regułę.\n• <Tylko pierwszy egzemplarz> **(domyślnie)** = jedna premia na typ budynku charakterystycznego.\n• <Bez premii ogólnomiejskich> = brak premii z handlowych budynków charakterystycznych.\n• <Zwykłe sumowanie> = każdy egzemplarz dodaje premię.\nUwaga: <zielony tekst premii> w panelu budynku pozostaje widoczny nawet po wyłączeniu premii. To część opisu budynku.", // 69
             "Przemysłowe – globalnie", // 70
-            "Premie ogólnomiejskie **przemysłowych** budynków charakterystycznych. Biurowe mają osobną regułę poniżej.\n<Tylko pierwszy egzemplarz> **(domyślnie)** = jedna premia na typ budynku charakterystycznego.\n<Bez premii ogólnomiejskich> = brak premii z przemysłowych budynków charakterystycznych.\n<Zwykłe sumowanie> = każdy egzemplarz dodaje premię.\n**Zielony tekst premii** pozostaje widoczny mimo blokady.", // 71
+            "Premie ogólnomiejskie **przemysłowych** budynków charakterystycznych. Biurowe mają osobną regułę poniżej.\n• <Tylko pierwszy egzemplarz> **(domyślnie)** = jedna premia na typ budynku charakterystycznego.\n• <Bez premii ogólnomiejskich> = brak premii z przemysłowych budynków charakterystycznych.\n• <Zwykłe sumowanie> = każdy egzemplarz dodaje premię.\nUwaga: <zielony tekst premii> w panelu budynku pozostaje widoczny nawet po wyłączeniu premii. To część opisu budynku.", // 71
             "Biurowe – globalnie", // 72
-            "Premie ogólnomiejskie **biurowych** budynków charakterystycznych. Strefa budynku określa regułę.\n<Tylko pierwszy egzemplarz> **(domyślnie)** = jedna premia na typ budynku charakterystycznego.\n<Bez premii ogólnomiejskich> = brak premii z biurowych budynków charakterystycznych.\n<Zwykłe sumowanie> = każdy egzemplarz dodaje premię.\n**Zielony tekst premii** pozostaje widoczny mimo blokady.", // 73
+            "Premie ogólnomiejskie **biurowych** budynków charakterystycznych. Strefa budynku określa regułę.\n• <Tylko pierwszy egzemplarz> **(domyślnie)** = jedna premia na typ budynku charakterystycznego.\n• <Bez premii ogólnomiejskich> = brak premii z biurowych budynków charakterystycznych.\n• <Zwykłe sumowanie> = każdy egzemplarz dodaje premię.\nUwaga: <zielony tekst premii> w panelu budynku pozostaje widoczny nawet po wyłączeniu premii. To część opisu budynku.", // 73
             "Inne unikatowe – globalnie", // 74
-            "Premie ogólnomiejskie budynków unikatowych, które **nie** są strefowymi budynkami charakterystycznymi.\nNp. ratusz, banki miejskie i unikatowe budynki administracji.\n<Tylko pierwszy egzemplarz> **(domyślnie)** = jedna premia na typ budynku.\n<Bez premii ogólnomiejskich> = brak premii tych budynków.\n<Zwykłe sumowanie> = każdy egzemplarz dodaje premię. Dodatkowe egzemplarze wymagają <Zezwalaj na wiele egzemplarzy>.\nZwykłe nieunikatowe usługi pozostają bez zmian.", // 75
+            "Premie ogólnomiejskie budynków unikatowych, które **nie** są strefowymi budynkami charakterystycznymi.\nNp. ratusz, banki miejskie i unikatowe budynki administracji.\n• <Tylko pierwszy egzemplarz> **(domyślnie)** = jedna premia na typ budynku.\n• <Bez premii ogólnomiejskich> = brak premii tych budynków.\n• <Zwykłe sumowanie> = każdy egzemplarz dodaje premię. Dodatkowe egzemplarze wymagają <Zezwalaj na wiele egzemplarzy>.\nZwykłe nieunikatowe usługi pozostają bez zmian.", // 75
             "Atrakcyjność miasta", // 76
-            "<Tylko pierwszy egzemplarz> = jedna premia atrakcyjności ogólnomiejskiej na kwalifikujący się typ budynku unikatowego lub charakterystycznego.\n<Normalne sumowanie> = każdy egzemplarz się liczy.\n<Bez premii atrakcyjności> = wkład tych budynków wyłączony.\n**Pokazuje wybraną regułę, nie wartość premii.**\nRzeczywiste modyfikatory: **O modzie > Raport stanu do dziennika**. Zielone opisy budynków pozostają bez zmian.", // 77
+            "• <Tylko pierwszy egzemplarz> = jedna premia atrakcyjności ogólnomiejskiej na kwalifikujący się typ budynku unikatowego lub charakterystycznego.\n• <Normalne sumowanie> = każdy egzemplarz się liczy.\n• <Bez premii atrakcyjności> = wkład tych budynków wyłączony.\n**Pokazuje wybraną regułę, nie wartość premii.**\nRzeczywiste modyfikatory: **O modzie > Raport stanu do dziennika**. Zielone opisy budynków pozostają bez zmian.", // 77
             "Premie dzielnic parkowych", // 78
             "Premie ogólnomiejskie dzielnic parkowych (nowość w 1.7). Mod <ich nie zmniejsza>.\nPotrzebna jest polityka dzielnicy parkowej dająca premię i odpowiednie obiekty w dzielnicy:\n**Ukończenie studiów w zoo** = zoo (college/uniwersytet), **Utrzymanie** = parki rozrywki, **Choroby** = rezerwaty przyrody, **Tolerancja podatkowa** = parki miejskie, **Duma parkowa** = typy parków z wyższym poziomem.\nOryginalne wartości wraz z limitami gry.", // 79
             "Kontrola premii globalnych", // 80
@@ -129,6 +129,7 @@ namespace UniqueBuildings
             "Nie sprawdzono – wznów grę na kilka sekund", // 84
             "PASS | {0} | {1}", // 85
             "CHECK – patrz dziennik | {0} | {1}", // 86
+            "Atrakcyjność i efekty w pobliżu", // 87
         };
 
         public LocalePL(UniqueBldgSettings setting)
