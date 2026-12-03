@@ -16,7 +16,7 @@ namespace UniqueBuildings
         private static readonly string[] s_Text =
         {
             // Mod title
-            "Realistic Signature Buildings (Emblèmes)", // 0
+            "Realistic Signature Buildings (Bâtiments emblématiques réalistes)", // 0
 
             // Tabs
             "Actions", // 1
@@ -46,30 +46,30 @@ namespace UniqueBuildings
             "Aucun bonus d'attrait", // 19
 
             // Nearby Signature effects
-            "Effets de proximité des bâtiments uniques", // 20
-            "<Effets de proximité normaux> **(par défaut)** = chaque exemplaire unique conserve ses effets locaux.\n<Première copie uniquement> = un exemplaire par type.\n<Aucun effet de proximité> = désactive les effets normaux, mais conserve les pénalités d'abandon.\n**L'attractivité propre** du bâtiment ne change pas.", // 21
+            "Effets de proximité", // 20
+            "<Effets de proximité normaux> **(par défaut)** = Chaque exemplaire unique ou emblématique éligible conserve ses effets de proximité.\n<Première copie uniquement> = un exemplaire par type.\n<Aucun effet de proximité> = désactive les effets normaux, mais conserve les pénalités d'abandon.\n**L'attractivité propre** du bâtiment ne change pas.", // 21
             "Effets de proximité normaux", // 22
             "Première copie uniquement", // 23
             "Aucun effet de proximité", // 24
 
             // Signature Unlocks
             "Débloquer tous les bâtiments emblématiques", // 25
-            "**ACTIVÉ** = débloque les bâtiments emblématiques sans conditions de progression.\n**DÉSACTIVÉ (par défaut)** = déblocage normal.\n**Les autres bâtiments uniques**, comme le quartier général de la police, nécessitent toujours des <points de développement> dans **Progression > Développement**.", // 26
+            "**ACTIVÉ** = débloque les bâtiments emblématiques sans conditions de population, de zonage ou de progression.\n**DÉSACTIVÉ** (par défaut) = progression normale.\n**Important :** seuls les <bâtiments emblématiques> sont débloqués.\nLes autres services uniques, comme le quartier général de la police ou le bureau central du renseignement, nécessitent toujours des <points de développement> dans l'arbre de progression du jeu.", // 26
             "Masquer les notifications de déblocage groupé des bâtiments emblématiques", // 27
-            "**ACTIVÉ** (recommandé, par défaut) = masque les notifications du déblocage groupé effectué par ce mod.\n**DÉSACTIVÉ** = affiche une notification par bâtiment emblématique nouvellement débloqué par ce mod ; des dizaines ou centaines peuvent apparaître.\nLes notifications normales du jeu restent visibles, notamment celles des mises à jour, DLC, packs régionaux et de la progression de la ville.", // 28
+            "**ACTIVÉ** (recommandé, par défaut) = masque les notifications du déblocage groupé effectué par ce mod.\n**DÉSACTIVÉ** = affiche une notification par bâtiment emblématique nouvellement débloqué par ce mod ; des dizaines ou centaines peuvent apparaître. De nombreuses notifications peuvent apparaître à l'ouverture d'une ville.\nLes notifications normales du jeu restent visibles, notamment celles des mises à jour, DLC, packs régionaux et de la progression de la ville.", // 28
 
             // Multiple Unique
             "Autoriser plusieurs copies", // 29
-            "**ACTIVÉ** = permet de placer plusieurs exemplaires des éléments uniques, y compris les bâtiments emblématiques.\n**DÉSACTIVÉ** = règle normale d'un exemplaire par ville, sauf si un autre mod l'autorise.", // 30
+            "**ACTIVÉ (par défaut)** = permet plusieurs exemplaires de tout bâtiment que le jeu désigne comme unique, y compris les emblématiques.\n**DÉSACTIVÉ** = rétablit si possible la limite normale d'un exemplaire par ville. <Anarchy> peut aussi influer sur le placement.", // 30
             "Bien voir les bâtiments pendant le placement", // 31
-            "**ACTIVÉ (par défaut)** = <vue dégagée> : empêche le noircissement, les cartes colorées et l'ouverture automatique de l'infovue lors du placement de bâtiments uniques.\n**DÉSACTIVÉ** = comportement automatique normal.\nTu peux toujours ouvrir le panneau d'information manuellement. <Toggle Overlays> reste prioritaire.", // 32
+            "**ACTIVÉ (par défaut)** = <vue dégagée> : empêche le noircissement, les cartes colorées et l'ouverture automatique de l'infovue lors du placement de bâtiments uniques ou emblématiques.\n**DÉSACTIVÉ** = comportement automatique normal.\nTu peux toujours ouvrir le panneau d'information manuellement. <Toggle Overlays> reste prioritaire.", // 32
 
             // Status
             "Règle de placement des éléments uniques", // 33
-            "**Copies multiples autorisées** = la limite d'un bâtiment par ville est levée.\n**Un de chaque** = limite normale active.\n<Anarchy> peut aussi autoriser des copies.\nCela concerne le placement, pas le cumul des bonus.", // 34
+            "**Copies multiples autorisées** = La limite d'un exemplaire par ville est levée.\n**Un seul de chaque** = La limite normale s'applique.\n<Anarchy> peut autoriser plusieurs exemplaires indépendamment.\n**Copies illimitées toujours possibles** = La limite reste levée. Un autre mod peut intervenir, mais la cause n'est pas confirmée.\nLe placement n'indique pas quels bonus globaux sont actifs.", // 34
             "Bâtiments emblématiques", // 35
             "**Placés** = nombre total de bâtiments emblématiques.\n**Types** = modèles différents.\n<Copies supplémentaires> = bâtiments au-delà du premier de chaque type.\nInclut ceux sans bonus global.", // 36
-            "Bonus urbains des bâtiments Signature", // 37
+            "Bonus globaux des bâtiments emblématiques", // 37
             "**Actifs / Total** = sources de bonus global emblématiques comptées selon les règles de groupe / présentes en ville.\n<Bloqués> = sources exclues par ces règles, pas toutes les copies supplémentaires.\n**L'attractivité est indépendante :** une source bloquée peut encore y contribuer si sa règle le permet.\nLes effets de proximité et l'attractivité propre sont distincts.", // 38
 
             // Other Unique city-wide bonuses
@@ -99,9 +99,9 @@ namespace UniqueBuildings
             "Version", // 56
             "Version installée et type de compilation.", // 57
             "Rapport d'état dans le journal", // 58
-            "Inscrit dans le journal le nombre actuel de bâtiments emblématiques, les bonus globaux et les effets de proximité. Ne change aucun réglage ni effet. Chargez d'abord une ville.", // 59
+            "Inscrit dans le journal le nombre actuel de bâtiments emblématiques, les bonus globaux et les effets de proximité.\nNe change aucun réglage ni effet.\nChargez d'abord une ville.", // 59
             "Comparer les modes de bonus dans le journal", // 60
-            "Teste temporairement tous les modes de bonus globaux et d'effets de proximité pendant que le jeu est en pause dans les Options. Réapplique ensuite vos modes choisis. Résultats dans le journal du mod. Chargez d'abord une ville.", // 61
+            "Teste temporairement tous les modes de bonus globaux et d'effets de proximité pendant que le jeu est en pause dans les Options.\nRéapplique ensuite vos modes choisis.\nRésultats dans le journal du mod.\nChargez d'abord une ville.", // 61
             "Ouvrir le journal", // 62
             "Ouvre le journal du mod ou, à défaut, le dossier des journaux.", // 63
 

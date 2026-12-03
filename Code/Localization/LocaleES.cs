@@ -16,7 +16,7 @@ namespace UniqueBuildings
         private static readonly string[] s_Text =
         {
             // Mod title
-            "Realistic Signature Buildings (Emblemas)", // 0
+            "Realistic Signature Buildings (Edificios emblemáticos realistas)", // 0
 
             // Tabs
             "Acciones", // 1
@@ -46,30 +46,30 @@ namespace UniqueBuildings
             "Sin bonus de atractivo", // 19
 
             // Nearby Signature effects
-            "Efectos de proximidad de edificios únicos", // 20
-            "<Efectos cercanos normales> **(predeterminado)** = cada edificio único conserva sus efectos cercanos.\n<Solo la primera copia> = una copia por tipo.\n<Sin efectos cercanos> = desactiva los normales; conserva las penalizaciones por abandono.\n**El atractivo del edificio** no cambia.", // 21
+            "Efectos de proximidad", // 20
+            "<Efectos cercanos normales> **(predeterminado)** = Cada copia compatible de un edificio único o emblemático conserva sus efectos cercanos.\n<Solo la primera copia> = una copia por tipo.\n<Sin efectos cercanos> = desactiva los normales; conserva las penalizaciones por abandono.\n**El atractivo del edificio** no cambia.", // 21
             "Efectos cercanos normales", // 22
             "Solo la primera copia", // 23
             "Sin efectos cercanos", // 24
 
             // Signature Unlocks
             "Desbloquear todos los edificios emblemáticos", // 25
-            "**ACTIVADO** = desbloquea edificios emblemáticos sin requisitos de progreso.\n**DESACTIVADO (predeterminado)** = desbloqueo normal.\n**Otros edificios únicos**, como la Jefatura de Policía, siguen necesitando <puntos de desarrollo> en **Progresión > Desarrollo**.", // 26
+            "**ACTIVADO** = desbloquea edificios emblemáticos sin requisitos de población, zonificación ni otros requisitos de progreso.\n**DESACTIVADO** (predeterminado) = progreso normal.\n**Importante:** solo desbloquea <edificios emblemáticos>.\nOtros servicios únicos, como la Jefatura de Policía o la Oficina Central de Inteligencia, siguen requiriendo <puntos de desarrollo> del árbol de progresión del juego.", // 26
             "Ocultar avisos de desbloqueo masivo de edificios emblemáticos", // 27
-            "**ACTIVADO** (recomendado, predeterminado) = oculta los avisos del desbloqueo masivo realizado por este mod.\n**DESACTIVADO** = muestra un aviso por cada edificio emblemático que este mod desbloquee; pueden ser decenas o cientos.\nSiguen apareciendo los avisos normales del juego, incluidos edificios nuevos de actualizaciones, DLC, paquetes regionales y progreso de la ciudad.", // 28
+            "**ACTIVADO** (recomendado, predeterminado) = oculta los avisos del desbloqueo masivo realizado por este mod.\n**DESACTIVADO** = muestra un aviso por cada edificio emblemático que este mod desbloquee; pueden ser decenas o cientos. Al abrir una ciudad pueden aparecer muchos avisos.\nSiguen apareciendo los avisos normales del juego, incluidos edificios nuevos de actualizaciones, DLC, paquetes regionales y progreso de la ciudad.", // 28
 
             // Multiple Unique
             "Permitir varias copias", // 29
-            "**ACTIVADO** = permite colocar varias copias de cualquier objeto marcado como único, incluidos los edificios emblemáticos.\n**DESACTIVADO** = una copia por ciudad, salvo que otro mod permita más.", // 30
+            "**ACTIVADO (predeterminado)** = permite varias copias de cualquier edificio que el juego marque como único, incluidos los emblemáticos.\n**DESACTIVADO** = restablece el límite normal de uno por ciudad cuando sea posible. <Anarchy> también puede afectar a la colocación.", // 30
             "Mostrar los edificios claramente al colocarlos", // 31
-            "**ACTIVADO (predeterminado)** = <vista despejada>: evita el oscurecimiento, las capas de color y las vistas de información automáticas al colocar edificios únicos.\n**DESACTIVADO** = comportamiento automático original.\nPuedes seguir abriendo el panel de información manualmente. <Toggle Overlays> tiene prioridad.", // 32
+            "**ACTIVADO (predeterminado)** = <vista despejada>: evita el oscurecimiento, las capas de color y la vista de información automática al colocar edificios únicos o emblemáticos.\n**DESACTIVADO** = comportamiento automático original.\nPuedes seguir abriendo el panel de información manualmente. <Toggle Overlays> tiene prioridad.", // 32
 
             // Status
             "Regla de colocación de objetos únicos", // 33
-            "**Copias permitidas** = se quitó el límite de un edificio por ciudad.\n**Uno de cada tipo** = límite normal activo.\n<Anarchy> también puede permitir copias.\nNo indica si los bonos se acumulan.", // 34
+            "**Se permiten varias copias** = Se desactiva el límite de uno por ciudad.\n**Uno de cada tipo** = Se aplica el límite normal.\n<Anarchy> también puede permitir copias de forma independiente.\n**Siguen permitidas las copias ilimitadas** = El límite sigue desactivado. Otro mod puede influir, pero no se ha confirmado la causa.\nLa colocación no indica qué bonificaciones globales están activas.", // 34
             "Edificios emblemáticos", // 35
             "**Colocados** = total de edificios emblemáticos.\n**Tipos** = modelos diferentes.\n<Copias extra> = edificios adicionales al primero de cada tipo.\nTambién cuenta edificios sin bonos globales.", // 36
-            "Bonificaciones urbanas de edificios Signature", // 37
+            "Bonificaciones globales de edificios emblemáticos", // 37
             "**Activos / Total** = proveedores globales emblemáticos contados según las reglas de grupo / encontrados en la ciudad.\n<Bloqueados> = proveedores excluidos por esas reglas, no todos los edificios extra.\n**El atractivo es independiente:** un proveedor bloqueado aún puede aportarlo si su regla lo permite.\nLos efectos cercanos y el atractivo propio son independientes.", // 38
 
             // Other Unique city-wide bonuses
@@ -99,9 +99,9 @@ namespace UniqueBuildings
             "Versión", // 56
             "Versión instalada del mod y tipo de compilación.", // 57
             "Informe de estado al registro", // 58
-            "Escribe en el registro los recuentos actuales de edificios emblemáticos, las bonificaciones globales y los efectos cercanos. No cambia ajustes ni efectos. Primero carga una ciudad.", // 59
+            "Escribe en el registro los recuentos actuales de edificios emblemáticos, las bonificaciones globales y los efectos cercanos.\nNo cambia ajustes ni efectos.\nPrimero carga una ciudad.", // 59
             "Comparar modos de bonificación en el registro", // 60
-            "Prueba temporalmente todos los modos de bonificación global y efectos cercanos mientras el juego está pausado en Opciones. Después vuelve a aplicar tus modos elegidos. Los resultados se guardan en el registro. Primero carga una ciudad.", // 61
+            "Prueba temporalmente todos los modos de bonificación global y efectos cercanos mientras el juego está pausado en Opciones.\nDespués vuelve a aplicar tus modos elegidos.\nLos resultados se guardan en el registro.\nPrimero carga una ciudad.", // 61
             "Abrir registro", // 62
             "Abre el registro del mod o, si no está disponible, la carpeta de registros.", // 63
 

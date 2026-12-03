@@ -16,7 +16,7 @@ namespace UniqueBuildings
         private static readonly string[] s_Text =
         {
             // Mod title
-            "Realistic Signature Buildings (Ikony)", // 0
+            "Realistic Signature Buildings (Realistyczne budynki charakterystyczne)", // 0
 
             // Tabs
             "Działania", // 1
@@ -46,30 +46,30 @@ namespace UniqueBuildings
             "Bez premii atrakcyjności", // 19
 
             // Nearby Signature effects
-            "Efekty lokalne unikatowych budynków", // 20
-            "<Zwykłe efekty w pobliżu> **(domyślnie)** = każda kopia unikatowego budynku ma efekty w okolicy.\n<Tylko pierwszy egzemplarz> = jedna na typ.\n<Bez efektów w pobliżu> = wyłącza zwykłe efekty, ale nie kary opuszczonych budynków.\n**Atrakcyjność budynku** nie zmienia się.", // 21
+            "Efekty w pobliżu", // 20
+            "<Zwykłe efekty w pobliżu> **(domyślnie)** = Każdy kwalifikujący się egzemplarz budynku unikatowego lub charakterystycznego zachowuje efekty w pobliżu.\n<Tylko pierwszy egzemplarz> = jedna na typ.\n<Bez efektów w pobliżu> = wyłącza zwykłe efekty, ale nie kary opuszczonych budynków.\n**Atrakcyjność budynku** nie zmienia się.", // 21
             "Zwykłe efekty w pobliżu", // 22
             "Tylko pierwszy egzemplarz", // 23
             "Bez efektów w pobliżu", // 24
 
             // Signature Unlocks
             "Odblokuj wszystkie budynki charakterystyczne", // 25
-            "**WŁ.** = odblokowuje budynki charakterystyczne bez wymagań rozwoju.\n**WYŁ. (domyślnie)** = normalne odblokowywanie.\n**Inne unikatowe budynki**, np. komenda policji, nadal wymagają <punktów rozwoju> w **Postępy > Rozwój**.", // 26
+            "**WŁ.** = odblokowuje budynki charakterystyczne bez wymagań populacji, stref i innych warunków postępu.\n**WYŁ.** (domyślnie) = normalny postęp gry.\n**Ważne:** odblokowuje tylko <budynki charakterystyczne>.\nInne unikatowe usługi, np. komenda policji lub centralne biuro wywiadu, nadal wymagają <punktów rozwoju> w drzewie postępu gry.", // 26
             "Ukryj powiadomienia o zbiorczym odblokowaniu", // 27
-            "**WŁ.** (zalecane, domyślnie) = ukrywa powiadomienia o zbiorczym odblokowaniu przez ten mod.\n**WYŁ.** = pokazuje powiadomienie o każdym budynku charakterystycznym nowo odblokowanym przez mod; może ich być kilkadziesiąt lub kilkaset.\nZwykłe powiadomienia gry nadal się pojawiają, także o budynkach z aktualizacji, DLC, pakietów regionalnych i postępów miasta.", // 28
+            "**WŁ.** (zalecane, domyślnie) = ukrywa powiadomienia o zbiorczym odblokowaniu przez ten mod.\n**WYŁ.** = pokazuje powiadomienie o każdym budynku charakterystycznym nowo odblokowanym przez mod; może ich być kilkadziesiąt lub kilkaset. Podczas otwierania miasta może pojawić się wiele powiadomień.\nZwykłe powiadomienia gry nadal się pojawiają, także o budynkach z aktualizacji, DLC, pakietów regionalnych i postępów miasta.", // 28
 
             // Multiple Unique
             "Zezwalaj na wiele egzemplarzy", // 29
-            "**WŁ.** = pozwala stawiać wiele egzemplarzy obiektów unikatowych, w tym budynków charakterystycznych.\n**WYŁ.** = jeden egzemplarz na miasto, chyba że inny mod pozwala na więcej.", // 30
+            "**WŁ. (domyślnie)** = pozwala stawiać wiele egzemplarzy każdego budynku oznaczonego przez grę jako unikatowy, w tym charakterystycznego.\n**WYŁ.** = przywraca w miarę możliwości limit jednego na miasto. <Anarchy> też może wpływać na stawianie.", // 30
             "Wyraźny widok budynków podczas stawiania", // 31
-            "**WŁ. (domyślnie)** = <czytelny widok>: bez automatycznego przyciemniania, kolorowej mapy i widoku informacji podczas stawiania unikatowych budynków.\n**WYŁ.** = normalne automatyczne widoki.\nPanel informacji nadal można otworzyć ręcznie. <Toggle Overlays> ma pierwszeństwo.", // 32
+            "**WŁ. (domyślnie)** = <czytelny widok>: bez automatycznego przyciemniania, kolorowej mapy i widoku informacji podczas stawiania budynków unikatowych lub charakterystycznych.\n**WYŁ.** = normalne automatyczne widoki.\nPanel informacji nadal można otworzyć ręcznie. <Toggle Overlays> ma pierwszeństwo.", // 32
 
             // Status
             "Zasady stawiania obiektów unikatowych", // 33
-            "**Wiele kopii dozwolonych** = limit jednego na miasto wyłączony.\n**Jeden z każdego typu** = normalny limit.\n<Anarchy> też może dopuścić kopie.\nNie określa sumowania premii.", // 34
+            "**Można stawiać wiele kopii** = Limit jednego na miasto jest wyłączony.\n**Po jednym z każdego typu** = Obowiązuje normalny limit.\n<Anarchy> może niezależnie pozwalać na dodatkowe egzemplarze.\n**Nadal można stawiać wiele egzemplarzy** = Limit jest nadal wyłączony. Przyczyną może być inny mod, ale nie została potwierdzona.\nZasady stawiania nie określają aktywnych premii ogólnomiejskich.", // 34
             "Budynki charakterystyczne", // 35
             "**Ustawione** = wszystkie budynki charakterystyczne.\n**Typy** = różne rodzaje.\n<Dodatkowe kopie> = kolejne po pierwszej danego typu.\nWlicza budynki bez premii miejskich.", // 36
-            "Bonusy ogólnomiejskie budynków Signature", // 37
+            "Premie ogólnomiejskie budynków charakterystycznych", // 37
             "**Aktywne / Razem** = źródła premii budynków charakterystycznych liczone według reguł grup / wszystkie znalezione w mieście.\n<Zablokowane> = źródła wykluczone przez reguły grup, nie wszystkie dodatkowe budynki.\n**Atrakcyjność jest niezależna:** zablokowane źródło może ją nadal zwiększać, jeśli pozwala na to jej reguła.\nEfekty lokalne i własna atrakcyjność budynku są osobne.", // 38
 
             // Other Unique city-wide bonuses
@@ -99,9 +99,9 @@ namespace UniqueBuildings
             "Wersja", // 56
             "Zainstalowana wersja moda i typ kompilacji.", // 57
             "Raport stanu do dziennika", // 58
-            "Zapisuje w dzienniku aktualną liczbę budynków charakterystycznych, premie ogólnomiejskie i efekty pobliskie. Nie zmienia ustawień ani efektów. Najpierw wczytaj miasto.", // 59
+            "Zapisuje w dzienniku aktualną liczbę budynków charakterystycznych, premie ogólnomiejskie i efekty pobliskie.\nNie zmienia ustawień ani efektów.\nNajpierw wczytaj miasto.", // 59
             "Porównaj tryby premii w dzienniku", // 60
-            "Tymczasowo testuje wszystkie tryby premii ogólnomiejskich i efektów pobliskich, gdy gra jest wstrzymana w Opcjach. Następnie ponownie stosuje wybrane tryby. Wyniki trafiają do dziennika moda. Najpierw wczytaj miasto.", // 61
+            "Tymczasowo testuje wszystkie tryby premii ogólnomiejskich i efektów pobliskich, gdy gra jest wstrzymana w Opcjach.\nNastępnie ponownie stosuje wybrane tryby.\nWyniki trafiają do dziennika moda.\nNajpierw wczytaj miasto.", // 61
             "Otwórz dziennik", // 62
             "Otwiera dziennik moda, a jeśli jest niedostępny — folder dzienników.", // 63
 

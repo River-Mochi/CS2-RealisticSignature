@@ -16,7 +16,7 @@ namespace UniqueBuildings
         private static readonly string[] s_Text =
         {
             // Mod title
-            "Realistic Signature Buildings (Signatur)", // 0
+            "Realistic Signature Buildings (Realistische Signaturgebäude)", // 0
 
             // Tabs
             "Aktionen", // 1
@@ -46,27 +46,27 @@ namespace UniqueBuildings
             "Kein Attraktivitätsbonus", // 19
 
             // Nearby Signature effects
-            "Nahbereichseffekte einzigartiger Gebäude", // 20
-            "<Vanilla-Nahbereichseffekte> **(Standard)** = jede einzigartige Gebäudekopie behält ihre Effekte.\n<Nur erstes Exemplar> = eine Kopie je Gebäudetyp.\n<Keine Nahbereichseffekte> = normale Effekte aus, Strafen verlassener Gebäude bleiben.\n**Gebäudeattraktivität** bleibt unverändert.", // 21
+            "Nahbereichseffekte", // 20
+            "<Vanilla-Nahbereichseffekte> **(Standard)** = Jedes geeignete einzigartige oder Signaturgebäude behält seine Nahbereichseffekte.\n<Nur erstes Exemplar> = eine Kopie je Gebäudetyp.\n<Keine Nahbereichseffekte> = normale Effekte aus, Strafen verlassener Gebäude bleiben.\n**Gebäudeattraktivität** bleibt unverändert.", // 21
             "Vanilla-Nahbereichseffekte", // 22
             "Nur erstes Exemplar", // 23
             "Keine Nahbereichseffekte", // 24
 
             // Signature Unlocks
             "Alle Signaturgebäude freischalten", // 25
-            "**EIN** = Signaturgebäude ohne Fortschrittsbedingungen freischalten.\n**AUS (Standard)** = normale Freischaltung.\n**Andere einzigartige Dienstgebäude** wie das Polizeipräsidium benötigen weiterhin <Entwicklungspunkte> unter **Fortschritt > Entwicklung**.", // 26
+            "**EIN** = Signaturgebäude ohne Bevölkerungs-, Zonen- oder andere Fortschrittsanforderungen freischalten.\n**AUS** (Standard) = normaler Spielfortschritt.\n**Wichtig:** Dies entsperrt nur <Signaturgebäude>.\nAndere einzigartige Dienstgebäude wie Polizeipräsidium oder Zentraler Nachrichtendienst benötigen weiterhin <Entwicklungspunkte> im Fortschrittsbaum des Spiels.", // 26
             "Pop-ups beim Massenfreischalten von Signaturgebäuden ausblenden", // 27
-            "**EIN** (empfohlen, Standard) = Pop-ups beim massenhaften Freischalten durch diesen Mod ausblenden.\n**AUS** = für jedes durch diesen Mod neu freigeschaltete Signaturgebäude ein Pop-up zeigen. Es können Dutzende oder Hunderte erscheinen.\nNormale Spielmeldungen bleiben sichtbar, auch für neue Gebäude aus Spielupdates, DLC, Region-Paketen oder dem Stadtfortschritt.", // 28
+            "**EIN** (empfohlen, Standard) = Pop-ups beim massenhaften Freischalten durch diesen Mod ausblenden.\n**AUS** = für jedes durch diesen Mod neu freigeschaltete Signaturgebäude ein Pop-up zeigen. Es können Dutzende oder Hunderte erscheinen. Beim Öffnen einer Stadt können viele Pop-ups erscheinen.\nNormale Spielmeldungen bleiben sichtbar, auch für neue Gebäude aus Spielupdates, DLC, Region-Paketen oder dem Stadtfortschritt.", // 28
 
             // Multiple Unique
             "Mehrere Exemplare erlauben", // 29
-            "**EIN** = mehrere Exemplare aller als einzigartig markierten Objekte platzieren, einschließlich Signaturgebäuden.\n**AUS** = normalerweise nur ein Exemplar pro Stadt, sofern kein anderer Mod mehrere erlaubt.", // 30
+            "**EIN (Standard)** = mehrere Exemplare aller vom Spiel als einzigartig markierten Gebäude platzieren, auch Signaturgebäude.\n**AUS** = soweit möglich die normale Einmal-pro-Stadt-Sperre wiederherstellen. <Anarchy> kann die Platzierung ebenfalls beeinflussen.", // 30
             "Gebäude beim Platzieren klar anzeigen", // 31
-            "**EIN (Standard)** = <freie Sicht auf Gebäude>: keine automatische Abdunklung, farbige Kartenansicht oder Infoview beim Platzieren einzigartiger Gebäude.\n**AUS** = normale automatische Infoviews.\nDie Infoansicht lässt sich weiterhin manuell öffnen. <Toggle Overlays> hat Vorrang.", // 32
+            "**EIN (Standard)** = <freie Sicht auf Gebäude>: beim Platzieren einzigartiger oder Signaturgebäude keine automatische Abdunklung, farbige Kartenansicht oder Infoview.\n**AUS** = normale automatische Infoviews.\nDie Infoansicht lässt sich weiterhin manuell öffnen. <Toggle Overlays> hat Vorrang.", // 32
 
             // Status
             "Platzierungsregel für einzigartige Objekte", // 33
-            "**Mehrere Kopien erlaubt** = Einmal-pro-Stadt-Sperre ist aus.\n**Nur eines je Typ** = normale Sperre aktiv.\n<Anarchy> kann Kopien ebenfalls erlauben.\nDies betrifft Platzierung, nicht Bonus-Stapelung.", // 34
+            "**Mehrere Exemplare erlaubt** = Einmal-pro-Stadt-Sperre deaktiviert.\n**Nur eines pro Typ** = Normale Sperre aktiv.\n<Anarchy> kann unabhängig davon mehrere Exemplare erlauben.\n**Unbegrenzte Exemplare weiterhin möglich** = Die Einzigartigkeitsbeschränkung ist weiterhin aus. Ein anderer Mod könnte sie beeinflussen; die Ursache ist nicht bestätigt.\nDie Platzierungsregel sagt nichts über aktive Stadtboni aus.", // 34
             "Signaturgebäude", // 35
             "**Gebäude** = alle platzierten Signaturgebäude.\n**Typen** = unterschiedliche Signaturtypen.\n<Extra-Kopien> = weitere Exemplare über das erste hinaus.\nAuch Gebäude ohne Stadtbonus zählen.", // 36
             "Stadtweite Boni von Signaturgebäuden", // 37
@@ -99,9 +99,9 @@ namespace UniqueBuildings
             "Version", // 56
             "Installierte Modversion und Build-Typ.", // 57
             "Statusbericht ins Log", // 58
-            "Schreibt den aktuellen Stand der Signaturgebäude, stadtweiten Boni und Nahbereichseffekte ins Log. Ändert keine Einstellungen oder Effekte. Zuerst eine Stadt laden.", // 59
+            "Schreibt den aktuellen Stand der Signaturgebäude, stadtweiten Boni und Nahbereichseffekte ins Log.\nÄndert keine Einstellungen oder Effekte.\nZuerst eine Stadt laden.", // 59
             "Bonusmodi im Log vergleichen", // 60
-            "Testet vorübergehend alle stadtweiten und Nahbereichsmodi, während das Spiel im Optionsmenü pausiert ist. Danach werden deine gewählten Modi erneut angewendet. Ergebnisse stehen im Mod-Log. Zuerst eine Stadt laden.", // 61
+            "Testet vorübergehend alle stadtweiten und Nahbereichsmodi, während das Spiel im Optionsmenü pausiert ist.\nDanach werden deine gewählten Modi erneut angewendet.\nErgebnisse stehen im Mod-Log.\nZuerst eine Stadt laden.", // 61
             "Protokoll öffnen", // 62
             "Öffnet die Protokolldatei des Mods oder andernfalls den Protokollordner.", // 63
 

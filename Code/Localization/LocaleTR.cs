@@ -16,7 +16,7 @@ namespace UniqueBuildings
         private static readonly string[] s_Text =
         {
             // Mod title
-            "Realistic Signature Buildings (Simgeler)", // 0
+            "Realistic Signature Buildings (Gerçekçi İmza Binaları)", // 0
 
             // Tabs
             "İşlemler", // 1
@@ -46,30 +46,30 @@ namespace UniqueBuildings
             "Çekicilik bonusu yok", // 19
 
             // Nearby Signature effects
-            "Benzersiz binaların yakın çevre etkileri", // 20
-            "<Vanilla yakın çevre etkileri> **(varsayılan)** = her benzersiz bina kopyası yerel etkilerini korur.\n<Yalnızca ilk kopya> = tür başına bir kopya.\n<Yakın çevre etkileri yok> = normal etkileri kapatır; terk edilmiş binaların cezaları korunur.\n**Bina çekiciliği** değişmez.", // 21
+            "Yakın çevre etkileri", // 20
+            "<Vanilla yakın çevre etkileri> **(varsayılan)** = Uygun benzersiz veya imza binaların her kopyası yakın çevre etkilerini korur.\n<Yalnızca ilk kopya> = tür başına bir kopya.\n<Yakın çevre etkileri yok> = normal etkileri kapatır; terk edilmiş binaların cezaları korunur.\n**Bina çekiciliği** değişmez.", // 21
             "Vanilla yakın çevre etkileri", // 22
             "Yalnızca ilk kopya", // 23
             "Yakın çevre etkileri yok", // 24
 
             // Signature Unlocks
             "Tüm imza binalarını aç", // 25
-            "**AÇIK** = imza binalarını ilerleme şartı olmadan açar.\n**KAPALI (varsayılan)** = normal kilit açma.\n**Diğer benzersiz binalar**, ör. Polis Merkezi, **İlerleme > Gelişim** bölümünde <gelişim puanları> gerektirir.", // 26
+            "**AÇIK** = nüfus, bölgeleme veya diğer ilerleme şartları olmadan imza binalarını açar.\n**KAPALI** (varsayılan) = normal oyun ilerlemesi.\n**Önemli:** yalnızca <imza binalarını> açar.\nPolis Merkezi ve Merkezi İstihbarat Bürosu gibi diğer benzersiz hizmet binaları hâlâ oyunun ilerleme ağacındaki <gelişim puanları> ile açılır.", // 26
             "Toplu İmza bina açma bildirimlerini gizle", // 27
-            "**AÇIK** (önerilen, varsayılan) = bu modun toplu İmza bina açma bildirimlerini gizler.\n**KAPALI** = modun yeni açtığı her bina için bildirim gösterir; onlarca veya yüzlerce bildirim olabilir.\nOyun güncellemeleri, DLC, bölge paketleri ve şehrin ilerlemesiyle gelen binalar dahil normal oyun bildirimleri görünmeye devam eder.", // 28
+            "**AÇIK** (önerilen, varsayılan) = bu modun toplu İmza bina açma bildirimlerini gizler.\n**KAPALI** = modun yeni açtığı her bina için bildirim gösterir; onlarca veya yüzlerce bildirim olabilir. Şehir açılırken çok sayıda bildirim görünebilir.\nOyun güncellemeleri, DLC, bölge paketleri ve şehrin ilerlemesiyle gelen binalar dahil normal oyun bildirimleri görünmeye devam eder.", // 28
 
             // Multiple Unique
             "Birden fazla kopyaya izin ver", // 29
-            "**AÇIK** = imza binalar dâhil benzersiz olarak işaretlenen nesnelerin birden fazla kopyasını yerleştirir.\n**KAPALI** = başka bir mod izin vermedikçe şehirde her nesneden bir tane.", // 30
+            "**AÇIK (varsayılan)** = oyunun benzersiz olarak işaretlediği tüm binaların, imza binalar dahil, birden fazla kopyasını yerleştirebilirsiniz.\n**KAPALI** = mümkün olduğunda şehir başına tek kopya sınırını geri getirir. <Anarchy> de yerleştirmeyi etkileyebilir.", // 30
             "Yerleştirirken binaları net göster", // 31
-            "**AÇIK (varsayılan)** = <net bina görünümü>: benzersiz bina yerleştirirken otomatik karartmayı, renkli haritayı ve bilgi görünümünü engeller.\n**KAPALI** = normal otomatik gösterim.\nBilgi panelini istediğiniz zaman elle açabilirsiniz. <Toggle Overlays> önceliklidir.", // 32
+            "**AÇIK (varsayılan)** = <net bina görünümü>: benzersiz veya imza bina yerleştirirken otomatik karartmayı, renkli haritayı ve bilgi görünümünü engeller.\n**KAPALI** = normal otomatik gösterim.\nBilgi panelini istediğiniz zaman elle açabilirsiniz. <Toggle Overlays> önceliklidir.", // 32
 
             // Status
             "Benzersiz nesne yerleştirme kuralı", // 33
-            "**Çoklu kopya serbest** = şehir başına tek bina sınırı kapalı.\n**Her türden bir tane** = normal sınır.\n<Anarchy> de kopyalara izin verebilir.\nBonus birikimini göstermez.", // 34
+            "**Birden fazla kopyaya izin veriliyor** = Şehir başına tek bina sınırı kapalı.\n**Her türden bir tane** = Normal sınır geçerli.\n<Anarchy> bağımsız olarak birden fazla kopyaya izin verebilir.\n**Sınırsız kopyaya hâlâ izin veriliyor** = Sınır hâlâ kapalı. Başka bir mod etkiliyor olabilir, ancak neden doğrulanmadı.\nYerleştirme kuralı hangi şehir bonuslarının etkin olduğunu göstermez.", // 34
             "İmza binalar", // 35
             "**Yerleştirilen** = tüm imza binaları.\n**Türler** = farklı bina türleri.\n<Ek kopyalar> = her türün ilki dışındakiler.\nŞehir bonusu olmayan binalar da dahil.", // 36
-            "Signature binalarının şehir geneli bonusları", // 37
+            "İmza binalarının şehir geneli bonusları", // 37
             "**Etkin / Toplam** = grup kurallarına göre sayılan imza bina bonus kaynakları / şehirde bulunanlar.\n<Engelli> = grup kurallarıyla dışlanan kaynaklar, tüm ek binalar değil.\n**Çekicilik bağımsızdır:** kuralı izin verirse engellenen kaynak da çekicilik sağlayabilir.\nYakın çevre etkileri ve binanın kendi çekiciliği ayrıdır.", // 38
 
             // Other Unique city-wide bonuses
@@ -99,9 +99,9 @@ namespace UniqueBuildings
             "Sürüm", // 56
             "Yüklü mod sürümü ve derleme türü.", // 57
             "Durum raporunu günlüğe yaz", // 58
-            "Mevcut İmza bina sayılarını, şehir genelindeki bonusları ve yakın çevre etkilerini günlüğe yazar. Ayarları veya etkileri değiştirmez. Önce bir şehir yükleyin.", // 59
+            "Mevcut İmza bina sayılarını, şehir genelindeki bonusları ve yakın çevre etkilerini günlüğe yazar.\nAyarları veya etkileri değiştirmez.\nÖnce bir şehir yükleyin.", // 59
             "Bonus modlarını günlüğe karşılaştır", // 60
-            "Oyun Seçenekler menüsünde duraklatılmışken tüm şehir geneli bonus ve yakın çevre etkisi modlarını geçici olarak dener. Ardından seçtiğiniz modları yeniden uygular. Sonuçlar mod günlüğüne yazılır. Önce bir şehir yükleyin.", // 61
+            "Oyun Seçenekler menüsünde duraklatılmışken tüm şehir geneli bonus ve yakın çevre etkisi modlarını geçici olarak dener.\nArdından seçtiğiniz modları yeniden uygular.\nSonuçlar mod günlüğüne yazılır.\nÖnce bir şehir yükleyin.", // 61
             "Günlüğü aç", // 62
             "Mod günlüğünü veya yoksa günlükler klasörünü açar.", // 63
 

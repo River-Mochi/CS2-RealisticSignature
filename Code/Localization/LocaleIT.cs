@@ -16,7 +16,7 @@ namespace UniqueBuildings
         private static readonly string[] s_Text =
         {
             // Mod title
-            "Realistic Signature Buildings (Icone)", // 0
+            "Realistic Signature Buildings (Edifici distintivi realistici)", // 0
 
             // Tabs
             "Azioni", // 1
@@ -46,30 +46,30 @@ namespace UniqueBuildings
             "Nessun bonus attrattiva", // 19
 
             // Nearby Signature effects
-            "Effetti nelle vicinanze degli edifici unici", // 20
-            "<Effetti vicini normali> **(predefinito)** = ogni copia unica conserva gli effetti locali.\n<Solo la prima copia> = una copia per tipo.\n<Nessun effetto vicino> = disattiva gli effetti normali, non le penalità da abbandono.\n**L'attrattività dell'edificio** non cambia.", // 21
+            "Effetti nelle vicinanze", // 20
+            "<Effetti vicini normali> **(predefinito)** = Ogni copia idonea di un edificio unico o distintivo conserva gli effetti locali.\n<Solo la prima copia> = una copia per tipo.\n<Nessun effetto vicino> = disattiva gli effetti normali, non le penalità da abbandono.\n**L'attrattività dell'edificio** non cambia.", // 21
             "Effetti vicini normali", // 22
             "Solo la prima copia", // 23
             "Nessun effetto vicino", // 24
 
             // Signature Unlocks
             "Sblocca tutti gli edifici distintivi", // 25
-            "**ATTIVO** = sblocca gli edifici distintivi senza requisiti di progresso.\n**DISATTIVO (predefinito)** = sblocco normale.\n**Gli altri edifici unici**, come il quartier generale della polizia, richiedono ancora <punti sviluppo> in **Progressione > Sviluppo**.", // 26
+            "**ATTIVO** = sblocca gli edifici distintivi senza requisiti di popolazione, zonizzazione o altri requisiti di progresso.\n**DISATTIVO** (predefinito) = progressione normale.\n**Importante:** sblocca solo gli <edifici distintivi>.\nGli altri servizi unici, come il quartier generale della polizia o l'ufficio centrale di intelligence, richiedono ancora <punti sviluppo> nell'albero della progressione del gioco.", // 26
             "Nascondi notifiche di sblocco in massa degli edifici distintivi", // 27
-            "**ATTIVO** (consigliato, predefinito) = nasconde le notifiche dello sblocco in massa effettuato da questo mod.\n**DISATTIVO** = mostra una notifica per ogni edificio distintivo appena sbloccato dal mod; possono essercene decine o centinaia.\nRestano visibili le normali notifiche del gioco, comprese quelle per nuovi edifici da aggiornamenti, DLC, pacchetti regionali e progressione della città.", // 28
+            "**ATTIVO** (consigliato, predefinito) = nasconde le notifiche dello sblocco in massa effettuato da questo mod.\n**DISATTIVO** = mostra una notifica per ogni edificio distintivo appena sbloccato dal mod; possono essercene decine o centinaia. All'apertura di una città possono apparire molte notifiche.\nRestano visibili le normali notifiche del gioco, comprese quelle per nuovi edifici da aggiornamenti, DLC, pacchetti regionali e progressione della città.", // 28
 
             // Multiple Unique
             "Consenti più copie", // 29
-            "**ATTIVO** = consente di costruire più copie degli oggetti unici, inclusi gli edifici distintivi.\n**DISATTIVO** = una copia per città, salvo che un altro mod lo consenta.", // 30
+            "**ATTIVO (predefinito)** = consente più copie di qualsiasi edificio contrassegnato dal gioco come unico, inclusi quelli distintivi.\n**DISATTIVO** = ripristina, se possibile, il limite normale di uno per città. <Anarchy> può influire sul posizionamento.", // 30
             "Mostra chiaramente gli edifici durante il posizionamento", // 31
-            "**ATTIVO (predefinito)** = <visuale libera>: niente oscuramento automatico, sovrapposizioni colorate o pannelli informativi automatici quando posizioni edifici unici.\n**DISATTIVO** = comportamento automatico normale.\nPuoi comunque aprire il pannello informativo manualmente. <Toggle Overlays> ha priorità.", // 32
+            "**ATTIVO (predefinito)** = <visuale libera>: niente oscuramento, sovrapposizioni colorate o pannelli informativi automatici quando posizioni edifici unici o distintivi.\n**DISATTIVO** = comportamento automatico normale.\nPuoi comunque aprire il pannello informativo manualmente. <Toggle Overlays> ha priorità.", // 32
 
             // Status
             "Regole per gli edifici unici", // 33
-            "**Copie multiple consentite** = limite di uno per città disattivato.\n**Uno per tipo** = limite normale.\n<Anarchy> può consentire copie.\nNon indica se i bonus si sommano.", // 34
+            "**Copie multiple consentite** = Limite di uno per città disattivato.\n**Uno per tipo** = Limite normale attivo.\n<Anarchy> può consentire più copie in modo indipendente.\n**Copie illimitate ancora consentite** = Il limite resta disattivato. Un altro mod potrebbe influire, ma la causa non è confermata.\nIl posizionamento non indica quali bonus cittadini sono attivi.", // 34
             "Edifici distintivi", // 35
             "**Collocati** = tutti gli edifici distintivi.\n**Tipi** = modelli diversi.\n<Copie extra> = oltre il primo per tipo.\nConta anche edifici senza bonus cittadino.", // 36
-            "Bonus cittadini degli edifici Signature", // 37
+            "Bonus cittadini degli edifici distintivi", // 37
             "**Attivi / Totale** = fonti di bonus distintivi conteggiate dalle regole di gruppo / trovate in città.\n<Bloccati> = fonti escluse dalle regole, non tutti gli edifici extra.\n**Attrattività indipendente:** una fonte bloccata può contribuire se la relativa regola lo consente.\nEffetti locali e attrattività propria sono separati.", // 38
 
             // Other Unique city-wide bonuses
@@ -99,9 +99,9 @@ namespace UniqueBuildings
             "Versione", // 56
             "Versione installata e tipo di compilazione.", // 57
             "Rapporto di stato nel registro", // 58
-            "Scrive nel registro il numero attuale di edifici distintivi, i bonus cittadini e gli effetti nelle vicinanze. Non modifica impostazioni o effetti. Prima carica una città.", // 59
+            "Scrive nel registro il numero attuale di edifici distintivi, i bonus cittadini e gli effetti nelle vicinanze.\nNon modifica impostazioni o effetti.\nPrima carica una città.", // 59
             "Confronta le modalità bonus nel registro", // 60
-            "Prova temporaneamente tutte le modalità dei bonus cittadini e degli effetti vicini mentre il gioco è in pausa nelle Opzioni. Poi riapplica le modalità selezionate. Risultati nel registro del mod. Prima carica una città.", // 61
+            "Prova temporaneamente tutte le modalità dei bonus cittadini e degli effetti vicini mentre il gioco è in pausa nelle Opzioni.\nPoi riapplica le modalità selezionate.\nRisultati nel registro del mod.\nPrima carica una città.", // 61
             "Apri registro", // 62
             "Apre il file di registro del mod oppure la cartella dei registri.", // 63
 

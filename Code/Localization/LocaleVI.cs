@@ -16,7 +16,7 @@ namespace UniqueBuildings
         private static readonly string[] s_Text =
         {
             // Mod title
-            "Realistic Signature Buildings (Biểu tượng)", // 0
+            "Realistic Signature Buildings (Công trình đặc trưng chân thực)", // 0
 
             // Tabs
             "Thao tác", // 1
@@ -46,30 +46,30 @@ namespace UniqueBuildings
             "Không có thưởng sức hút", // 19
 
             // Nearby Signature effects
-            "Hiệu ứng lân cận của công trình độc đáo", // 20
-            "<Hiệu ứng mặc định> **(mặc định)** = mọi bản sao công trình độc đáo giữ hiệu ứng gần đó.\n<Chỉ bản đầu tiên> = mỗi loại chỉ một bản.\n<Không có hiệu ứng xung quanh> = tắt hiệu ứng thông thường, không tắt tác động xấu từ nhà bỏ hoang.\n**Độ hấp dẫn riêng** không đổi.", // 21
+            "Hiệu ứng lân cận", // 20
+            "<Hiệu ứng mặc định> **(mặc định)** = Mọi bản sao đủ điều kiện của công trình độc đáo hoặc đặc trưng giữ hiệu ứng lân cận.\n<Chỉ bản đầu tiên> = mỗi loại chỉ một bản.\n<Không có hiệu ứng xung quanh> = tắt hiệu ứng thông thường, không tắt tác động xấu từ nhà bỏ hoang.\n**Độ hấp dẫn riêng** không đổi.", // 21
             "Hiệu ứng mặc định", // 22
             "Chỉ bản đầu tiên", // 23
             "Không có hiệu ứng xung quanh", // 24
 
             // Signature Unlocks
             "Mở khóa mọi công trình đặc trưng", // 25
-            "**BẬT** = mở công trình đặc trưng không cần đạt mốc tiến trình.\n**TẮT (mặc định)** = mở khóa như game gốc.\n**Công trình độc đáo khác** như Trụ sở Cảnh sát vẫn cần <điểm phát triển> ở **Tiến trình > Phát triển**.", // 26
+            "**BẬT** = mở khóa công trình đặc trưng không cần đạt yêu cầu dân số, phân khu hay tiến trình khác.\n**TẮT** (mặc định) = tiến trình thông thường.\n**Quan trọng:** chỉ mở khóa <công trình đặc trưng>.\nCác công trình dịch vụ độc đáo khác như Trụ sở Cảnh sát hoặc Cục Tình báo Trung ương vẫn cần <điểm phát triển> trong cây tiến trình của trò chơi.", // 26
             "Ẩn thông báo khi mở khóa hàng loạt công trình đặc trưng", // 27
-            "**BẬT** (khuyến nghị, mặc định) = ẩn thông báo do mod này mở khóa hàng loạt công trình đặc trưng.\n**TẮT** = hiện thông báo cho từng công trình vừa được mod mở khóa; có thể có hàng chục hoặc hàng trăm thông báo.\nThông báo mở khóa thông thường của trò chơi vẫn hiện, kể cả công trình mới từ bản cập nhật, DLC, gói khu vực và tiến trình thành phố.", // 28
+            "**BẬT** (khuyến nghị, mặc định) = ẩn thông báo do mod này mở khóa hàng loạt công trình đặc trưng.\n**TẮT** = hiện thông báo cho từng công trình vừa được mod mở khóa; có thể có hàng chục hoặc hàng trăm thông báo. Khi mở thành phố, có thể xuất hiện nhiều thông báo.\nThông báo mở khóa thông thường của trò chơi vẫn hiện, kể cả công trình mới từ bản cập nhật, DLC, gói khu vực và tiến trình thành phố.", // 28
 
             // Multiple Unique
             "Cho phép nhiều bản sao", // 29
-            "**BẬT** = đặt nhiều bản sao của các đối tượng độc đáo, kể cả công trình đặc trưng.\n**TẮT** = mỗi loại một bản trong thành phố, trừ khi mod khác cho phép.", // 30
+            "**BẬT (mặc định)** = đặt nhiều bản sao của mọi công trình được trò chơi đánh dấu độc đáo, kể cả công trình đặc trưng.\n**TẮT** = khôi phục giới hạn một bản mỗi thành phố nếu có thể. <Anarchy> cũng có thể ảnh hưởng việc đặt công trình.", // 30
             "Hiện rõ công trình khi đặt", // 31
-            "**BẬT (mặc định)** = <nhìn rõ công trình>: không tự làm tối, hiện bản đồ màu hoặc mở bảng thông tin khi đặt công trình độc đáo.\n**TẮT** = trở về cách hiển thị tự động bình thường.\nBạn vẫn có thể tự mở bảng thông tin bất cứ lúc nào. <Toggle Overlays> được ưu tiên.", // 32
+            "**BẬT (mặc định)** = <nhìn rõ công trình>: không tự làm tối, hiện bản đồ màu hoặc mở bảng thông tin khi đặt công trình độc đáo hoặc đặc trưng.\n**TẮT** = trở về cách hiển thị tự động bình thường.\nBạn vẫn có thể tự mở bảng thông tin bất cứ lúc nào. <Toggle Overlays> được ưu tiên.", // 32
 
             // Status
             "Quy tắc đặt đối tượng độc đáo", // 33
-            "**Cho phép nhiều bản** = bỏ giới hạn một công trình mỗi thành phố.\n**Mỗi loại một bản** = giới hạn bình thường.\n<Anarchy> cũng có thể cho phép bản sao.\nKhông phản ánh cộng dồn thưởng.", // 34
+            "**Cho phép nhiều bản sao** = Bỏ giới hạn một công trình mỗi thành phố.\n**Mỗi loại một công trình** = Áp dụng giới hạn bình thường.\n<Anarchy> cũng có thể độc lập cho phép nhiều bản sao.\n**Vẫn cho phép đặt nhiều bản sao** = Giới hạn vẫn bị tắt. Có thể do mod khác, nhưng chưa xác định nguyên nhân.\nQuy tắc đặt công trình không cho biết phần thưởng toàn thành phố nào đang hoạt động.", // 34
             "Công trình đặc trưng", // 35
             "**Đã xây** = tổng công trình đặc trưng.\n**Loại** = số kiểu công trình khác nhau.\n<Bản thêm> = bản sau công trình đầu mỗi loại.\nGồm cả công trình không có thưởng toàn thành phố.", // 36
-            "Thưởng toàn thành phố từ công trình Signature", // 37
+            "Thưởng toàn thành phố từ công trình đặc trưng", // 37
             "**Đang hoạt động / Tổng** = nguồn thưởng toàn thành phố của công trình đặc trưng được tính theo quy tắc nhóm / tìm thấy trong thành phố.\n<Bị chặn> = nguồn bị loại theo quy tắc nhóm, không phải mọi công trình thêm.\n**Sức hút độc lập:** nguồn bị chặn vẫn có thể góp sức hút nếu quy tắc cho phép.\nHiệu ứng xung quanh và sức hút riêng của công trình tính riêng.", // 38
 
             // Other Unique city-wide bonuses
@@ -99,9 +99,9 @@ namespace UniqueBuildings
             "Phiên bản", // 56
             "Phiên bản mod đã cài và loại bản dựng.", // 57
             "Ghi báo cáo trạng thái vào nhật ký", // 58
-            "Ghi số lượng công trình đặc trưng hiện tại, phần thưởng toàn thành phố và hiệu ứng lân cận vào nhật ký. Không thay đổi cài đặt hoặc hiệu ứng. Hãy tải thành phố trước.", // 59
+            "Ghi số lượng công trình đặc trưng hiện tại, phần thưởng toàn thành phố và hiệu ứng lân cận vào nhật ký.\nKhông thay đổi cài đặt hoặc hiệu ứng.\nHãy tải thành phố trước.", // 59
             "So sánh các chế độ phần thưởng vào nhật ký", // 60
-            "Tạm thời thử tất cả chế độ phần thưởng toàn thành phố và hiệu ứng lân cận khi trò chơi đang tạm dừng trong Tùy chọn. Sau đó áp dụng lại các chế độ bạn đã chọn. Kết quả được ghi vào nhật ký mod. Hãy tải thành phố trước.", // 61
+            "Tạm thời thử tất cả chế độ phần thưởng toàn thành phố và hiệu ứng lân cận khi trò chơi đang tạm dừng trong Tùy chọn.\nSau đó áp dụng lại các chế độ bạn đã chọn.\nKết quả được ghi vào nhật ký mod.\nHãy tải thành phố trước.", // 61
             "Mở nhật ký", // 62
             "Mở tệp nhật ký của mod hoặc thư mục nhật ký nếu tệp không có.", // 63
 
