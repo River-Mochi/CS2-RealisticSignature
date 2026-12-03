@@ -376,6 +376,7 @@ namespace UniqueBuildings
 
                 GetSignatureBonusSystem()?.RunStatusReport();
                 GetNearbySystem()?.RunStatusReport();
+                GetPlacementSystem()?.RunStatusReport();
             }
         }
 

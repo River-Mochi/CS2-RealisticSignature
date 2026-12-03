@@ -441,7 +441,16 @@ namespace UniqueBuildings
             return restored;
         }
 
-        // [1.7 Verify] One line per reconcile (city load / Options change).
+        public void RunStatusReport()
+        {
+            CompleteDependency();
+            using NativeArray<Entity> prefabs =
+                m_PlaceablePrefabQuery.ToEntityArray(Allocator.Temp);
+            LogClassification(prefabs, Mod.Setting?.AllowMultipleUniqueBuildings ?? true,
+                "status report");
+        }
+
+        // [1.7 Verify] Explicit report or Debug reconcile.
         // Proves which prefabs vanilla 1.7 treats as Unique and that the mod
         // never adds Unique to Signature prefabs without UniqueObject.
         private void LogClassification(
