@@ -90,22 +90,28 @@ English, Français, Deutsch, Español, Italiano, Polski, Português (Brasil), Po
 *   **✅ 无限建造：** 解除独特建筑的重复建造限制，支持标志性建筑、原版、DLC、地区建筑包及兼容的自定义资产。
 *   **✅ RICO 全市加成：** 住宅、工业、商业、办公标志性建筑分别设置。每类可选原版叠加、仅首栋生效（默认）或关闭全市加成，避免经济失衡。
 *   **✅ 其他独特建筑：** 市政厅、城市银行等独特建筑的全市加成也可单独控制。
-*   **✅ 全市吸引力与周边效果：** 独立设置，不影响建筑自身吸引力。1.7 新增的公园区全市加成保持原版效果。
+*   **✅ 全市吸引力：** 独立控制加成，不影响建筑自身吸引力。
+*   **✅ 周边效果：** 可选原版效果（默认）、仅首栋生效或关闭。
 *   **✅ 解锁建筑：** 可跳过标志性建筑的解锁条件，其他独特公共服务建筑仍需发展点数。
 *   **✅ 界面优化：** 减少批量解锁弹窗，放置建筑时保持清晰视野。
 
-**兼容 Anarchy，无需 Harmony 补丁。** 移除模组不会删除已建造的建筑。
+**兼容 Anarchy，无需 Harmony 补丁。** 移除模组不会删除已建造的建筑，重新载入城市后恢复原版规则。1.7 新增的公园区全市加成不受影响。
 
-**使用提示：** 在游戏「选项 → Realistic Signature Buildings」中调整设置，鼠标悬停可查看详细说明。「状态」标签页可查看城市建筑数量及加成状态。建筑信息面板的绿色加成文字仍显示原版数值。
+**使用提示：** 在游戏「选项 → Realistic Signature Buildings」中调整设置，鼠标悬停可查看详细说明。「状态」标签页可查看城市建筑数量及加成状态。建筑信息面板的绿色加成文字仍显示原版数值，但实际加成会按模组设置生效。
+
+### 支持与反馈
+
+*   喜欢这个模组的话，请点击页面右上角的 **点赞 👍** 支持一下！不求捐款，只希望大家为多日的开发工作点个赞。
+*   有建议或遇到问题？欢迎通过 [Discord](https://discord.gg/gwXgvtyhjc) 或 [GitHub](https://github.com/River-Mochi/CS2-RealisticSignature) 反馈。
+*   模组作者及维护者：**RiverMochi（River-Mochi）**。感谢 UnhingedWolf 的测试与反馈。
 
 tags: unlimited signature buildings
 </LongDescription>
 <!--Thumbnail-->
 <Thumbnail Value="Properties/Thumbnail-8house.jpg" />
 <!--Screenshot, can be set multiple times-->
-<Screenshot Value="Properties/10-image-Options.jpg" />
-<Screenshot Value="Properties/30-image-Options-CN.jpg" />
-<Screenshot Value="Properties/30-image-Options-FR.jpg" />
+<Screenshot Value="Properties/Screenshot 2026-12-02 203822.jpg" />
+<Screenshot Value="Properties/Screenshot 2026-12-02 203912.jpg" />
 <!--Tag, can be set multiple times-->
 <Tag Value="Code Mod" />
 <!--Link to the forum post where the mod can be discussed-->

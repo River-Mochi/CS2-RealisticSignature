@@ -2,12 +2,12 @@
 
 **Build freely without stacking unrealistic bonuses.**
 
-A Cities: Skylines II mod by RiverMochi. Place multiple **Unique and Signature buildings**, and choose how their bonuses work. Version **0.8.1** extends bonus controls to eligible **non-Signature Unique buildings** too (for example, City Hall).
+A Cities: Skylines II mod by RiverMochi. Place multiple **Unique and Signature buildings**, and choose how their bonuses work. Version **0.9.0** supports game version **1.7.x**, with independent bonus rules for Residential, Industrial, Commercial and Office (RICO) Signature buildings, plus other eligible Unique buildings (for example, City Hall).
 
 ## Features and defaults
 
-- **City-wide bonuses:** First copy only (default), Vanilla stacking, or Off.
-- **City-wide Attractiveness:** Controlled separately — First copy only (default), Vanilla stacking, Off, or Follow city-wide.
+- **City-wide bonuses:** Five independent rules (RICO + Other Unique). Each offers First copy only (default), Vanilla stacking, or Off.
+- **City-wide Attractiveness:** One independent rule across all eligible types — First copy only (default), Vanilla stacking, or Off.
 - **Nearby effects:** Vanilla (default), First copy only, or Off. Abandoned-building local effects stay unchanged.
 - **Multiple Unique copies:** ON by default, including Signature buildings, DLC, and compatible custom Unique assets.
 - **Unlock Signature buildings:** Optional, OFF by default. Does not unlock other Unique buildings or missing DLC.
@@ -16,10 +16,12 @@ A Cities: Skylines II mod by RiverMochi. Place multiple **Unique and Signature b
 ## Good to know
 
 - Bonus controls affect buildings **with eligible bonuses**; not every Unique building has them.
-- The game's green building bonus descriptions still show vanilla values. Check **Options → Actions → Status** or the log reports to see the mod's rules.
+- The game's green building bonus descriptions still show vanilla values. Check **Options → Status** for current counts and verification results, or **About** for detailed log reports.
+- Park district city-wide bonuses introduced in 1.7 are preserved. The mod does not change each building's own attractiveness.
+- Only buildings marked Unique by the game have the vanilla one-copy restriction; Signature status alone no longer implies Unique in 1.7.
 - Compatible with **Anarchy**. No Harmony patches or required third-party mods.
 - Safe to remove: placed duplicates remain, and vanilla rules and bonuses return after reloading without the mod.
-- Existing players may keep their saved settings instead of the new-install defaults.
+- Existing players keep their saved settings where possible. The old single bonus rule migrates to all five categories, and the retired Attractiveness Follow option becomes its equivalent standalone rule.
 
 Available in **15 languages**.
 
