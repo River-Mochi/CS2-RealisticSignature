@@ -140,13 +140,14 @@ namespace UniqueBuildings
 
         public static void SetVerifyResult(bool passed, string reason)
         {
+            System.DateTime now = System.DateTime.Now;
             bool changed = !HasVerifyResult || VerifyPassed != passed ||
-                VerifyReason != reason;
+                VerifyReason != reason || VerifyTime.ToString("HH:mm") != now.ToString("HH:mm");
 
             HasVerifyResult = true;
             VerifyPassed = passed;
             VerifyReason = reason ?? string.Empty;
-            VerifyTime = System.DateTime.Now;
+            VerifyTime = now;
 
             // Debug builds check every 256 ticks; refresh the UI only on change.
             if (changed)

@@ -151,7 +151,7 @@ namespace UniqueBuildings
             }
             catch (System.Exception ex)
             {
-                LogUtils.Warn(
+                LogUtils.WarnOnce("status-refresh", () =>
                     $"{Mod.ModTag} Signature Status refresh failed: " +
                     $"{ex.GetType().Name}: {ex.Message}",
                     ex);

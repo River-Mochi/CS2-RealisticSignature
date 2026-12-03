@@ -64,7 +64,7 @@ namespace UniqueBuildings
             LogSnapshot(selected, "CURRENT", "Your selected rules", report);
             report.AppendLine($"Report did not change any settings or bonuses.");
             World.GetExistingSystemManaged<SignatureCityModifierFilterSystem>()
-                ?.RequestVerification("status report");
+                ?.RequestVerification("status report", logReport: true);
             report.AppendLine("A '[1.7 Verify] City-wide modifiers' line follows on the next " +
                 "vanilla city-modifier tick (unpause the game for a few seconds).");
             report.AppendLine("===== END CITY-WIDE STATUS =====");

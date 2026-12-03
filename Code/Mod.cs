@@ -24,6 +24,7 @@ namespace UniqueBuildings
     using Game.SceneFlow;
     using Game.Simulation;
     using Game.Tools;
+    using Game.UI.InGame;
     using Unity.Entities;
 
     public sealed class Mod : IMod
@@ -170,53 +171,56 @@ namespace UniqueBuildings
                     ex);
             }
 
-                    updateSystem.UpdateAt<SignatureUnlockSystem>(
-                        SystemUpdatePhase.PrefabUpdate);
+            updateSystem.UpdateAt<SignatureUnlockSystem>(
+                SystemUpdatePhase.PrefabUpdate);
 
-                    updateSystem.UpdateAt<UniquePlacementSystem>(
-                        SystemUpdatePhase.PrefabUpdate);
+            updateSystem.UpdateAt<UniquePlacementSystem>(
+                SystemUpdatePhase.PrefabUpdate);
 
-                    updateSystem.UpdateAt<SignatureBonusSystem>(
-                        SystemUpdatePhase.PrefabUpdate);
+            updateSystem.UpdateAfter<UniqueAssetTrackingRepairSystem, UniqueAssetTrackingSystem>(
+                SystemUpdatePhase.ModificationEnd);
 
-                    updateSystem.UpdateAt<SignatureBonusWatchSystem>(
-                        SystemUpdatePhase.ModificationEnd);
+            updateSystem.UpdateAt<SignatureBonusSystem>(
+                SystemUpdatePhase.PrefabUpdate);
 
-                    updateSystem.UpdateAfter<
-                        SignatureBonusSystem,
-                        SignatureBonusWatchSystem>(
-                            SystemUpdatePhase.ModificationEnd);
+            updateSystem.UpdateAt<SignatureBonusWatchSystem>(
+                SystemUpdatePhase.ModificationEnd);
 
-                    updateSystem.UpdateAfter<
-                        SignatureCityModifierFilterSystem,
-                        ModificationBarrier4>(
-                            SystemUpdatePhase.Modification4);
+            updateSystem.UpdateAfter<
+                SignatureBonusSystem,
+                SignatureBonusWatchSystem>(
+                    SystemUpdatePhase.ModificationEnd);
 
-                    updateSystem.UpdateAfter<
-                        SignatureCityModifierFilterSystem,
-                        CityModifierUpdateSystem>(
-                            SystemUpdatePhase.GameSimulation);
+            updateSystem.UpdateAfter<
+                SignatureCityModifierFilterSystem,
+                ModificationBarrier4>(
+                    SystemUpdatePhase.Modification4);
 
-                    updateSystem.UpdateAfter<
-                        SignatureNearbyEffectSystem,
-                        LocalEffectSystem>(
-                            SystemUpdatePhase.Modification5);
+            updateSystem.UpdateAfter<
+                SignatureCityModifierFilterSystem,
+                CityModifierUpdateSystem>(
+                    SystemUpdatePhase.GameSimulation);
 
-                    // Vanilla periodically refreshes non-PlaceableZoned local
-                    // effects, so reapply non-Vanilla Unique rules afterward.
-                    updateSystem.UpdateAfter<
-                        SignatureNearbyEffectSystem,
-                        LocalEffectUpdateSystem>(
-                            SystemUpdatePhase.GameSimulation);
+            updateSystem.UpdateAfter<
+                SignatureNearbyEffectSystem,
+                LocalEffectSystem>(
+                    SystemUpdatePhase.Modification5);
 
-                    updateSystem.UpdateAt<SignatureScanSystem>(
-                        SystemUpdatePhase.PrefabUpdate);
+            // Vanilla periodically refreshes non-PlaceableZoned local
+            // effects, so reapply non-Vanilla Unique rules afterward.
+            updateSystem.UpdateAfter<
+                SignatureNearbyEffectSystem,
+                LocalEffectUpdateSystem>(
+                    SystemUpdatePhase.GameSimulation);
 
-                    // Experimental non-Harmony alternative; ToolSystem reads
-                    // its selected tool's infoview after this phase completes.
-                    updateSystem.UpdateAfter<
-                        UniqueInfoviewSuppressionSystem,
-                        ObjectToolSystem>(SystemUpdatePhase.ToolUpdate);
+            updateSystem.UpdateAt<SignatureScanSystem>(
+                SystemUpdatePhase.PrefabUpdate);
+
+            // Experimental non-Harmony alternative; ToolSystem reads
+            // its selected tool's infoview after this phase completes.
+            updateSystem.UpdateAfter<
+                UniqueInfoviewSuppressionSystem,
+                ObjectToolSystem>(SystemUpdatePhase.ToolUpdate);
 
         }
 

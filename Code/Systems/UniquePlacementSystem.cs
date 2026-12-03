@@ -15,6 +15,8 @@ namespace UniqueBuildings
     using Colossal.Serialization.Entities;
     using CS2Shared.RiverMochi;
     using Game;
+    using Game.Common;
+    using Game.Tools;
     using Game.Objects;
     using Game.Prefabs;
     using Game.SceneFlow;
@@ -25,6 +27,8 @@ namespace UniqueBuildings
     public sealed partial class UniquePlacementSystem : GameSystemBase
     {
         private EntityQuery m_PlaceablePrefabQuery;
+        private EntityQuery m_PlacedUniqueQuery;
+        private readonly HashSet<Entity> m_PlacedUniquePrefabs = new();
 
         // All prefabs we know are normally Unique.
         private readonly HashSet<Entity> m_KnownUniquePrefabs = new();
@@ -49,6 +53,12 @@ namespace UniqueBuildings
             m_PlaceablePrefabQuery = GetEntityQuery(
                 ComponentType.ReadWrite<PlaceableObjectData>());
 
+            m_PlacedUniqueQuery = GetEntityQuery(
+                ComponentType.ReadOnly<Game.Objects.UniqueObject>(),
+                ComponentType.ReadOnly<PrefabRef>(),
+                ComponentType.Exclude<Deleted>(),
+                ComponentType.Exclude<Temp>());
+
             Enabled = false;
         }
 
@@ -58,6 +68,7 @@ namespace UniqueBuildings
 
             m_KnownUniquePrefabs.Clear();
             m_UniqueRemovedByUs.Clear();
+            m_PlacedUniquePrefabs.Clear();
             m_HasLastCheckedBuildingPrefab = false;
 
             ToggleableOverlaysCompatibility.Invalidate();
@@ -165,6 +176,7 @@ namespace UniqueBuildings
 
         public void RestoreOwnedChangesForDispose()
         {
+            RefreshPlacedUniquePrefabs();
             RestoreOwnedUniqueFlags(notifyUi: true);
         }
 
@@ -206,6 +218,7 @@ namespace UniqueBuildings
         private void ReconcileNow(bool allowMultiple, string reason)
         {
             UniqueModsCompatibility.LogDetectedMods();
+            RefreshPlacedUniquePrefabs();
 
             using NativeArray<Entity> placeablePrefabs =
                 m_PlaceablePrefabQuery.ToEntityArray(Allocator.Temp);
@@ -257,6 +270,12 @@ namespace UniqueBuildings
 
             RefreshKnownUniquePrefabs(placeablePrefabs);
 
+            if (!allowMultiple)
+            {
+                foreach (Entity prefab in m_KnownUniquePrefabs)
+                    NotifyUniqueUi(prefab);
+            }
+
             totalKnownUnique = m_KnownUniquePrefabs.Count;
             int restrictedAfter = CountRestrictedUnique();
 
@@ -266,13 +285,13 @@ namespace UniqueBuildings
                 anarchyState,
                 UniqueModsCompatibility.GetUiVersion());
 
+#if DEBUG
             LogClassification(placeablePrefabs, allowMultiple, reason);
 
             int unrestrictedBefore =
                 totalKnownUnique - restrictedBefore;
 
-            // OFF is uncommon: include this in Release logs so a player can
-            // tell whether restrictions were actually restored.
+            // Diagnostic detail is Debug-only.
             if (!allowMultiple)
             {
                 LogUtils.Info(
@@ -285,7 +304,6 @@ namespace UniqueBuildings
                     $"KnownRedundantMods={UniqueModsCompatibility.StatusText}.");
             }
 
-#if DEBUG
             LogUtils.Info(
                 $"{Mod.ModTag} Unique placement reconcile ({reason}): " +
                 $"Mod={(allowMultiple ? "ON" : "OFF")} | " +
@@ -537,6 +555,15 @@ namespace UniqueBuildings
             return count;
         }
 
+        private void RefreshPlacedUniquePrefabs()
+        {
+            m_PlacedUniquePrefabs.Clear();
+            using NativeArray<PrefabRef> placed =
+                m_PlacedUniqueQuery.ToComponentDataArray<PrefabRef>(Allocator.Temp);
+            foreach (PrefabRef prefab in placed)
+                m_PlacedUniquePrefabs.Add(prefab.m_Prefab);
+        }
+
         private void NotifyUniqueUi(Entity prefabEntity)
         {
             try
@@ -547,9 +574,17 @@ namespace UniqueBuildings
                 if (trackingSystem == null)
                     return;
 
-                bool placed =
-                    trackingSystem.placedUniqueAssets.IsCreated &&
-                    trackingSystem.placedUniqueAssets.Contains(prefabEntity);
+                // The vanilla hash set removes a prefab when ANY copy is
+                // deleted. Use live instances when changing the placement rule.
+                bool placed = m_PlacedUniquePrefabs.Contains(prefabEntity);
+                NativeParallelHashSet<Entity> tracked = trackingSystem.placedUniqueAssets;
+                if (tracked.IsCreated)
+                {
+                    if (placed)
+                        tracked.Add(prefabEntity);
+                    else
+                        tracked.Remove(prefabEntity);
+                }
 
                 trackingSystem.EventUniqueAssetStatusChanged?.Invoke(
                     prefabEntity,

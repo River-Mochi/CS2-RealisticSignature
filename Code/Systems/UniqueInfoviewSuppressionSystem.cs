@@ -6,8 +6,7 @@
 // This notice MUST be kept with copies or substantial portions of this code.
 // ================= </copyright> ======================
 
-// Experimental non-Harmony alternative. Do not merge until tested against
-// the working Harmony branch for behavior, performance, and compatibility.
+// Suppresses automatic placement infoviews without Harmony patches.
 namespace UniqueBuildings
 {
     using System.Reflection;
@@ -58,8 +57,13 @@ namespace UniqueBuildings
             }
 
             PrefabBase? prefab = m_ToolSystem.activePrefab;
-            if (prefab == null ||
-                !m_PlacementSystem.IsKnownUniqueBuilding(m_PrefabSystem.GetEntity(prefab)))
+            if (prefab == null)
+                return;
+
+            Entity prefabEntity = m_PrefabSystem.GetEntity(prefab);
+            if (!EntityManager.Exists(prefabEntity) ||
+                (!EntityManager.HasComponent<SignatureBuildingData>(prefabEntity) &&
+                 !m_PlacementSystem.IsKnownUniqueBuilding(prefabEntity)))
                 return;
 
             if (s_SetToolInfoview == null)

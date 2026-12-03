@@ -36,6 +36,7 @@ namespace UniqueBuildings
 
         private EntityQuery m_AllProviderQuery;
         private bool m_VerifyRequested;
+        private bool m_LogVerificationRequested;
         private string m_VerifyReason = string.Empty;
         private string m_LastVerifyKey = string.Empty;
 
@@ -43,16 +44,21 @@ namespace UniqueBuildings
         /// Logs one [1.7 Verify] report on the next vanilla city-modifier
         /// tick (every 256 simulation frames; needs the game unpaused).
         /// </summary>
-        public void RequestVerification(string reason)
+        public void RequestVerification(string reason, bool logReport = false)
         {
             m_VerifyRequested = true;
-            m_VerifyReason = reason ?? string.Empty;
+            // A later automatic request must not cancel an explicit report.
+            if (!m_LogVerificationRequested || logReport)
+                m_VerifyReason = reason ?? string.Empty;
+            m_LogVerificationRequested |= logReport;
+            SignatureScanState.ClearVerifyResult();
         }
 
         protected override void OnGameLoaded(Context serializationContext)
         {
             base.OnGameLoaded(serializationContext);
             m_LastVerifyKey = string.Empty;
+            m_LogVerificationRequested = false;
             SignatureScanState.ClearVerifyResult();
             RequestVerification("city load");
         }
@@ -113,16 +119,19 @@ namespace UniqueBuildings
             }
             catch (Exception ex)
             {
-                LogUtils.Warn($"{Mod.ModTag} [1.7 Verify] capture failed: {ex.Message}", ex);
+                SignatureScanState.SetVerifyResult(false, "capture failed");
+                LogUtils.WarnOnce("city-bonus-capture", () => $"{Mod.ModTag} [1.7 Verify] capture failed: {ex.Message}", ex);
                 return null;
             }
         }
 
-        private void LogVerification(float2[] vanilla, bool modRebuilt)
+        private void LogVerification(float2[] vanilla, bool modRebuilt, bool rebuildSucceeded)
         {
-            bool forced = m_VerifyRequested;
-            string reason = forced ? m_VerifyReason : "periodic (debug)";
+            bool requested = m_VerifyRequested;
+            bool logReport = m_LogVerificationRequested;
+            string reason = requested ? m_VerifyReason : "periodic (debug)";
             m_VerifyRequested = false;
+            m_LogVerificationRequested = false;
 
             if (m_CityQuery.CalculateEntityCount() != 1)
                 return;
@@ -145,9 +154,29 @@ namespace UniqueBuildings
             float2[] final = ToDeltas(modifiers);
 
             // What vanilla should produce: every provider + leisure bonus.
-            float2[] expected = RebuildScratch(modifiers, policies, finalRaw, leisure);
+            float2[] expected = RebuildScratch(m_AllProviderQuery, modifiers, policies, finalRaw, leisure);
             // What passing default would produce (pre-fix behaviour).
-            float2[] withoutLeisure = RebuildScratch(modifiers, policies, finalRaw, default);
+            float2[] withoutLeisure = RebuildScratch(m_AllProviderQuery, modifiers, policies, finalRaw, default);
+
+            // Independently rebuild the exact selected provider set, including
+            // leisure in both passes. A change merely having an allowed type is
+            // not enough: every modifier must equal the expected filtered value.
+            float2[] filtered = RebuildScratch(
+                m_EffectProviderQuery, modifiers, policies, finalRaw, leisure);
+            if (SignatureBonusSystem.AttractivenessIndependent)
+            {
+                float2[] attraction = RebuildScratch(
+                    m_AttractivenessProviderQuery, modifiers, policies, finalRaw, leisure);
+                int index = (int)CityModifierType.Attractiveness;
+                if (index >= filtered.Length && index < attraction.Length)
+                    Array.Resize(ref filtered, index + 1);
+                if (index < filtered.Length)
+                    filtered[index] = Get(attraction, index);
+            }
+            List<int> filteredDiff = DiffTypes(filtered, final);
+            SignatureBonusSystem? bonusSystem =
+                World.GetExistingSystemManaged<SignatureBonusSystem>();
+            int tagMismatches = bonusSystem?.CountRuleMismatches(BonusRules.FromSettings()) ?? -1;
 
             List<int> parityDiff = DiffTypes(vanilla, expected);
             List<int> leisureTypes = DiffTypes(expected, withoutLeisure);
@@ -161,12 +190,9 @@ namespace UniqueBuildings
                     unexpected.Add(type);
             }
 
-            bool leisureKept = true;
-            foreach (int type in leisureTypes)
-            {
-                if (!allowed.Contains(type) && Differs(Get(vanilla, type), Get(final, type)))
-                    leisureKept = false;
-            }
+            // The filtered rebuild includes the original leisure contribution
+            // even for modifier types also supplied by suppressed buildings.
+            bool leisureKept = filteredDiff.Count == 0;
 
             string rules = BonusRules.FromSettings().ToString();
             bool attrIndependent = SignatureBonusSystem.AttractivenessIndependent;
@@ -178,23 +204,29 @@ namespace UniqueBuildings
             bool expectNoChange = citySuppressed == 0 && attrSuppressed == 0;
             bool noChangePass = !expectNoChange || modChanges.Count == 0;
 
-            // Keep the Status row current even when the log line is skipped.
-            // Periodic debug passes keep the last requested reason.
+            bool allPass = rebuildSucceeded && tagMismatches == 0 &&
+                parityPass && changesPass && leisureKept && noChangePass;
+
             SignatureScanState.SetVerifyResult(
-                parityPass && changesPass && leisureKept && noChangePass,
-                forced || !SignatureScanState.HasVerifyResult
+                allPass,
+                requested || !SignatureScanState.HasVerifyResult
                     ? reason
                     : SignatureScanState.VerifyReason);
 
-            string key = $"{parityPass}|{changesPass}|{leisureKept}|{noChangePass}|" +
+            string key = $"{allPass}|{parityPass}|{changesPass}|{leisureKept}|{noChangePass}|" +
                 $"{rules}|{attrIndependent}|{citySuppressed}|{attrSuppressed}|" +
-                $"{Names(modChanges)}|{Names(leisureTypes)}";
-            if (!forced && key == m_LastVerifyKey)
+                $"{tagMismatches}|{Names(filteredDiff)}|{Names(modChanges)}|{Names(leisureTypes)}";
+#if !DEBUG
+            // Keep Status live, but successful automatic checks never write
+            // to the public Release log. Only requested reports and failures do.
+            if (!logReport && allPass)
                 return;
+#else
+            if (!requested && !logReport && key == m_LastVerifyKey)
+                return;
+#endif
             m_LastVerifyKey = key;
-
             uint frame = World.GetExistingSystemManaged<SimulationSystem>()?.frameIndex ?? 0;
-            bool allPass = parityPass && changesPass && leisureKept && noChangePass;
 
             StringBuilder r = new();
             r.AppendLine($"[1.7 Verify] City-wide modifiers ({reason}, frame {frame}): " +
@@ -214,7 +246,12 @@ namespace UniqueBuildings
             r.AppendLine($"  [A] Parity: mod rebuild of ALL providers + leisure == vanilla game output: " +
                 (parityPass ? "PASS" : $"CHECK ({parityDiff.Count} types differ)"));
             AppendValues(r, parityDiff, vanilla, expected, "vanilla", "modAll");
-            r.AppendLine($"  [B] Leisure-bonus types unchanged by the mod: {(leisureKept ? "PASS" : "CHECK")}");
+            r.AppendLine($"  [B] Exact filtered modifiers (including leisure): " +
+                (leisureKept ? "PASS" : $"CHECK ({filteredDiff.Count} types differ)"));
+            AppendValues(r, filteredDiff, filtered, final, "expected", "actual");
+            r.AppendLine($"  [Rules] Provider tags match each category and attractiveness: " +
+                (tagMismatches == 0 ? "PASS" : $"CHECK ({tagMismatches} mismatches)"));
+            r.AppendLine($"  [Rebuild] {(rebuildSucceeded ? "PASS" : "CHECK - rebuild failed")}");
             r.AppendLine($"  [C] Every change vs vanilla comes from a suppressed provider's own modifier types: " +
                 (changesPass ? "PASS" : $"CHECK (unexpected: {Names(unexpected)})"));
             if (expectNoChange)
@@ -225,17 +262,26 @@ namespace UniqueBuildings
 
             r.AppendLine($"  Mod changes vs vanilla: {(modChanges.Count == 0 ? "none" : modChanges.Count + " types")}");
             AppendValues(r, modChanges, vanilla, final, "vanilla", "mod");
-            LogUtils.Info($"{Mod.ModTag} {r.ToString().TrimEnd()}");
+            if (logReport)
+                LogUtils.Info($"{Mod.ModTag} {r.ToString().TrimEnd()}");
+#if DEBUG
+            else
+                LogUtils.Info($"{Mod.ModTag} {r.ToString().TrimEnd()}");
+#else
+            else
+                LogUtils.WarnOnce("city-bonus-verification", () => $"{Mod.ModTag} {r.ToString().TrimEnd()}");
+#endif
         }
 
         private float2[] RebuildScratch(
+            EntityQuery providerQuery,
             DynamicBuffer<CityModifier> modifiers,
             DynamicBuffer<Policy> policies,
             CityModifier[] restore,
             CityModifierUpdateSystem.LeisureCityBonus leisure)
         {
             NativeList<ArchetypeChunk> chunks =
-                m_AllProviderQuery.ToArchetypeChunkListAsync(Allocator.TempJob, out JobHandle job);
+                providerQuery.ToArchetypeChunkListAsync(Allocator.TempJob, out JobHandle job);
             try
             {
                 job.Complete();
@@ -315,6 +361,9 @@ namespace UniqueBuildings
 
         private static bool Differs(float2 a, float2 b)
         {
+            if (!math.all(math.isfinite(a)) || !math.all(math.isfinite(b)))
+                return true;
+
             float tolX = kVerifyTolerance * math.max(1f, math.abs(a.x));
             float tolY = kVerifyTolerance * math.max(1f, math.abs(a.y));
             return math.abs(a.x - b.x) > tolX || math.abs(a.y - b.y) > tolY;

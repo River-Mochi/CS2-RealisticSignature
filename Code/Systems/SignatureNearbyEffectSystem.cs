@@ -38,6 +38,7 @@ namespace UniqueBuildings
         private NearbySignatureMode m_AppliedMode = NearbySignatureMode.Vanilla;
         private bool m_NeedsReconcile = true;
         private int m_LastPeriodicRemoved = -1;
+        private Dictionary<Entity, Entity> m_LastFirstByPrefab = new();
 
         protected override void OnCreate()
         {
@@ -110,6 +111,7 @@ namespace UniqueBuildings
             base.OnGameLoaded(context);
             // Vanilla rebuilds the tree on each city load.
             m_AppliedMode = NearbySignatureMode.Vanilla;
+            m_LastFirstByPrefab.Clear();
             m_NeedsReconcile = true;
         }
 
@@ -158,7 +160,7 @@ namespace UniqueBuildings
             catch (Exception ex)
             {
                 m_NeedsReconcile = true;
-                LogUtils.Warn($"{Mod.ModTag} Nearby effects update failed: {ex.Message}", ex);
+                LogUtils.WarnOnce("nearby-update", () => $"{Mod.ModTag} Nearby effects update failed: {ex.Message}", ex);
             }
         }
 
@@ -278,7 +280,10 @@ namespace UniqueBuildings
 
                 // Vanilla just refreshed active effects. In a periodic pass
                 // don't allocate modifier lists or rewrite the providers we keep.
-                if (periodicRemovalOnly && keep)
+                if (periodicRemovalOnly && keep &&
+                    (mode != NearbySignatureMode.FirstCopyOnly ||
+                     (m_LastFirstByPrefab.TryGetValue(prefab, out Entity previous) &&
+                      previous == building)))
                     continue;
 
                 FillModifiers(building, prefab, modifiers);
@@ -309,6 +314,7 @@ namespace UniqueBuildings
                 }
             }
 
+            m_LastFirstByPrefab = firstByPrefab;
             m_AppliedMode = mode;
 #if DEBUG
             if (logResult && periodicRemovalOnly)

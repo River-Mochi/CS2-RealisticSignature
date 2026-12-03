@@ -221,6 +221,7 @@ namespace UniqueBuildings
             int available = 0;
             int active = 0;
             int expected = 0;
+            int mismatches = 0;
             int fullStrength = 0;
             int efficiencyScaled = 0;
             int signatureWithoutPlaceableZoned = 0;
@@ -252,18 +253,16 @@ namespace UniqueBuildings
                     LocalModifierData modifier = modifiers[i];
                     available++;
 
-                    if (keep && LocalEffectSystem.GetEffectBounds(
-                        transform, efficiency, modifier, out _))
-                    {
+                    bool shouldExist = keep && LocalEffectSystem.GetEffectBounds(
+                        transform, efficiency, modifier, out _);
+                    bool exists = tree.TryGet(
+                        new LocalEffectSystem.EffectItem(building, modifier.m_Type), out _);
+                    if (shouldExist)
                         expected++;
-                    }
-
-                    if (tree.TryGet(
-                        new LocalEffectSystem.EffectItem(building, modifier.m_Type),
-                        out _))
-                    {
+                    if (exists)
                         active++;
-                    }
+                    if (shouldExist != exists)
+                        mismatches++;
                 }
             }
 
@@ -273,7 +272,7 @@ namespace UniqueBuildings
             report.AppendLine($"    Nearby effects: {active}/{available} active | " +
                 $"{available - active} disabled");
             report.AppendLine($"    Rule check: " +
-                (active == expected ? "PASS" : $"CHECK - expected {expected} active"));
+                (mismatches == 0 ? "PASS" : $"CHECK - expected {expected} active, {mismatches} mismatches"));
             report.AppendLine($"    [1.7 Verify] Strength: full (PlaceableZoned/no efficiency)={fullStrength} | " +
                 $"efficiency-scaled={efficiencyScaled} | " +
                 $"Signature missing PlaceableZoned={signatureWithoutPlaceableZoned} " +

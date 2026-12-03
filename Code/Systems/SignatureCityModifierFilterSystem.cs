@@ -188,15 +188,18 @@ namespace UniqueBuildings
                  m_UpdateSystem.currentPhase != SystemUpdatePhase.Modification4 ||
                  !m_UpdatedCityQuery.IsEmptyIgnoreFilter);
 
+            bool rebuildSucceeded = true;
             if (rebuild)
             {
                 try
                 {
-                    RefreshNow();
+                    rebuildSucceeded = RefreshNow();
                 }
                 catch (System.Exception ex)
                 {
-                    LogUtils.Warn(
+                    rebuildSucceeded = false;
+                    SignatureScanState.SetVerifyResult(false, "rebuild failed");
+                    LogUtils.WarnOnce("city-bonus-filter", () =>
                         $"{Mod.ModTag} City-wide Signature bonus " +
                         $"filter failed: " +
                         $"{ex.GetType().Name}: {ex.Message}",
@@ -209,21 +212,22 @@ namespace UniqueBuildings
 
             try
             {
-                LogVerification(vanillaModifiers, rebuild);
+                LogVerification(vanillaModifiers, rebuild, rebuildSucceeded);
             }
             catch (System.Exception ex)
             {
-                LogUtils.Warn(
+                SignatureScanState.SetVerifyResult(false, "verification failed");
+                LogUtils.WarnOnce("city-bonus-check", () =>
                     $"{Mod.ModTag} [1.7 Verify] city-wide check failed: " +
                     $"{ex.GetType().Name}: {ex.Message}",
                     ex);
             }
         }
 
-        public void RefreshNow()
+        public bool RefreshNow()
         {
             if (m_CityQuery.CalculateEntityCount() != 1)
-                return;
+                return false;
 
             CompleteDependency();
 
@@ -235,7 +239,7 @@ namespace UniqueBuildings
                 !EntityManager.HasBuffer<Policy>(
                     cityEntity))
             {
-                return;
+                return false;
             }
 
             // Set by SignatureBonusSystem when any category uses a different
@@ -255,10 +259,9 @@ namespace UniqueBuildings
                             Allocator.TempJob,
                             out JobHandle chunkJob);
 
-            chunkJob.Complete();
-
             try
             {
+                chunkJob.Complete();
                 DynamicBuffer<CityModifier> modifiers =
                     EntityManager.GetBuffer<CityModifier>(
                         cityEntity);
@@ -291,6 +294,8 @@ namespace UniqueBuildings
             {
                 effectProviderChunks.Dispose();
             }
+
+            return true;
         }
 
         private CityModifierUpdateSystem.LeisureCityBonus

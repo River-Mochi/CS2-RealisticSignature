@@ -165,7 +165,7 @@ namespace UniqueBuildings
             }
             catch (System.Exception ex)
             {
-                LogUtils.Warn(
+                LogUtils.WarnOnce("bonus-reconcile", () =>
                     $"{Mod.ModTag} Signature bonus reconcile failed: " +
                     $"{ex.GetType().Name}: {ex.Message}",
                     ex);
@@ -231,7 +231,9 @@ namespace UniqueBuildings
                 }
             }
 
-            m_CategoryByPrefab[prefab] = category;
+            // Do not cache an unresolved zone: asset data may arrive later.
+            if (category != UniqueBonusCategory.OtherUnique)
+                m_CategoryByPrefab[prefab] = category;
             return category;
         }
 
@@ -274,6 +276,12 @@ namespace UniqueBuildings
                 RemoveStaleTags<SignatureAttractivenessSuppressed>(m_AttractivenessSuppressedQuery, eligible);
 
             RefreshCityWideEffects();
+
+            // Automatic verification is for a city load or an explicit rule
+            // change, not for every building update or diagnostic test.
+            if (logResult && (reason == "city load" || reason.EndsWith("setting changed", System.StringComparison.Ordinal)))
+                World.GetExistingSystemManaged<SignatureCityModifierFilterSystem>()
+                    ?.RequestVerification(reason == "city load" ? reason : "rule applied");
 
             SignatureScanState.Clear();
 
@@ -519,6 +527,48 @@ namespace UniqueBuildings
             return changed;
         }
 
+        internal int CountRuleMismatches(BonusRules rules)
+        {
+            CompleteDependency();
+            List<Entity> buildings = GetBonusEligibleBuildings();
+            Dictionary<Entity, List<Entity>> copiesByPrefab = BuildCopiesByPrefab(buildings);
+            HashSet<Entity> eligible = new(buildings);
+            int mismatches = AttractivenessIndependent == rules.AttractivenessIndependent ? 0 : 1;
+
+            foreach (KeyValuePair<Entity, List<Entity>> pair in copiesByPrefab)
+            {
+                UniqueBonusCategory category = GetBonusCategory(pair.Value[0], pair.Key);
+                bool hasWinner = m_FirstCopyByPrefab.TryGetValue(pair.Key, out Entity winner) &&
+                    pair.Value.Contains(winner);
+                if (!hasWinner && (rules.CityMode(category) == SignatureBonusMode.FirstCopyOnly ||
+                    rules.AttractivenessMode(category) == SignatureBonusMode.FirstCopyOnly))
+                    mismatches++;
+
+                foreach (Entity entity in pair.Value)
+                {
+                    bool city = BonusRules.ShouldSuppress(rules.CityMode(category), entity == winner);
+                    bool attr = rules.AttractivenessIndependent &&
+                        BonusRules.ShouldSuppress(rules.AttractivenessMode(category), entity == winner);
+                    if (EntityManager.HasComponent<SignatureBonusSuppressed>(entity) != city)
+                        mismatches++;
+                    if (EntityManager.HasComponent<SignatureAttractivenessSuppressed>(entity) != attr)
+                        mismatches++;
+                }
+            }
+
+            using NativeArray<Entity> cityTags = m_SuppressedQuery.ToEntityArray(Allocator.Temp);
+            foreach (Entity entity in cityTags)
+                if (!eligible.Contains(entity))
+                    mismatches++;
+
+            using NativeArray<Entity> attrTags = m_AttractivenessSuppressedQuery.ToEntityArray(Allocator.Temp);
+            foreach (Entity entity in attrTags)
+                if (!eligible.Contains(entity))
+                    mismatches++;
+
+            return mismatches;
+        }
+
         private int CountTagged<T>(List<Entity> buildings)
         {
             int count = 0;
@@ -540,9 +590,8 @@ namespace UniqueBuildings
 
             filterSystem?.RefreshNow();
 
-            // Log a [1.7 Verify] comparison against the next real vanilla
-            // city-modifier tick so the applied rule can be checked from the log.
-            filterSystem?.RequestVerification("rule applied");
+            // Verification is requested separately by city load, Options,
+            // or the explicit report button.
         }
 
         private void RestoreOwnedChangesForDispose(

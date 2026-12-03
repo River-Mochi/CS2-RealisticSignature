@@ -83,7 +83,7 @@ namespace UniqueBuildings
         [SettingsUIHidden]
         public SignatureBonusMode SignatureBonuses { get; set; }
 
-        // 0 = not migrated yet, 1 = per-category bonus rules.
+        // 0 = legacy single rule, 1 = per-category rules, 2 = standalone attractiveness.
         [SettingsUIHidden]
         public int SettingsVersion { get; set; }
 
@@ -438,7 +438,17 @@ namespace UniqueBuildings
         public bool MigrateLegacySettings()
         {
             if (SettingsVersion >= 2)
-                return false;
+            {
+                // A stale or hand-edited file must never expose the retired
+                // Follow value (or an invalid enum) in the dropdown.
+                if (AttractivenessBonuses == SignatureAttractivenessMode.FirstCopyOnly ||
+                    AttractivenessBonuses == SignatureAttractivenessMode.VanillaStacking ||
+                    AttractivenessBonuses == SignatureAttractivenessMode.NoBonuses)
+                    return false;
+
+                AttractivenessBonuses = SignatureAttractivenessMode.FirstCopyOnly;
+                return true;
+            }
 
             SignatureBonusMode legacy = BonusRules.Normalize(SignatureBonuses);
 
@@ -463,6 +473,11 @@ namespace UniqueBuildings
                     ? AsAttractivenessMode(legacy)
                     : SignatureAttractivenessMode.FirstCopyOnly;
             }
+
+            if (AttractivenessBonuses != SignatureAttractivenessMode.FirstCopyOnly &&
+                AttractivenessBonuses != SignatureAttractivenessMode.VanillaStacking &&
+                AttractivenessBonuses != SignatureAttractivenessMode.NoBonuses)
+                AttractivenessBonuses = SignatureAttractivenessMode.FirstCopyOnly;
 
             SettingsVersion = 2;
             return true;
