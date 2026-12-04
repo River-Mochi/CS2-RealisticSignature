@@ -23,7 +23,7 @@ namespace UniqueBuildings
     using Unity.Collections;
     using Unity.Entities;
 
-    public sealed class SignaturePopupSuppressionSystem : GameSystemBase
+    public sealed partial class SignaturePopupSuppressionSystem : GameSystemBase
     {
         private const int kMaxBatchLogs = 3;
         private EntityQuery m_UnlockQuery;
