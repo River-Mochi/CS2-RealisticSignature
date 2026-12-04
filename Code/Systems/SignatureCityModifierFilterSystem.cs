@@ -275,19 +275,35 @@ namespace UniqueBuildings
                     tempModifierList =
                         new(10, Allocator.Temp);
 
-                // Use the game's own modifier aggregation math.
-                // This mod only changes which providers are included.
-                m_RefreshData.RefreshCityModifiers(
-                    modifiers,
-                    policies,
-                    effectProviderChunks,
-                    tempModifierList,
-                    in leisureBonus);
-
-                if (attractivenessIndependent)
+                // Vanilla clears this buffer before rebuilding it. Keep the
+                // previous result so a failed pass never leaves partial bonuses.
+                using NativeArray<CityModifier> previous =
+                    new(modifiers.AsNativeArray(), Allocator.Temp);
+                try
                 {
-                    ReplaceAttractivenessModifier(
-                        modifiers, policies, in leisureBonus);
+                    m_RefreshData.RefreshCityModifiers(
+                        modifiers,
+                        policies,
+                        effectProviderChunks,
+                        tempModifierList,
+                        in leisureBonus);
+
+                    if (attractivenessIndependent)
+                    {
+                        ReplaceAttractivenessModifier(
+                            modifiers, policies, in leisureBonus);
+                    }
+                }
+                catch
+                {
+                    modifiers.ResizeUninitialized(previous.Length);
+                    for (int i = 0; i < previous.Length; i++)
+                        modifiers[i] = previous[i];
+
+                    SignatureScanState.SetVerifyResult(false, "rebuild failed; previous modifiers restored");
+                    LogUtils.WarnOnce("city-bonus-rollback", () =>
+                        $"{Mod.ModTag} City modifier rebuild failed; previous modifier buffer restored.");
+                    throw;
                 }
             }
             finally

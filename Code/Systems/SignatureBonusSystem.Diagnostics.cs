@@ -115,8 +115,8 @@ namespace UniqueBuildings
                 float2[] attrNone = TestRules(
                     selected.WithAttractiveness(SignatureAttractivenessMode.NoBonuses),
                     "TEST ATTR", AttrLabel(SignatureAttractivenessMode.NoBonuses), report);
-                LogDifference("Attractiveness Vanilla vs First copy", attrVanilla, attrFirst, report);
-                LogDifference("Attractiveness First copy vs No bonus", attrFirst, attrNone, report);
+                LogDifference("Attractiveness Vanilla vs First copy", attrVanilla, attrFirst, report, attractivenessOnly: true);
+                LogDifference("Attractiveness First copy vs No bonus", attrFirst, attrNone, report, attractivenessOnly: true);
                 report.AppendLine("===== END ATTRACTIVENESS COMPARISON =====");
             }
             catch (Exception ex)
@@ -133,10 +133,13 @@ namespace UniqueBuildings
                         LogSnapshot(selected, "RESTORED", "Your selected rules", report);
                     if (selectedModifiers != null)
                     {
+                        bool differs = Different(selectedModifiers, restoredModifiers);
                         report.AppendLine($"  Restoration check: " +
-                            (Different(selectedModifiers, restoredModifiers)
+                            (differs
                                 ? "CHECK - city modifiers differ from selected rules."
                                 : "PASS - selected rules and city modifiers restored."));
+                        if (differs)
+                            LogDifference("Restoration differences", selectedModifiers, restoredModifiers, report);
                     }
                     m_RequestedRules = selected;
                     m_ReconcileRequested = false;
@@ -392,32 +395,51 @@ namespace UniqueBuildings
             };
         }
 
-        private static void LogDifference(string label, float2[] before, float2[] after, StringBuilder report)
+        private static void LogDifference(string label, float2[] before, float2[] after,
+            StringBuilder report, bool attractivenessOnly = false)
         {
             int changed = 0;
+            int unexpected = 0;
             StringBuilder names = new();
+            StringBuilder values = new();
             int size = Math.Max(before.Length, after.Length);
             for (int i = 0; i < size; i++)
             {
                 float2 a = i < before.Length ? before[i] : default;
                 float2 b = i < after.Length ? after[i] : default;
-                if (Math.Abs(a.x - b.x) <= 0.0000001f &&
-                    Math.Abs(a.y - b.y) <= 0.0000001f)
-                    continue;
-
-                if (changed < 8)
+                bool differs = SignatureCityModifierFilterSystem.Differs(a, b);
+                bool nonFinite = !math.all(math.isfinite(a)) || !math.all(math.isfinite(b));
+                if (differs)
                 {
-                    if (names.Length > 0)
-                        names.Append(", ");
-                    names.Append((CityModifierType)i);
+                    if (changed < 8)
+                    {
+                        if (names.Length > 0)
+                            names.Append(", ");
+                        names.Append((CityModifierType)i);
+                    }
+                    changed++;
+                    if (attractivenessOnly && (i != (int)CityModifierType.Attractiveness || nonFinite))
+                        unexpected++;
                 }
 
-                changed++;
+                // Always show LoanInterest during Attractiveness comparisons,
+                // even when identical or within floating-point tolerance.
+                if (differs || (attractivenessOnly && i == (int)CityModifierType.LoanInterest))
+                {
+                    values.AppendLine($"    {(CityModifierType)i}: " +
+                        $"abs {a.x:R} -> {b.x:R} (delta {b.x - a.x:R}); " +
+                        $"rel {a.y:R} -> {b.y:R} (delta {b.y - a.y:R})" +
+                        (nonFinite ? " [NON-FINITE]" : differs ? "" : " [within tolerance]"));
+                }
             }
 
             string suffix = changed > 8 ? ", ..." : string.Empty;
             report.AppendLine($"  {label}: {changed} changed city modifier types" +
                 (names.Length == 0 ? "." : $" ({names}{suffix})."));
+            report.Append(values);
+            if (attractivenessOnly)
+                report.AppendLine($"    Unrelated modifier check: " +
+                    (unexpected == 0 ? "PASS" : $"CHECK ({unexpected} unexpected or non-finite)"));
         }
 
         private static bool Different(float2[] a, float2[] b)
@@ -427,8 +449,8 @@ namespace UniqueBuildings
             {
                 float2 x = i < a.Length ? a[i] : default;
                 float2 y = i < b.Length ? b[i] : default;
-                if (Math.Abs(x.x - y.x) > 0.0000001f ||
-                    Math.Abs(x.y - y.y) > 0.0000001f) return true;
+                if (SignatureCityModifierFilterSystem.Differs(x, y))
+                    return true;
             }
             return false;
         }

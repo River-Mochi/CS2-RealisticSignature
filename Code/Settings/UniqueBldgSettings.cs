@@ -76,6 +76,8 @@ namespace UniqueBuildings
             : base(mod)
         {
             SetDefaults();
+            // Missing version in an old settings file must still trigger migration.
+            SettingsVersion = 0;
         }
 
         // --------------------
@@ -378,9 +380,13 @@ namespace UniqueBuildings
                     return;
                 }
 
-                GetSignatureBonusSystem()?.RunStatusReport();
-                GetNearbySystem()?.RunStatusReport();
-                GetPlacementSystem()?.RunStatusReport();
+                LogUtils.Info($"{Mod.ModTag} Saved settings snapshot: version={SettingsVersion} | " +
+                    $"{BonusRules.FromSettings()} | Nearby={NearbySignatureEffects} | " +
+                    $"Unlock={UnlockSignatureRequirements} | HidePopups={HideBulkUnlockNotifications} | " +
+                    $"Multiple={AllowMultipleUniqueBuildings} | ClearView={PreventAutomaticSignatureInfoviews}.");
+                RunReportSafely("city-wide status", () => GetSignatureBonusSystem()?.RunStatusReport());
+                RunReportSafely("nearby status", () => GetNearbySystem()?.RunStatusReport());
+                RunReportSafely("placement status", () => GetPlacementSystem()?.RunStatusReport());
             }
         }
 
@@ -400,8 +406,8 @@ namespace UniqueBuildings
                     return;
                 }
 
-                GetSignatureBonusSystem()?.RunBonusReport();
-                GetNearbySystem()?.RunNearbyReport();
+                RunReportSafely("city-wide comparison", () => GetSignatureBonusSystem()?.RunBonusReport());
+                RunReportSafely("nearby comparison", () => GetNearbySystem()?.RunNearbyReport());
             }
         }
 
@@ -420,7 +426,8 @@ namespace UniqueBuildings
         public override void SetDefaults()
         {
             SignatureBonuses = SignatureBonusMode.FirstCopyOnly;
-            SettingsVersion = 0;
+            // Reset uses today's defaults, not the legacy migration path.
+            SettingsVersion = 2;
             ResidentialSignatureBonuses = SignatureBonusMode.FirstCopyOnly;
             CommercialSignatureBonuses = SignatureBonusMode.FirstCopyOnly;
             IndustrialSignatureBonuses = SignatureBonusMode.FirstCopyOnly;
@@ -442,22 +449,21 @@ namespace UniqueBuildings
         /// </summary>
         public bool MigrateLegacySettings()
         {
-            if (SettingsVersion >= 2)
-            {
-                // A stale or hand-edited file must never expose the retired
-                // Follow value (or an invalid enum) in the dropdown.
-                if (AttractivenessBonuses == SignatureAttractivenessMode.FirstCopyOnly ||
-                    AttractivenessBonuses == SignatureAttractivenessMode.VanillaStacking ||
-                    AttractivenessBonuses == SignatureAttractivenessMode.NoBonuses)
-                    return false;
-
-                AttractivenessBonuses = SignatureAttractivenessMode.FirstCopyOnly;
-                return true;
-            }
-
+            bool changed = false;
+            int loadedVersion = SettingsVersion;
             SignatureBonusMode legacy = BonusRules.Normalize(SignatureBonuses);
 
-            if (SettingsVersion < 1)
+            // v0.9.0/0.9.1 could save version 0 after a reset. Preserve any
+            // non-default category choices instead of overwriting them on reboot.
+            bool hasCategoryChoices =
+                BonusRules.Normalize(ResidentialSignatureBonuses) != SignatureBonusMode.FirstCopyOnly ||
+                BonusRules.Normalize(CommercialSignatureBonuses) != SignatureBonusMode.FirstCopyOnly ||
+                BonusRules.Normalize(IndustrialSignatureBonuses) != SignatureBonusMode.FirstCopyOnly ||
+                BonusRules.Normalize(OfficeSignatureBonuses) != SignatureBonusMode.FirstCopyOnly ||
+                BonusRules.Normalize(OtherUniqueBonuses) != SignatureBonusMode.FirstCopyOnly;
+            bool legacySingleRule = loadedVersion < 1 && !hasCategoryChoices;
+
+            if (legacySingleRule)
             {
                 ResidentialSignatureBonuses = legacy;
                 CommercialSignatureBonuses = legacy;
@@ -466,26 +472,57 @@ namespace UniqueBuildings
                 OtherUniqueBonuses = legacy;
             }
 
-            // One rule per zone now, so "follow the city-wide rule" has
-            // nothing single to follow. Old saves had one rule for every
-            // building, so that rule IS what Follow resolved to: keep it, to
-            // leave attractiveness behaving exactly as the player had it.
-            // A version 1 save may already have diverged per zone, so there
-            // is no single equivalent; fall back to the default.
             if (AttractivenessBonuses == SignatureAttractivenessMode.FollowCityWide)
             {
-                AttractivenessBonuses = SettingsVersion < 1
+                AttractivenessBonuses = legacySingleRule
                     ? AsAttractivenessMode(legacy)
                     : SignatureAttractivenessMode.FirstCopyOnly;
+                changed = true;
             }
 
             if (AttractivenessBonuses != SignatureAttractivenessMode.FirstCopyOnly &&
                 AttractivenessBonuses != SignatureAttractivenessMode.VanillaStacking &&
                 AttractivenessBonuses != SignatureAttractivenessMode.NoBonuses)
+            {
                 AttractivenessBonuses = SignatureAttractivenessMode.FirstCopyOnly;
+                changed = true;
+            }
 
-            SettingsVersion = 2;
-            return true;
+            // Normalize invalid saved values without changing valid choices.
+            SignatureBonusMode residential = BonusRules.Normalize(ResidentialSignatureBonuses);
+            SignatureBonusMode commercial = BonusRules.Normalize(CommercialSignatureBonuses);
+            SignatureBonusMode industrial = BonusRules.Normalize(IndustrialSignatureBonuses);
+            SignatureBonusMode office = BonusRules.Normalize(OfficeSignatureBonuses);
+            SignatureBonusMode other = BonusRules.Normalize(OtherUniqueBonuses);
+            if (ResidentialSignatureBonuses != residential ||
+                CommercialSignatureBonuses != commercial ||
+                IndustrialSignatureBonuses != industrial ||
+                OfficeSignatureBonuses != office ||
+                OtherUniqueBonuses != other)
+            {
+                ResidentialSignatureBonuses = residential;
+                CommercialSignatureBonuses = commercial;
+                IndustrialSignatureBonuses = industrial;
+                OfficeSignatureBonuses = office;
+                OtherUniqueBonuses = other;
+                changed = true;
+            }
+
+            if (NearbySignatureEffects != NearbySignatureMode.Vanilla &&
+                NearbySignatureEffects != NearbySignatureMode.FirstCopyOnly &&
+                NearbySignatureEffects != NearbySignatureMode.NoEffects)
+            {
+                NearbySignatureEffects = NearbySignatureMode.Vanilla;
+                changed = true;
+            }
+
+            if (SettingsVersion < 2)
+            {
+                SettingsVersion = 2;
+                changed = true;
+            }
+
+            return changed;
         }
 
         /// <summary>The standalone Attractiveness rule matching a city-wide rule.</summary>
@@ -696,6 +733,18 @@ namespace UniqueBuildings
                 return null;
 
             return world.GetOrCreateSystemManaged<SignatureScanSystem>();
+        }
+
+        private static void RunReportSafely(string name, System.Action report)
+        {
+            try
+            {
+                report();
+            }
+            catch (System.Exception ex)
+            {
+                LogUtils.Warn($"{Mod.ModTag} {name} report failed: {ex.Message}", ex);
+            }
         }
 
         private static bool IsCityLoaded()

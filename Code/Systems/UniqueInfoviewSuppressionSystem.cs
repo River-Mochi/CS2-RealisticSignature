@@ -48,39 +48,39 @@ namespace UniqueBuildings
 
         protected override void OnUpdate()
         {
-            if (Mod.Setting?.PreventAutomaticSignatureInfoviews != true ||
-                GameManager.instance?.gameMode.IsGame() != true ||
-                m_ToolSystem.activeTool != m_ObjectToolSystem ||
-                ToggleableOverlaysCompatibility.IsActive())
-            {
-                return;
-            }
-
-            PrefabBase? prefab = m_ToolSystem.activePrefab;
-            if (prefab == null)
-                return;
-
-            Entity prefabEntity = m_PrefabSystem.GetEntity(prefab);
-            if (!EntityManager.Exists(prefabEntity) ||
-                (!EntityManager.HasComponent<SignatureBuildingData>(prefabEntity) &&
-                 !m_PlacementSystem.IsKnownUniqueBuilding(prefabEntity)))
-                return;
-
-            if (s_SetToolInfoview == null)
-            {
-                if (!m_MissingSetterLogged)
-                {
-                    m_MissingSetterLogged = true;
-                    LogUtils.Warn(
-                        $"{Mod.ModTag} Cannot suppress automatic infoview: " +
-                        "ToolBaseSystem.infoview setter was not found.");
-                }
-
-                return;
-            }
-
             try
             {
+                if (Mod.Setting?.PreventAutomaticSignatureInfoviews != true ||
+                    GameManager.instance?.gameMode.IsGame() != true ||
+                    m_ToolSystem.activeTool != m_ObjectToolSystem ||
+                    ToggleableOverlaysCompatibility.IsActive())
+                {
+                    return;
+                }
+
+                PrefabBase? prefab = m_ToolSystem.activePrefab;
+                if (prefab == null)
+                    return;
+
+                if (!m_PrefabSystem.TryGetEntity(prefab, out Entity prefabEntity) ||
+                    !EntityManager.Exists(prefabEntity) ||
+                    (!EntityManager.HasComponent<SignatureBuildingData>(prefabEntity) &&
+                     !m_PlacementSystem.IsKnownUniqueBuilding(prefabEntity)))
+                    return;
+
+                if (s_SetToolInfoview == null)
+                {
+                    if (!m_MissingSetterLogged)
+                    {
+                        m_MissingSetterLogged = true;
+                        LogUtils.Warn(
+                            $"{Mod.ModTag} Cannot suppress automatic infoview: " +
+                            "ToolBaseSystem.infoview setter was not found.");
+                    }
+
+                    return;
+                }
+
                 if (m_ObjectToolSystem.infoview != null)
                     s_SetToolInfoview.Invoke(m_ObjectToolSystem, new object?[] { null });
 

@@ -235,32 +235,38 @@ namespace UniqueBuildings
                 LogUtils.Warn($"{ModTag} Could not stop watching mod-set changes.", ex);
             }
 
-            try
+            World? world = World.DefaultGameObjectInjectionWorld;
+            if (world != null && world.IsCreated)
             {
-                World? world =
-                    World.DefaultGameObjectInjectionWorld;
-
-                world?.GetExistingSystemManaged<SignatureUnlockSystem>()
-                    ?.RestoreOwnedChangesForDispose();
-
-                world?.GetExistingSystemManaged<UniquePlacementSystem>()
-                    ?.RestoreOwnedChangesForDispose();
-
-                world?.GetExistingSystemManaged<SignatureBonusSystem>()
-                    ?.RestoreOwnedChangesForDispose();
-
-                world?.GetExistingSystemManaged<SignatureNearbyEffectSystem>()
-                    ?.RestoreForDispose();
-            }
-            catch
-            {
+                TryDisposeStep("signature unlocks", () =>
+                    world.GetExistingSystemManaged<SignatureUnlockSystem>()?.RestoreOwnedChangesForDispose());
+                TryDisposeStep("unique placement", () =>
+                    world.GetExistingSystemManaged<UniquePlacementSystem>()?.RestoreOwnedChangesForDispose());
+                TryDisposeStep("city-wide bonuses", () =>
+                    world.GetExistingSystemManaged<SignatureBonusSystem>()?.RestoreOwnedChangesForDispose());
+                TryDisposeStep("nearby effects", () =>
+                    world.GetExistingSystemManaged<SignatureNearbyEffectSystem>()?.RestoreForDispose());
             }
 
-            Setting?.UnregisterInOptionsUI();
+            TryDisposeStep("Options", () => Setting?.UnregisterInOptionsUI());
             Setting = null;
 
             UniquePlacementState.Clear();
             SignatureScanState.Clear();
+            SignatureScanState.ClearVerifyResult();
+        }
+
+        private static void TryDisposeStep(string name, Action restore)
+        {
+            try
+            {
+                restore();
+            }
+            catch (Exception ex)
+            {
+                LogUtils.WarnOnce("dispose-" + name,
+                    () => $"{ModTag} Cleanup of {name} failed: {ex.Message}", ex);
+            }
         }
     }
 }
