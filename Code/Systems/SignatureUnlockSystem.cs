@@ -134,10 +134,12 @@ namespace UniqueBuildings
             int vanillaLocked = 0;
             int vanillaAvailable = 0;
 
-            // Default: hide this mod's mass-unlock popups.
-            // Vanilla progression notifications are never changed.
+            // The bulk toggle affects our own unlocks. The all-Signature
+            // toggle also covers these, plus vanilla UI notifications.
             bool showBulk = unlock &&
-                !(Mod.Setting?.HideBulkUnlockNotifications ?? true);
+                !(Mod.Setting?.HideBulkUnlockNotifications ?? true) &&
+                !(Mod.Setting?.HideAllSignaturePopups ?? false);
+            int popupCandidates = 0;
             int popupsQueued = 0;
 
             for (int i = 0; i < signatures.Length; i++)
@@ -178,20 +180,30 @@ namespace UniqueBuildings
 
                 NotifyToolbar(entity);
 
-                if (showBulk &&
-                    EntityManager.HasComponent<UIObjectData>(entity) &&
-                    World.GetExistingSystemManaged<SignatureBuildingUISystem>()
-                        is SignatureBuildingUISystem signatureUi)
+                if (unlock && EntityManager.HasComponent<UIObjectData>(entity))
                 {
-                    signatureUi.AddUnlockedSignature(entity);
-                    popupsQueued++;
+                    popupCandidates++;
+                    if (showBulk &&
+                        World.GetExistingSystemManaged<SignatureBuildingUISystem>()
+                            is SignatureBuildingUISystem signatureUi)
+                    {
+                        signatureUi.AddUnlockedSignature(entity);
+                        popupsQueued++;
+                    }
                 }
             }
 
-            int lockedAfter =
-                CountLocked(signatures, ref lockedLookup);
+            if (popupCandidates > 0)
+            {
+                LogUtils.Info(
+                    $"{Mod.ModTag} Bulk Signature unlock ({reason}): " +
+                    $"PopupCandidates={popupCandidates} | Queued={popupsQueued} | " +
+                    $"SuppressionRequested={(showBulk ? "no" : "yes")}.");
+            }
 
 #if DEBUG
+            int lockedAfter =
+                CountLocked(signatures, ref lockedLookup);
             LogUtils.Info(
                 $"{Mod.ModTag} Signature unlock reconcile ({reason}): " +
                 $"Unlock={(unlock ? "ON" : "OFF")} | " +

@@ -34,8 +34,8 @@ namespace UniqueBuildings
             Dictionary<string, int> indexCounts)
         {
             string[] t = Text;
-            if (t.Length != 88)
-                throw new InvalidOperationException("Signature locale must have all 88 entries.");
+            if (t.Length != 90)
+                throw new InvalidOperationException("Signature locale must have all 90 entries.");
 
             return new Dictionary<string, string>
             {
@@ -80,6 +80,8 @@ namespace UniqueBuildings
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.UnlockSignatureRequirements)), t[26] },
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.HideBulkUnlockNotifications)), t[27] },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.HideBulkUnlockNotifications)), t[28] },
+                { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.HideAllSignaturePopups)), t[88] },
+                { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.HideAllSignaturePopups)), t[89] },
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.AllowMultipleUniqueBuildings)), t[29] },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.AllowMultipleUniqueBuildings)), t[30] },
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.PreventAutomaticSignatureInfoviews)), t[31] },

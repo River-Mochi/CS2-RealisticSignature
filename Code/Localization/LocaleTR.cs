@@ -55,8 +55,8 @@ namespace UniqueBuildings
             // Signature Unlocks
             "Tüm imza binalarını aç", // 25
             "**AÇIK** = nüfus, bölgeleme veya diğer ilerleme şartları olmadan imza binalarını açar.\n**KAPALI** (varsayılan) = normal oyun ilerlemesi.\n**Önemli:** yalnızca <imza binalarını> açar.\nPolis Merkezi ve Merkezi İstihbarat Bürosu gibi diğer benzersiz hizmet binaları hâlâ oyunun ilerleme ağacındaki <gelişim puanları> ile açılır.", // 26
-            "Toplu İmza bina açma bildirimlerini gizle", // 27
-            "**AÇIK** (önerilen, varsayılan) = bu modun toplu İmza bina açma bildirimlerini gizler.\n**KAPALI** = modun yeni açtığı her bina için bildirim gösterir; onlarca veya yüzlerce bildirim olabilir. Şehir açılırken çok sayıda bildirim görünebilir.\nOyun güncellemeleri, DLC, bölge paketleri ve şehrin ilerlemesiyle gelen binalar dahil normal oyun bildirimleri görünmeye devam eder.", // 28
+            "Toplu açma bildirimlerini gizle", // 27
+            "**AÇIK** (varsayılan) = RSB tüm imza binalarının kilidini açarken çıkan bildirimleri gizler.\n- Oyunun normal bildirimleri, örneğin daha yüksek bir kilometre taşından başlarken, yine görünebilir.\nYeni şehir başlatırken bildirimleri en aza indirmek için <iki bildirim gizleme seçeneğini de> açın.", // 28
 
             // Multiple Unique
             "Birden fazla kopyaya izin ver", // 29
@@ -130,6 +130,8 @@ namespace UniqueBuildings
             "PASS | {0} | {1}", // 85
             "CHECK – günlüğe bakın | {0} | {1}", // 86
             "Çekicilik ve yakın çevre etkileri", // 87
+            "Tüm imza binası bildirimlerini gizle", // 88
+            "İmza binalarının kilidi açıldığında çıkan tüm bildirimleri gizler (varsayılan KAPALI):\n- Ana oyun, DLC ve bölge paketleri dahildir; örn. Iceflake Arena ve Birleşik Krallık paketi binaları.\n- **Etkilenmez:** Kilometre taşı ve park seviye atlama bildirimleri, oyun seçeneklerinde açıksa görünmeye devam eder.\nYeni şehir başlatırken bildirimleri en aza indirmek için <iki bildirim gizleme seçeneğini de> açın.", // 89
         };
 
         public LocaleTR(UniqueBldgSettings setting)

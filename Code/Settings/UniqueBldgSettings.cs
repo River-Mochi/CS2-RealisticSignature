@@ -149,6 +149,10 @@ namespace UniqueBuildings
             true)]
         public bool HideBulkUnlockNotifications { get; set; }
 
+        // Independent of the unlock bypass. Only affects Signature pop-ups.
+        [SettingsUISection(ActionsTab, UnlockGroup)]
+        public bool HideAllSignaturePopups { get; set; }
+
         // --------------------
         // Multiple Unique
         // --------------------
@@ -382,11 +386,18 @@ namespace UniqueBuildings
 
                 LogUtils.Info($"{Mod.ModTag} Saved settings snapshot: version={SettingsVersion} | " +
                     $"{BonusRules.FromSettings()} | Nearby={NearbySignatureEffects} | " +
-                    $"Unlock={UnlockSignatureRequirements} | HidePopups={HideBulkUnlockNotifications} | " +
+                    $"Unlock={UnlockSignatureRequirements} | HideBulkPopups={HideBulkUnlockNotifications} | " +
+                    $"HideAllSignaturePopups={HideAllSignaturePopups} | " +
                     $"Multiple={AllowMultipleUniqueBuildings} | ClearView={PreventAutomaticSignatureInfoviews}.");
                 RunReportSafely("city-wide status", () => GetSignatureBonusSystem()?.RunStatusReport());
                 RunReportSafely("nearby status", () => GetNearbySystem()?.RunStatusReport());
                 RunReportSafely("placement status", () => GetPlacementSystem()?.RunStatusReport());
+                RunReportSafely("Signature popup status", () =>
+                {
+                    World? world = World.DefaultGameObjectInjectionWorld;
+                    if (world != null && world.IsCreated)
+                        world.GetExistingSystemManaged<SignaturePopupSuppressionSystem>()?.RunStatusReport();
+                });
             }
         }
 
@@ -437,6 +448,7 @@ namespace UniqueBuildings
             NearbySignatureEffects = NearbySignatureMode.Vanilla;
             UnlockSignatureRequirements = false;
             HideBulkUnlockNotifications = true;
+            HideAllSignaturePopups = false;
             AllowMultipleUniqueBuildings = true;
             PreventAutomaticSignatureInfoviews = true;
         }

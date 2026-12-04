@@ -179,14 +179,18 @@ namespace UniqueBuildings
                     "such as Police Headquarters or the Central Intelligence Bureau, still require\n" +
                     "<Development points> which you can add/unlock in the game's Progression tree."
                 },
-                { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.HideBulkUnlockNotifications)), "Hide unlock pop-up spam"
-                },
+                { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.HideBulkUnlockNotifications)), "Hide bulk unlock pop-ups" },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.HideBulkUnlockNotifications)),
-                    "**ON** (recommended, default) = hide the flood of pop-ups from this mod's mass Signature unlock.\n" +
-                    "**OFF** = show a pop-up for each Signature newly unlocked by this mod. " +
-                    "If you turn this off, many pop-ups may appear on opening a city.\n" +
-                    "Normal game unlock notifications still appear, including buildings added by " +
-                    "game updates, DLC, region packs, or regular city progression. This option only hides pop-ups from this mod's mass Signature unlock."
+                    "**ON** (default) = hide pop-ups from RSB's Unlock all Signature buildings.\n" +
+                    "- Normal game unlock pop-ups can still appear, e.g. when starting at a higher milestone.\n" +
+                    "For maximum pop-up blocking when starting a new city, enable <both hide pop-up toggles>."
+                },
+                { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.HideAllSignaturePopups)), "Hide all Signature pop-ups" },
+                { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.HideAllSignaturePopups)),
+                    "Hide all Signature building unlock pop-ups (default OFF):\n" +
+                    "- Includes vanilla, DLC and Region Packs, e.g. Iceflake Arena and UK Region Pack buildings.\n" +
+                    "- **Not affected:** Milestone and Park level-up pop-ups still appear if enabled in game Options.\n" +
+                    "For maximum pop-up blocking when starting a new city, enable <both hide pop-up toggles>."
                 },
 
                 // Multiple Unique

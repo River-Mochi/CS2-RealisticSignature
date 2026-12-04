@@ -55,8 +55,8 @@ namespace UniqueBuildings
             // Signature Unlocks
             "Odblokuj wszystkie budynki charakterystyczne", // 25
             "**WŁ.** = odblokowuje budynki charakterystyczne bez wymagań populacji, stref i innych warunków postępu.\n**WYŁ.** (domyślnie) = normalny postęp gry.\n**Ważne:** odblokowuje tylko <budynki charakterystyczne>.\nInne unikatowe usługi, np. komenda policji lub centralne biuro wywiadu, nadal wymagają <punktów rozwoju> w drzewie postępu gry.", // 26
-            "Ukryj powiadomienia o zbiorczym odblokowaniu", // 27
-            "**WŁ.** (zalecane, domyślnie) = ukrywa powiadomienia o zbiorczym odblokowaniu przez ten mod.\n**WYŁ.** = pokazuje powiadomienie o każdym budynku charakterystycznym nowo odblokowanym przez mod; może ich być kilkadziesiąt lub kilkaset. Podczas otwierania miasta może pojawić się wiele powiadomień.\nZwykłe powiadomienia gry nadal się pojawiają, także o budynkach z aktualizacji, DLC, pakietów regionalnych i postępów miasta.", // 28
+            "Ukryj okna masowego odblokowania", // 27
+            "**WŁ.** (domyślnie) = ukrywa okna wyświetlane, gdy RSB odblokowuje wszystkie budynki charakterystyczne.\n- Zwykłe powiadomienia gry nadal mogą się pojawiać, np. przy rozpoczęciu od wyższego kamienia milowego.\nAby ograniczyć okna do minimum przy zakładaniu miasta, włącz <obie opcje ukrywania okien>.", // 28
 
             // Multiple Unique
             "Zezwalaj na wiele egzemplarzy", // 29
@@ -130,6 +130,8 @@ namespace UniqueBuildings
             "PASS | {0} | {1}", // 85
             "CHECK – patrz dziennik | {0} | {1}", // 86
             "Atrakcyjność i efekty w pobliżu", // 87
+            "Ukryj wszystkie okna budynków charakterystycznych", // 88
+            "Ukrywa wszystkie okna odblokowania budynków charakterystycznych (domyślnie WYŁ.):\n- Obejmuje grę podstawową, DLC i pakiety regionalne, np. Iceflake Arena i budynki z pakietu brytyjskiego.\n- **Bez zmian:** powiadomienia o kamieniach milowych i poziomach parków nadal się pojawiają, jeśli są włączone w opcjach gry.\nAby ograniczyć okna do minimum przy zakładaniu miasta, włącz <obie opcje ukrywania okien>.", // 89
         };
 
         public LocalePL(UniqueBldgSettings setting)

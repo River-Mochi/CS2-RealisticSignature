@@ -174,6 +174,9 @@ namespace UniqueBuildings
             updateSystem.UpdateAt<SignatureUnlockSystem>(
                 SystemUpdatePhase.PrefabUpdate);
 
+            updateSystem.UpdateBefore<SignaturePopupSuppressionSystem, SignatureBuildingUISystem>(
+                SystemUpdatePhase.UIUpdate);
+
             updateSystem.UpdateAt<UniquePlacementSystem>(
                 SystemUpdatePhase.PrefabUpdate);
 
