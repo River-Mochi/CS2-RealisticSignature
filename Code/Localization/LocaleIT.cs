@@ -55,8 +55,8 @@ namespace UniqueBuildings
             // Signature Unlocks
             "Sblocca tutti gli edifici distintivi", // 25
             "**ATTIVO** = sblocca gli edifici distintivi senza requisiti di popolazione, zonizzazione o altri requisiti di progresso.\n**DISATTIVO** (predefinito) = progressione normale.\n**Importante:** sblocca solo gli <edifici distintivi>.\nGli altri servizi unici, come il quartier generale della polizia o l'ufficio centrale di intelligence, richiedono ancora <punti sviluppo> nell'albero della progressione del gioco.", // 26
-            "Nascondi popup di sblocco di massa", // 27
-            "**ON** (predefinito) = nasconde i popup quando RSB sblocca tutti gli edifici distintivi.\n- I normali popup del gioco possono ancora apparire, ad esempio iniziando da una pietra miliare più avanzata.\nPer bloccare più popup possibile all'avvio di una nuova città, attiva <entrambe le opzioni per nascondere i popup>.", // 28
+            "Nascondi popup di sblocco di massa RSB", // 27
+            "**ON** (predefinito) = nasconde i popup quando RSB sblocca tutti gli edifici distintivi.\n- I normali popup del gioco possono ancora apparire, ad esempio iniziando da una pietra miliare più avanzata.\n- L'opzione globale ha la precedenza. La tua preferenza resta salvata.", // 28
 
             // Multiple Unique
             "Consenti più copie", // 29
@@ -130,8 +130,8 @@ namespace UniqueBuildings
             "PASS | {0} | {1}", // 85
             "CHECK – vedi registro | {0} | {1}", // 86
             "Attrattività ed effetti locali", // 87
-            "Nascondi tutti i popup degli edifici distintivi", // 88
-            "Nasconde tutti i popup di sblocco degli edifici distintivi (OFF predefinito):\n- Include gioco base, DLC e pacchetti regionali, ad esempio Iceflake Arena e gli edifici del pacchetto Regno Unito.\n- **Non modifica:** i popup delle pietre miliari e dei livelli dei parchi restano visibili se attivati nelle opzioni del gioco.\nPer bloccare più popup possibile all'avvio di una nuova città, attiva <entrambe le opzioni per nascondere i popup>.", // 89
+            "Nascondi popup distintivi globalmente", // 88
+            "Nasconde tutti i popup di sblocco degli edifici distintivi (OFF predefinito):\n- Include RSB, gioco base, DLC e pacchetti regionali, ad esempio Iceflake Arena e gli edifici del pacchetto Regno Unito.\n- Funziona anche senza lo sblocco di RSB. Non serve attivare l'opzione per i popup di massa.\n- **Non modifica:** i popup delle pietre miliari e dei livelli dei parchi restano visibili se attivati nelle opzioni del gioco.", // 89
         };
 
         public LocaleIT(UniqueBldgSettings setting)

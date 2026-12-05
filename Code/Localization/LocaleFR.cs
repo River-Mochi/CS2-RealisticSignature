@@ -55,8 +55,8 @@ namespace UniqueBuildings
             // Signature Unlocks
             "Débloquer tous les bâtiments emblématiques", // 25
             "**ACTIVÉ** = débloque les bâtiments emblématiques sans conditions de population, de zonage ou de progression.\n**DÉSACTIVÉ** (par défaut) = progression normale.\n**Important :** seuls les <bâtiments emblématiques> sont débloqués.\nLes autres services uniques, comme le quartier général de la police ou le bureau central du renseignement, nécessitent toujours des <points de développement> dans l'arbre de progression du jeu.", // 26
-            "Masquer les pop-ups de déblocage en masse", // 27
-            "**ACTIVÉ** (par défaut) = masque les pop-ups de déblocage de tous les bâtiments emblématiques par RSB.\n- Les pop-ups normaux du jeu peuvent encore apparaître, par exemple en commençant à un jalon plus avancé.\nPour bloquer un maximum de pop-ups au démarrage d'une nouvelle ville, activez <les deux options de masquage>.", // 28
+            "Masquer les pop-ups de déblocage RSB", // 27
+            "**ACTIVÉ** (par défaut) = masque les pop-ups de déblocage de tous les bâtiments emblématiques par RSB.\n- Les pop-ups normaux du jeu peuvent encore apparaître, par exemple en commençant à un jalon plus avancé.\n- Le masquage global est prioritaire. Votre choix reste mémorisé.", // 28
 
             // Multiple Unique
             "Autoriser plusieurs copies", // 29
@@ -130,8 +130,8 @@ namespace UniqueBuildings
             "PASS | {0} | {1}", // 85
             "CHECK – voir journal | {0} | {1}", // 86
             "Attractivité et effets de proximité", // 87
-            "Masquer tous les pop-ups de bâtiments emblématiques", // 88
-            "Masque tous les pop-ups de déblocage des bâtiments emblématiques (désactivé par défaut) :\n- Inclut le jeu de base, les DLC et les packs régionaux, par exemple Iceflake Arena et les bâtiments du pack Royaume-Uni.\n- **Sans effet sur :** les pop-ups de jalons et de niveaux de parc restent visibles s'ils sont activés dans les options du jeu.\nPour bloquer un maximum de pop-ups au démarrage d'une nouvelle ville, activez <les deux options de masquage>.", // 89
+            "Masquer globalement les pop-ups emblématiques", // 88
+            "Masque tous les pop-ups de déblocage des bâtiments emblématiques (désactivé par défaut) :\n- Inclut RSB, le jeu de base, les DLC et les packs régionaux, par exemple Iceflake Arena et les bâtiments du pack Royaume-Uni.\n- Fonctionne même sans le déblocage de RSB. Inutile d'activer le masquage du déblocage en masse.\n- **Sans effet sur :** les pop-ups de jalons et de niveaux de parc restent visibles s'ils sont activés dans les options du jeu.", // 89
         };
 
         public LocaleFR(UniqueBldgSettings setting)

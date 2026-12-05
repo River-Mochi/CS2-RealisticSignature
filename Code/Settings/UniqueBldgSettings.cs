@@ -141,12 +141,13 @@ namespace UniqueBuildings
         public bool UnlockSignatureRequirements { get; set; }
 
         // Shown only when Signature requirement bypass is enabled.
-        // Enabled by default to avoid nuisance popup floods.
+        // Enabled by default; keep the saved preference when global suppression takes priority.
         [SettingsUISection(ActionsTab, UnlockGroup)]
         [SettingsUIHideByCondition(
             typeof(UniqueBldgSettings),
             nameof(UnlockSignatureRequirements),
             true)]
+        [SettingsUIDisableByCondition(typeof(UniqueBldgSettings), nameof(HideAllSignaturePopups))]
         public bool HideBulkUnlockNotifications { get; set; }
 
         // Independent of the unlock bypass. Only affects Signature pop-ups.

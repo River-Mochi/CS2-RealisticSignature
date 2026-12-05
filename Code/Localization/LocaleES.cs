@@ -55,8 +55,8 @@ namespace UniqueBuildings
             // Signature Unlocks
             "Desbloquear todos los edificios emblemáticos", // 25
             "**ACTIVADO** = desbloquea edificios emblemáticos sin requisitos de población, zonificación ni otros requisitos de progreso.\n**DESACTIVADO** (predeterminado) = progreso normal.\n**Importante:** solo desbloquea <edificios emblemáticos>.\nOtros servicios únicos, como la Jefatura de Policía o la Oficina Central de Inteligencia, siguen requiriendo <puntos de desarrollo> del árbol de progresión del juego.", // 26
-            "Ocultar avisos de desbloqueo masivo", // 27
-            "**SÍ** (por defecto) = oculta los avisos al desbloquear todos los edificios emblemáticos con RSB.\n- Los avisos normales del juego aún pueden aparecer, por ejemplo al empezar con un hito más avanzado.\nPara bloquear el máximo de avisos al crear una ciudad, activa <ambas opciones de ocultar avisos>.", // 28
+            "Ocultar avisos de desbloqueo masivo de RSB", // 27
+            "**SÍ** (por defecto) = oculta los avisos al desbloquear todos los edificios emblemáticos con RSB.\n- Los avisos normales del juego aún pueden aparecer, por ejemplo al empezar con un hito más avanzado.\n- La opción global tiene prioridad. Se conserva tu preferencia.", // 28
 
             // Multiple Unique
             "Permitir varias copias", // 29
@@ -130,8 +130,8 @@ namespace UniqueBuildings
             "PASS | {0} | {1}", // 85
             "CHECK – ver registro | {0} | {1}", // 86
             "Atractivo y efectos de proximidad", // 87
-            "Ocultar todos los avisos de emblemáticos", // 88
-            "Oculta todos los avisos de desbloqueo de edificios emblemáticos (desactivado por defecto):\n- Incluye el juego base, DLC y paquetes regionales, como Iceflake Arena y edificios del paquete del Reino Unido.\n- **No afecta:** los avisos de hitos y de subida de nivel de parques siguen apareciendo si están activados en las opciones del juego.\nPara bloquear el máximo de avisos al crear una ciudad, activa <ambas opciones de ocultar avisos>.", // 89
+            "Ocultar avisos de emblemáticos globalmente", // 88
+            "Oculta todos los avisos de desbloqueo de edificios emblemáticos (desactivado por defecto):\n- Incluye RSB, el juego base, DLC y paquetes regionales, como Iceflake Arena y edificios del paquete del Reino Unido.\n- Funciona incluso sin el desbloqueo de RSB. No hace falta activar la opción de ocultar avisos masivos.\n- **No afecta:** los avisos de hitos y de subida de nivel de parques siguen apareciendo si están activados en las opciones del juego.", // 89
         };
 
         public LocaleES(UniqueBldgSettings setting)

@@ -55,8 +55,8 @@ namespace UniqueBuildings
             // Signature Unlocks
             "Mở khóa mọi công trình đặc trưng", // 25
             "**BẬT** = mở khóa công trình đặc trưng không cần đạt yêu cầu dân số, phân khu hay tiến trình khác.\n**TẮT** (mặc định) = tiến trình thông thường.\n**Quan trọng:** chỉ mở khóa <công trình đặc trưng>.\nCác công trình dịch vụ độc đáo khác như Trụ sở Cảnh sát hoặc Cục Tình báo Trung ương vẫn cần <điểm phát triển> trong cây tiến trình của trò chơi.", // 26
-            "Ẩn thông báo mở khóa hàng loạt", // 27
-            "**BẬT** (mặc định) = ẩn thông báo khi RSB mở khóa tất cả công trình đặc trưng.\n- Thông báo mở khóa bình thường của trò chơi vẫn có thể xuất hiện, ví dụ khi bắt đầu ở mốc phát triển cao hơn.\nĐể chặn tối đa thông báo khi tạo thành phố mới, hãy bật <cả hai tùy chọn ẩn thông báo>.", // 28
+            "Ẩn thông báo mở khóa hàng loạt của RSB", // 27
+            "**BẬT** (mặc định) = ẩn thông báo khi RSB mở khóa tất cả công trình đặc trưng.\n- Thông báo mở khóa bình thường của trò chơi vẫn có thể xuất hiện, ví dụ khi bắt đầu ở mốc phát triển cao hơn.\n- Tùy chọn ẩn toàn bộ được ưu tiên. Lựa chọn của bạn vẫn được lưu.", // 28
 
             // Multiple Unique
             "Cho phép nhiều bản sao", // 29
@@ -130,8 +130,8 @@ namespace UniqueBuildings
             "PASS | {0} | {1}", // 85
             "CHECK – xem nhật ký | {0} | {1}", // 86
             "Sức hút và hiệu ứng lân cận", // 87
-            "Ẩn mọi thông báo công trình đặc trưng", // 88
-            "Ẩn mọi thông báo mở khóa công trình đặc trưng (mặc định TẮT):\n- Bao gồm game gốc, DLC và gói khu vực, ví dụ Iceflake Arena và các công trình trong gói Vương quốc Anh.\n- **Không ảnh hưởng:** thông báo mốc phát triển và lên cấp công viên vẫn hiện nếu được bật trong tùy chọn trò chơi.\nĐể chặn tối đa thông báo khi tạo thành phố mới, hãy bật <cả hai tùy chọn ẩn thông báo>.", // 89
+            "Ẩn toàn bộ thông báo công trình đặc trưng", // 88
+            "Ẩn mọi thông báo mở khóa công trình đặc trưng (mặc định TẮT):\n- Bao gồm RSB, game gốc, DLC và gói khu vực, ví dụ Iceflake Arena và các công trình trong gói Vương quốc Anh.\n- Hoạt động ngay cả khi không dùng tính năng mở khóa của RSB. Không cần bật tùy chọn ẩn thông báo mở khóa hàng loạt.\n- **Không ảnh hưởng:** thông báo mốc phát triển và lên cấp công viên vẫn hiện nếu được bật trong tùy chọn trò chơi.", // 89
         };
 
         public LocaleVI(UniqueBldgSettings setting)

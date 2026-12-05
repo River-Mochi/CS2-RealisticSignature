@@ -55,8 +55,8 @@ namespace UniqueBuildings
             // Signature Unlocks
             "Tüm imza binalarını aç", // 25
             "**AÇIK** = nüfus, bölgeleme veya diğer ilerleme şartları olmadan imza binalarını açar.\n**KAPALI** (varsayılan) = normal oyun ilerlemesi.\n**Önemli:** yalnızca <imza binalarını> açar.\nPolis Merkezi ve Merkezi İstihbarat Bürosu gibi diğer benzersiz hizmet binaları hâlâ oyunun ilerleme ağacındaki <gelişim puanları> ile açılır.", // 26
-            "Toplu açma bildirimlerini gizle", // 27
-            "**AÇIK** (varsayılan) = RSB tüm imza binalarının kilidini açarken çıkan bildirimleri gizler.\n- Oyunun normal bildirimleri, örneğin daha yüksek bir kilometre taşından başlarken, yine görünebilir.\nYeni şehir başlatırken bildirimleri en aza indirmek için <iki bildirim gizleme seçeneğini de> açın.", // 28
+            "RSB toplu açma bildirimlerini gizle", // 27
+            "**AÇIK** (varsayılan) = RSB tüm imza binalarının kilidini açarken çıkan bildirimleri gizler.\n- Oyunun normal bildirimleri, örneğin daha yüksek bir kilometre taşından başlarken, yine görünebilir.\n- Genel gizleme seçeneği önceliklidir. Tercihiniz korunur.", // 28
 
             // Multiple Unique
             "Birden fazla kopyaya izin ver", // 29
@@ -130,8 +130,8 @@ namespace UniqueBuildings
             "PASS | {0} | {1}", // 85
             "CHECK – günlüğe bakın | {0} | {1}", // 86
             "Çekicilik ve yakın çevre etkileri", // 87
-            "Tüm imza binası bildirimlerini gizle", // 88
-            "İmza binalarının kilidi açıldığında çıkan tüm bildirimleri gizler (varsayılan KAPALI):\n- Ana oyun, DLC ve bölge paketleri dahildir; örn. Iceflake Arena ve Birleşik Krallık paketi binaları.\n- **Etkilenmez:** Kilometre taşı ve park seviye atlama bildirimleri, oyun seçeneklerinde açıksa görünmeye devam eder.\nYeni şehir başlatırken bildirimleri en aza indirmek için <iki bildirim gizleme seçeneğini de> açın.", // 89
+            "İmza binası bildirimlerini genel olarak gizle", // 88
+            "İmza binalarının kilidi açıldığında çıkan tüm bildirimleri gizler (varsayılan KAPALI):\n- RSB, ana oyun, DLC ve bölge paketleri dahildir; örn. Iceflake Arena ve Birleşik Krallık paketi binaları.\n- RSB kilit açma özelliği kapalıyken de çalışır. Toplu açma bildirimlerini gizlemeyi açmanız gerekmez.\n- **Etkilenmez:** Kilometre taşı ve park seviye atlama bildirimleri, oyun seçeneklerinde açıksa görünmeye devam eder.", // 89
         };
 
         public LocaleTR(UniqueBldgSettings setting)

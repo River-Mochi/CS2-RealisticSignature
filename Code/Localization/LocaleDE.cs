@@ -55,8 +55,8 @@ namespace UniqueBuildings
             // Signature Unlocks
             "Alle Signaturgebäude freischalten", // 25
             "**EIN** = Signaturgebäude ohne Bevölkerungs-, Zonen- oder andere Fortschrittsanforderungen freischalten.\n**AUS** (Standard) = normaler Spielfortschritt.\n**Wichtig:** Dies entsperrt nur <Signaturgebäude>.\nAndere einzigartige Dienstgebäude wie Polizeipräsidium oder Zentraler Nachrichtendienst benötigen weiterhin <Entwicklungspunkte> im Fortschrittsbaum des Spiels.", // 26
-            "Pop-ups bei Massenfreischaltung ausblenden", // 27
-            "**EIN** (Standard) = Pop-ups durch RSBs Funktion zum Freischalten aller Signaturgebäude ausblenden.\n- Normale Freischaltmeldungen des Spiels können weiterhin erscheinen, z. B. beim Start mit einem höheren Meilenstein.\nFür möglichst wenige Pop-ups beim Start einer neuen Stadt <beide Pop-up-Optionen> aktivieren.", // 28
+            "RSB-Massenfreischalt-Pop-ups ausblenden", // 27
+            "**EIN** (Standard) = Pop-ups durch RSBs Funktion zum Freischalten aller Signaturgebäude ausblenden.\n- Normale Freischaltmeldungen des Spiels können weiterhin erscheinen, z. B. beim Start mit einem höheren Meilenstein.\n- Die globale Option hat Vorrang. Deine Einstellung bleibt gespeichert.", // 28
 
             // Multiple Unique
             "Mehrere Exemplare erlauben", // 29
@@ -130,8 +130,8 @@ namespace UniqueBuildings
             "PASS | {0} | {1}", // 85
             "CHECK – siehe Log | {0} | {1}", // 86
             "Attraktivität & Nahbereichseffekte", // 87
-            "Alle Signatur-Pop-ups ausblenden", // 88
-            "Alle Pop-ups zum Freischalten von Signaturgebäuden ausblenden (Standard AUS):\n- Gilt auch für das Grundspiel, DLCs und Region-Pakete, z. B. Iceflake Arena und Gebäude aus dem UK-Paket.\n- **Unverändert:** Meilenstein- und Parkstufenmeldungen erscheinen weiterhin, sofern in den Spieloptionen aktiviert.\nFür möglichst wenige Pop-ups beim Start einer neuen Stadt <beide Pop-up-Optionen> aktivieren.", // 89
+            "Signatur-Pop-ups global ausblenden", // 88
+            "Alle Pop-ups zum Freischalten von Signaturgebäuden ausblenden (Standard AUS):\n- Gilt für RSB, das Grundspiel, DLCs und Region-Pakete, z. B. Iceflake Arena und Gebäude aus dem UK-Paket.\n- Gilt auch ohne RSBs Freischaltfunktion. Die Massenfreischalt-Option ist nicht nötig.\n- **Unverändert:** Meilenstein- und Parkstufenmeldungen erscheinen weiterhin, sofern in den Spieloptionen aktiviert.", // 89
         };
 
         public LocaleDE(UniqueBldgSettings setting)

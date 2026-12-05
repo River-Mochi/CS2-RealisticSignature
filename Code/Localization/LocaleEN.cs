@@ -179,18 +179,18 @@ namespace UniqueBuildings
                     "such as Police Headquarters or the Central Intelligence Bureau, still require\n" +
                     "<Development points> which you can add/unlock in the game's Progression tree."
                 },
-                { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.HideBulkUnlockNotifications)), "Hide bulk unlock pop-ups" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.HideBulkUnlockNotifications)), "Hide RSB bulk unlock pop-ups" },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.HideBulkUnlockNotifications)),
                     "**ON** (default) = hide pop-ups from RSB's Unlock all Signature buildings.\n" +
                     "- Normal game unlock pop-ups can still appear, e.g. when starting at a higher milestone.\n" +
-                    "For maximum pop-up blocking when starting a new city, enable <both hide pop-up toggles>."
+                    "- Global Signature pop-up suppression takes priority. Your bulk preference is retained."
                 },
-                { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.HideAllSignaturePopups)), "Hide all Signature pop-ups" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.HideAllSignaturePopups)), "Hide Signature pop-ups globally" },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.HideAllSignaturePopups)),
                     "Hide all Signature building unlock pop-ups (default OFF):\n" +
-                    "- Includes vanilla, DLC and Region Packs, e.g. Iceflake Arena and UK Region Pack buildings.\n" +
-                    "- **Not affected:** Milestone and Park level-up pop-ups still appear if enabled in game Options.\n" +
-                    "For maximum pop-up blocking when starting a new city, enable <both hide pop-up toggles>."
+                    "- Includes RSB, vanilla, DLC and Region Packs, e.g. Iceflake Arena and UK Region Pack buildings.\n" +
+                    "- Works with or without Unlock all Signature buildings. No need to enable bulk pop-up suppression.\n" +
+                    "- **Not affected:** Milestone and Park level-up pop-ups still appear if enabled in game Options."
                 },
 
                 // Multiple Unique
