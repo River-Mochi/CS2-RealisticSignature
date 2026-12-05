@@ -128,7 +128,7 @@ tags: unlimited signature buildings
 <ChangeLog>
 - Updated for game version 1.7.0.
 - New option to hide all Signature unlock pop-ups, including DLC and Region Packs.
-    - OR only hide pop-ups for the Unlock all Signature buildings [x] toggle and keep all other future pop-ups, like from milestones.
+- OR only hide pop-ups for the Unlock all Signature buildings [x] toggle and keep all other future pop-ups, like from milestones.
 - Improved settings reliability and bonus handling.
 </ChangeLog>
 
