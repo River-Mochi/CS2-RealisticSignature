@@ -127,13 +127,9 @@ tags: unlimited signature buildings
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog>
 - Updated for game version 1.7.0.
-- New: a separate city-wide bonus rule for each zone type (RICO: Residential, Industrial, Commercial, Office), so you can mix and match instead of using one rule for everything.
-- New: Other Unique buildings that are not zoned Signatures, like City Hall and City Banks, have their own rule and Options section.
-- New: Options > Status tab, with details
-- Updated: Park district city-wide bonuses new in 1.7 are not removed when this mod filters Signature bonuses.
-- Fixed: "Allow multiple Unique buildings" ON/OFF works with new 1.7 Unique rules.
-- 1.7 changed how the game decides which buildings get full-strength nearby effects, so the mod now follows the same rule.
-- New: Status panel shows Park district bonuses and a PASS/CHECK result for the city-wide bonus filter.
+- New option to hide all Signature unlock pop-ups, including DLC and Region Packs.
+    - OR only hide pop-ups for the Unlock all Signature buildings [x] toggle and keep all other future pop-ups, like from milestones.
+- Improved settings reliability and bonus handling.
 </ChangeLog>
 
 <!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme"-->

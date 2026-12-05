@@ -359,13 +359,15 @@ namespace UniqueBuildings
         private static float2 Get(float2[] values, int index) =>
             index < values.Length ? values[index] : default;
 
-        private static bool Differs(float2 a, float2 b)
+        internal static bool Differs(float2 a, float2 b)
         {
             if (!math.all(math.isfinite(a)) || !math.all(math.isfinite(b)))
                 return true;
 
-            float tolX = kVerifyTolerance * math.max(1f, math.abs(a.x));
-            float tolY = kVerifyTolerance * math.max(1f, math.abs(a.y));
+            // Preserve the existing verification tolerance; make it symmetric
+            // and use the same comparison in manual reports.
+            float tolX = kVerifyTolerance * math.max(1f, math.max(math.abs(a.x), math.abs(b.x)));
+            float tolY = kVerifyTolerance * math.max(1f, math.max(math.abs(a.y), math.abs(b.y)));
             return math.abs(a.x - b.x) > tolX || math.abs(a.y - b.y) > tolY;
         }
 
@@ -406,8 +408,9 @@ namespace UniqueBuildings
                 float2 x = Get(a, type);
                 float2 y = Get(b, type);
                 r.AppendLine($"      {(CityModifierType)type}: " +
-                    $"{labelA}(abs={x.x:0.####}, rel={x.y * 100f:0.##}%) -> " +
-                    $"{labelB}(abs={y.x:0.####}, rel={y.y * 100f:0.##}%)");
+                    $"{labelA}(abs={x.x:R}, rel={x.y:R}) -> " +
+                    $"{labelB}(abs={y.x:R}, rel={y.y:R}); " +
+                    $"delta(abs={y.x - x.x:R}, rel={y.y - x.y:R})");
             }
 
             if (types.Count > 16)

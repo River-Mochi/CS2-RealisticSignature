@@ -55,8 +55,8 @@ namespace UniqueBuildings
             // Signature Unlocks
             "Desbloquear todos os edifícios emblemáticos", // 25
             "**LIGADO** = libera edifícios emblemáticos sem requisitos de população, zoneamento ou outros requisitos de progresso.\n**DESLIGADO** (padrão) = progressão normal do jogo.\n**Importante:** libera apenas <edifícios emblemáticos>.\nOutros serviços únicos, como a Sede da Polícia ou o Departamento Central de Inteligência, ainda exigem <pontos de desenvolvimento> na árvore de progressão do jogo.", // 26
-            "Ocultar avisos de desbloqueio em massa", // 27
-            "**LIGADO** (recomendado, padrão) = oculta os avisos do desbloqueio em massa feito por este mod.\n**DESLIGADO** = mostra um aviso para cada edifício emblemático recém-desbloqueado por este mod; podem ser dezenas ou centenas. Ao abrir uma cidade, muitos avisos podem aparecer.\nOs avisos normais do jogo continuam aparecendo, inclusive novos edifícios de atualizações, DLC, pacotes regionais e progresso da cidade.", // 28
+            "Ocultar pop-ups de desbloqueio em massa", // 27
+            "**LIGADO** (padrão) = oculta os pop-ups ao desbloquear todos os edifícios emblemáticos com o RSB.\n- Os pop-ups normais do jogo ainda podem aparecer, por exemplo ao começar em um marco mais avançado.\nPara bloquear o máximo de pop-ups ao iniciar uma nova cidade, ative <as duas opções de ocultar pop-ups>.", // 28
 
             // Multiple Unique
             "Permitir várias cópias", // 29
@@ -130,6 +130,8 @@ namespace UniqueBuildings
             "PASS | {0} | {1}", // 85
             "CHECK – veja o log | {0} | {1}", // 86
             "Atratividade e efeitos na vizinhança", // 87
+            "Ocultar todos os pop-ups de emblemáticos", // 88
+            "Oculta todos os pop-ups de desbloqueio de edifícios emblemáticos (desligado por padrão):\n- Inclui o jogo base, DLCs e pacotes regionais, como Iceflake Arena e edifícios do pacote do Reino Unido.\n- **Não afeta:** pop-ups de marcos e de aumento de nível dos parques continuam aparecendo se estiverem ativados nas opções do jogo.\nPara bloquear o máximo de pop-ups ao iniciar uma nova cidade, ative <as duas opções de ocultar pop-ups>.", // 89
         };
 
         public LocalePT_BR(UniqueBldgSettings setting)

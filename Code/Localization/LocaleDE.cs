@@ -55,8 +55,8 @@ namespace UniqueBuildings
             // Signature Unlocks
             "Alle Signaturgebäude freischalten", // 25
             "**EIN** = Signaturgebäude ohne Bevölkerungs-, Zonen- oder andere Fortschrittsanforderungen freischalten.\n**AUS** (Standard) = normaler Spielfortschritt.\n**Wichtig:** Dies entsperrt nur <Signaturgebäude>.\nAndere einzigartige Dienstgebäude wie Polizeipräsidium oder Zentraler Nachrichtendienst benötigen weiterhin <Entwicklungspunkte> im Fortschrittsbaum des Spiels.", // 26
-            "Pop-ups beim Massenfreischalten von Signaturgebäuden ausblenden", // 27
-            "**EIN** (empfohlen, Standard) = Pop-ups beim massenhaften Freischalten durch diesen Mod ausblenden.\n**AUS** = für jedes durch diesen Mod neu freigeschaltete Signaturgebäude ein Pop-up zeigen. Es können Dutzende oder Hunderte erscheinen. Beim Öffnen einer Stadt können viele Pop-ups erscheinen.\nNormale Spielmeldungen bleiben sichtbar, auch für neue Gebäude aus Spielupdates, DLC, Region-Paketen oder dem Stadtfortschritt.", // 28
+            "Pop-ups bei Massenfreischaltung ausblenden", // 27
+            "**EIN** (Standard) = Pop-ups durch RSBs Funktion zum Freischalten aller Signaturgebäude ausblenden.\n- Normale Freischaltmeldungen des Spiels können weiterhin erscheinen, z. B. beim Start mit einem höheren Meilenstein.\nFür möglichst wenige Pop-ups beim Start einer neuen Stadt <beide Pop-up-Optionen> aktivieren.", // 28
 
             // Multiple Unique
             "Mehrere Exemplare erlauben", // 29
@@ -130,6 +130,8 @@ namespace UniqueBuildings
             "PASS | {0} | {1}", // 85
             "CHECK – siehe Log | {0} | {1}", // 86
             "Attraktivität & Nahbereichseffekte", // 87
+            "Alle Signatur-Pop-ups ausblenden", // 88
+            "Alle Pop-ups zum Freischalten von Signaturgebäuden ausblenden (Standard AUS):\n- Gilt auch für das Grundspiel, DLCs und Region-Pakete, z. B. Iceflake Arena und Gebäude aus dem UK-Paket.\n- **Unverändert:** Meilenstein- und Parkstufenmeldungen erscheinen weiterhin, sofern in den Spieloptionen aktiviert.\nFür möglichst wenige Pop-ups beim Start einer neuen Stadt <beide Pop-up-Optionen> aktivieren.", // 89
         };
 
         public LocaleDE(UniqueBldgSettings setting)

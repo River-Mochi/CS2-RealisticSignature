@@ -31,7 +31,7 @@ LOCALES = ROOT / "Code" / "Localization"
 ENTRY = re.compile(r'^\s*("(?:\\.|[^"\\])*"),\s*//\s*(\d+)\s*$')
 INDEX = re.compile(r'^t\[(\d+)\]$')
 HIGHLIGHT = re.compile(r'<([^<>\n]+)>')
-NUM_ENTRIES = 88
+NUM_ENTRIES = 90
 
 # Index 16 held the removed "Follow city-wide setting" option. It stays
 # reserved in every language file so later indexes never shift.
