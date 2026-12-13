@@ -80,6 +80,7 @@ namespace UniqueBuildings
         private EntityQuery m_LeisureProviderQuery;
         private EntityQuery m_EconomyParameterQuery;
         private EntityQuery m_LeisureConfigQuery;
+        private EntityQuery m_LeisurePathfindQuery;
 
         protected override void OnCreate()
         {
@@ -109,6 +110,11 @@ namespace UniqueBuildings
             m_LeisureConfigQuery =
                 GetEntityQuery(ComponentType.ReadOnly<LeisureConfigData>());
 
+            // Shipped crowding curve, so the report quotes the real numbers
+            // instead of the field initializers in the prefab class.
+            m_LeisurePathfindQuery =
+                GetEntityQuery(ComponentType.ReadOnly<LeisurePathfindParametersData>());
+
             // On-demand only; the Debug button drives it.
             Enabled = false;
         }
@@ -123,6 +129,13 @@ namespace UniqueBuildings
         /// economy singleton is missing, which means no capacity can be
         /// resolved at all rather than that the city is empty.
         /// </summary>
+        // The crowding curve is a city-wide singleton. RSB never writes it:
+        // m_CapacityPenalty is on NCF's do-not-touch list.
+        internal bool TryGetCrowdingCurve(out LeisurePathfindParametersData curve)
+        {
+            return m_LeisurePathfindQuery.TryGetSingleton(out curve);
+        }
+
         internal bool TryBuildReadings(
             List<VisitorCapacityReading> readings,
             out float mixedRentPercentage,
