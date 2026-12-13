@@ -219,6 +219,10 @@ namespace UniqueBuildings
             updateSystem.UpdateAt<SignatureScanSystem>(
                 SystemUpdatePhase.PrefabUpdate);
 
+            // Read-only survey, driven by the Debug button only.
+            updateSystem.UpdateAt<SignatureVisitorCapacitySystem>(
+                SystemUpdatePhase.PrefabUpdate);
+
             // Experimental non-Harmony alternative; ToolSystem reads
             // its selected tool's infoview after this phase completes.
             updateSystem.UpdateAfter<

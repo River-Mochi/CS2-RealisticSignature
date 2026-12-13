@@ -310,6 +310,13 @@ namespace UniqueBuildings
                     "Writes results to the mod log.\n" +
                     "Load a city first." },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.RunVisitorCapacityReportButton)), "Visitor capacity report to log" },
+                { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.RunVisitorCapacityReportButton)),
+                    "For Debugging:\n" +
+                    "Measures how many leisure visitor slots Signature buildings hold, and which of them have a visitor capacity the mod could change.\n" +
+                    "Reads only; changes no settings, prefabs or capacities.\n" +
+                    "Load a city first." },
+
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.OpenLogButton)), "Open Log" },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.OpenLogButton)),
                     "Opens this mod's log file. If unavailable, opens the Logs folder."

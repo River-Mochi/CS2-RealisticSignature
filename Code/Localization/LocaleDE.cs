@@ -132,6 +132,10 @@ namespace UniqueBuildings
             "Attraktivität & Nahbereichseffekte", // 87
             "Signatur-Pop-ups global ausblenden", // 88
             "Alle Pop-ups zum Freischalten von Signaturgebäuden ausblenden (Standard AUS):\n- Gilt für RSB, das Grundspiel, DLCs und Region-Pakete, z. B. Iceflake Arena und Gebäude aus dem UK-Paket.\n- Gilt auch ohne RSBs Freischaltfunktion. Die Massenfreischalt-Option ist nicht nötig.\n- **Unverändert:** Meilenstein- und Parkstufenmeldungen erscheinen weiterhin, sofern in den Spieloptionen aktiviert.", // 89
+
+            // Visitor capacity report (untranslated)
+            "Visitor capacity report to log", // 90
+            "For Debugging:\nMeasures how many leisure visitor slots Signature buildings hold, and which of them have a visitor capacity the mod could change.\nReads only; changes no settings, prefabs or capacities.\nLoad a city first.", // 91
         };
 
         public LocaleDE(UniqueBldgSettings setting)

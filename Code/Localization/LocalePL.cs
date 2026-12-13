@@ -132,6 +132,10 @@ namespace UniqueBuildings
             "Atrakcyjność i efekty w pobliżu", // 87
             "Globalnie ukryj okna budynków charakterystycznych", // 88
             "Ukrywa wszystkie okna odblokowania budynków charakterystycznych (domyślnie WYŁ.):\n- Obejmuje RSB, grę podstawową, DLC i pakiety regionalne, np. Iceflake Arena i budynki z pakietu brytyjskiego.\n- Działa także bez odblokowania przez RSB. Nie trzeba włączać ukrywania okien masowego odblokowania.\n- **Bez zmian:** powiadomienia o kamieniach milowych i poziomach parków nadal się pojawiają, jeśli są włączone w opcjach gry.", // 89
+
+            // Visitor capacity report (untranslated)
+            "Visitor capacity report to log", // 90
+            "For Debugging:\nMeasures how many leisure visitor slots Signature buildings hold, and which of them have a visitor capacity the mod could change.\nReads only; changes no settings, prefabs or capacities.\nLoad a city first.", // 91
         };
 
         public LocalePL(UniqueBldgSettings setting)

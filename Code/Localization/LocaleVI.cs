@@ -132,6 +132,10 @@ namespace UniqueBuildings
             "Sức hút và hiệu ứng lân cận", // 87
             "Ẩn toàn bộ thông báo công trình đặc trưng", // 88
             "Ẩn mọi thông báo mở khóa công trình đặc trưng (mặc định TẮT):\n- Bao gồm RSB, game gốc, DLC và gói khu vực, ví dụ Iceflake Arena và các công trình trong gói Vương quốc Anh.\n- Hoạt động ngay cả khi không dùng tính năng mở khóa của RSB. Không cần bật tùy chọn ẩn thông báo mở khóa hàng loạt.\n- **Không ảnh hưởng:** thông báo mốc phát triển và lên cấp công viên vẫn hiện nếu được bật trong tùy chọn trò chơi.", // 89
+
+            // Visitor capacity report (untranslated)
+            "Visitor capacity report to log", // 90
+            "For Debugging:\nMeasures how many leisure visitor slots Signature buildings hold, and which of them have a visitor capacity the mod could change.\nReads only; changes no settings, prefabs or capacities.\nLoad a city first.", // 91
         };
 
         public LocaleVI(UniqueBldgSettings setting)

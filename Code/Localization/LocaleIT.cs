@@ -132,6 +132,10 @@ namespace UniqueBuildings
             "Attrattività ed effetti locali", // 87
             "Nascondi popup distintivi globalmente", // 88
             "Nasconde tutti i popup di sblocco degli edifici distintivi (OFF predefinito):\n- Include RSB, gioco base, DLC e pacchetti regionali, ad esempio Iceflake Arena e gli edifici del pacchetto Regno Unito.\n- Funziona anche senza lo sblocco di RSB. Non serve attivare l'opzione per i popup di massa.\n- **Non modifica:** i popup delle pietre miliari e dei livelli dei parchi restano visibili se attivati nelle opzioni del gioco.", // 89
+
+            // Visitor capacity report (untranslated)
+            "Visitor capacity report to log", // 90
+            "For Debugging:\nMeasures how many leisure visitor slots Signature buildings hold, and which of them have a visitor capacity the mod could change.\nReads only; changes no settings, prefabs or capacities.\nLoad a city first.", // 91
         };
 
         public LocaleIT(UniqueBldgSettings setting)

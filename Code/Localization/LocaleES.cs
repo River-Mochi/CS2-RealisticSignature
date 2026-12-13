@@ -132,6 +132,10 @@ namespace UniqueBuildings
             "Atractivo y efectos de proximidad", // 87
             "Ocultar avisos de emblemáticos globalmente", // 88
             "Oculta todos los avisos de desbloqueo de edificios emblemáticos (desactivado por defecto):\n- Incluye RSB, el juego base, DLC y paquetes regionales, como Iceflake Arena y edificios del paquete del Reino Unido.\n- Funciona incluso sin el desbloqueo de RSB. No hace falta activar la opción de ocultar avisos masivos.\n- **No afecta:** los avisos de hitos y de subida de nivel de parques siguen apareciendo si están activados en las opciones del juego.", // 89
+
+            // Visitor capacity report (untranslated)
+            "Visitor capacity report to log", // 90
+            "For Debugging:\nMeasures how many leisure visitor slots Signature buildings hold, and which of them have a visitor capacity the mod could change.\nReads only; changes no settings, prefabs or capacities.\nLoad a city first.", // 91
         };
 
         public LocaleES(UniqueBldgSettings setting)

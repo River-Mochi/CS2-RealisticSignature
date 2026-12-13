@@ -132,6 +132,10 @@ namespace UniqueBuildings
             "매력도 및 주변 효과", // 87
             "시그니처 팝업 전체 숨기기", // 88
             "시그니처 건물의 모든 해금 팝업을 숨깁니다 (기본값 꺼짐).\n- RSB, 기본 게임, DLC 및 지역 팩 포함. 예: Iceflake Arena, 영국 지역 팩 건물.\n- RSB의 해금 기능을 사용하지 않아도 작동합니다. 일괄 해금 팝업 숨기기를 켤 필요가 없습니다.\n- **영향 없음:** 마일스톤과 공원 레벨 상승 팝업은 게임 옵션에서 켜져 있으면 계속 나타납니다.", // 89
+
+            // Visitor capacity report (untranslated)
+            "Visitor capacity report to log", // 90
+            "For Debugging:\nMeasures how many leisure visitor slots Signature buildings hold, and which of them have a visitor capacity the mod could change.\nReads only; changes no settings, prefabs or capacities.\nLoad a city first.", // 91
         };
 
         public LocaleKO(UniqueBldgSettings setting)

@@ -132,6 +132,10 @@ namespace UniqueBuildings
             "ความน่าดึงดูดและผลกระทบใกล้เคียง", // 87
             "ซ่อนป๊อปอัปอาคารเอกลักษณ์ทั้งหมด", // 88
             "ซ่อนป๊อปอัปการปลดล็อกอาคารเอกลักษณ์ทั้งหมด (ค่าเริ่มต้นปิด):\n- รวม RSB เกมหลัก DLC และแพ็กภูมิภาค เช่น Iceflake Arena และอาคารจากแพ็กสหราชอาณาจักร\n- ใช้ได้แม้ไม่เปิดการปลดล็อกของ RSB ไม่จำเป็นต้องเปิดตัวเลือกซ่อนป๊อปอัปเมื่อปลดล็อกพร้อมกัน\n- **ไม่มีผลต่อ:** ป๊อปอัปไมล์สโตนและการเลื่อนระดับสวนสาธารณะยังแสดงตามปกติ หากเปิดไว้ในตัวเลือกเกม", // 89
+
+            // Visitor capacity report (untranslated)
+            "Visitor capacity report to log", // 90
+            "For Debugging:\nMeasures how many leisure visitor slots Signature buildings hold, and which of them have a visitor capacity the mod could change.\nReads only; changes no settings, prefabs or capacities.\nLoad a city first.", // 91
         };
 
         public LocaleTH(UniqueBldgSettings setting)

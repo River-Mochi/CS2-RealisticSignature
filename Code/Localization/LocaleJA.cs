@@ -132,6 +132,10 @@ namespace UniqueBuildings
             "魅力度と周辺効果", // 87
             "シグネチャー建築物のポップアップを全体で非表示", // 88
             "シグネチャー建築物の解放通知をすべて非表示にします（デフォルトはオフ）。\n- RSB、ゲーム本体、DLC、地域パックが対象です。例：Iceflake Arena、英国地域パックの建物。\n- RSBの一括解放がオフでも有効です。一括解放ポップアップの非表示設定をオンにする必要はありません。\n- **影響なし：** マイルストーンと公園のレベルアップ通知は、ゲーム設定で有効なら引き続き表示されます。", // 89
+
+            // Visitor capacity report (untranslated)
+            "Visitor capacity report to log", // 90
+            "For Debugging:\nMeasures how many leisure visitor slots Signature buildings hold, and which of them have a visitor capacity the mod could change.\nReads only; changes no settings, prefabs or capacities.\nLoad a city first.", // 91
         };
 
         public LocaleJA(UniqueBldgSettings setting)

@@ -426,6 +426,26 @@ namespace UniqueBuildings
         [SettingsUIButtonGroup(DebugGroup)]
         [SettingsUIButton]
         [SettingsUISection(AboutTab, DebugGroup)]
+        public bool RunVisitorCapacityReportButton
+        {
+            set
+            {
+                if (!value)
+                    return;
+
+                if (!IsCityLoaded())
+                {
+                    LogUtils.Warn($"{Mod.ModTag} Load a city before running the visitor capacity report.");
+                    return;
+                }
+
+                RunReportSafely("visitor capacity", () => GetVisitorCapacitySystem()?.RunCapacityReport());
+            }
+        }
+
+        [SettingsUIButtonGroup(DebugGroup)]
+        [SettingsUIButton]
+        [SettingsUISection(AboutTab, DebugGroup)]
         public bool OpenLogButton
         {
             set
@@ -736,6 +756,16 @@ namespace UniqueBuildings
                 return null;
 
             return world.GetOrCreateSystemManaged<UniquePlacementSystem>();
+        }
+
+        private static SignatureVisitorCapacitySystem? GetVisitorCapacitySystem()
+        {
+            World? world = World.DefaultGameObjectInjectionWorld;
+
+            if (world == null || !world.IsCreated)
+                return null;
+
+            return world.GetOrCreateSystemManaged<SignatureVisitorCapacitySystem>();
         }
 
         private static SignatureScanSystem? GetScanSystem()

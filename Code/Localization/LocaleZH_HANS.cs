@@ -132,6 +132,10 @@ namespace UniqueBuildings
             "吸引力与周边效果", // 87
             "全局隐藏标志性建筑弹窗", // 88
             "隐藏所有标志性建筑解锁弹窗（默认关闭）：\n- 包括 RSB、原版、DLC 和地区建筑包，例如 Iceflake Arena 及英国地区建筑包中的建筑。\n- 无论是否开启 RSB 的解锁功能均有效，无需再开启批量解锁弹窗隐藏选项。\n- **不受影响：** 里程碑和公园升级弹窗仍会显示（需在游戏选项中开启）。", // 89
+
+            // Visitor capacity report (untranslated)
+            "Visitor capacity report to log", // 90
+            "For Debugging:\nMeasures how many leisure visitor slots Signature buildings hold, and which of them have a visitor capacity the mod could change.\nReads only; changes no settings, prefabs or capacities.\nLoad a city first.", // 91
         };
 
         public LocaleZH_HANS(UniqueBldgSettings setting)

@@ -126,6 +126,8 @@ namespace UniqueBuildings
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.RunStatusReportButton)), t[59] },
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.RunCompareBonusModesButton)), t[60] },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.RunCompareBonusModesButton)), t[61] },
+                { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.RunVisitorCapacityReportButton)), t[90] },
+                { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.RunVisitorCapacityReportButton)), t[91] },
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.OpenLogButton)), t[62] },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.OpenLogButton)), t[63] },
             };

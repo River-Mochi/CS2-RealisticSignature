@@ -132,6 +132,10 @@ namespace UniqueBuildings
             "Çekicilik ve yakın çevre etkileri", // 87
             "İmza binası bildirimlerini genel olarak gizle", // 88
             "İmza binalarının kilidi açıldığında çıkan tüm bildirimleri gizler (varsayılan KAPALI):\n- RSB, ana oyun, DLC ve bölge paketleri dahildir; örn. Iceflake Arena ve Birleşik Krallık paketi binaları.\n- RSB kilit açma özelliği kapalıyken de çalışır. Toplu açma bildirimlerini gizlemeyi açmanız gerekmez.\n- **Etkilenmez:** Kilometre taşı ve park seviye atlama bildirimleri, oyun seçeneklerinde açıksa görünmeye devam eder.", // 89
+
+            // Visitor capacity report (untranslated)
+            "Visitor capacity report to log", // 90
+            "For Debugging:\nMeasures how many leisure visitor slots Signature buildings hold, and which of them have a visitor capacity the mod could change.\nReads only; changes no settings, prefabs or capacities.\nLoad a city first.", // 91
         };
 
         public LocaleTR(UniqueBldgSettings setting)
