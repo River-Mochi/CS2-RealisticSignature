@@ -187,11 +187,17 @@ namespace UniqueBuildings
                 out LeisurePathfindParametersData curve);
 
             // Upper edge of each bucket, as a share of capacity.
-            float[] edges = { 0f, 0.25f, 0.50f, 0.75f, 0.99f, float.MaxValue };
+            // Past 100% matters: the hard cap rejects only at
+            // m_CapacityHardCapMultiplier (shipped 2.0), so venues between one
+            // and two capacities are still candidates, just heavily penalised.
+            float[] edges =
+            {
+                0f, 0.25f, 0.50f, 0.75f, 0.99f, 1.49f, 1.99f, float.MaxValue,
+            };
             string[] names =
             {
-                "empty    0%", "  1 - 25%", " 26 - 50%",
-                " 51 - 75%", " 76 - 99%", "100%+     ",
+                "empty    0%", "  1 -  25%", " 26 -  50%", " 51 -  75%",
+                " 76 -  99%", "100 - 149%", "150 - 199%", "200%+ (cut)",
             };
 
             int groups = 3;  // 0 Signature, 1 ordinary standalone, 2 mixed-use
