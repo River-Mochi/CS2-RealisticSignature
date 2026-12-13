@@ -90,9 +90,22 @@ namespace UniqueBuildings
             int standaloneSignatureVisitors = 0;
             int standaloneOrdinaryVisitors = 0;
 
+            // One lot can host two providers with different leisure types: a
+            // renter company on PATH1 and the building's own visit location on
+            // PATH2. LocationVisitor sits on the location, so both providers
+            // read the same visitors. Seats are per provider and do add up,
+            // but visitors must be counted once per location or the total is
+            // inflated by every shared lot.
+            HashSet<Entity> countedVisitLocations = new HashSet<Entity>();
+            int sharedLocations = 0;
+
             foreach (VisitorCapacityReading reading in readings)
             {
                 cityCapacity += reading.Capacity;
+
+                bool firstForLocation = countedVisitLocations.Add(reading.VisitLocation);
+                if (!firstForLocation)
+                    sharedLocations++;
 
                 if (reading.IsMixed)
                     mixedCount++;
@@ -113,7 +126,7 @@ namespace UniqueBuildings
                         signatureOwnCapacity += reading.Capacity;
                     }
 
-                    if (!reading.IsMixed)
+                    if (!reading.IsMixed && firstForLocation)
                         standaloneSignatureVisitors += reading.Visitors;
                 }
                 else
@@ -121,7 +134,7 @@ namespace UniqueBuildings
                     ordinaryCount++;
                     ordinaryCapacity += reading.Capacity;
 
-                    if (!reading.IsMixed)
+                    if (!reading.IsMixed && firstForLocation)
                         standaloneOrdinaryVisitors += reading.Visitors;
                 }
             }
@@ -138,7 +151,8 @@ namespace UniqueBuildings
                 $"VISITORS PRESENT (standalone buildings only): " +
                 $"Signature {standaloneSignatureVisitors} | " +
                 $"ordinary {standaloneOrdinaryVisitors} | " +
-                $"mixed-use providers excluded: {mixedCount}");
+                $"mixed-use providers excluded: {mixedCount} | " +
+                $"providers sharing a lot, counted once: {sharedLocations}");
 
             report.AppendLine();
             report.AppendLine("PATH SPLIT - Signature leisure providers");
@@ -235,8 +249,12 @@ namespace UniqueBuildings
                 "BuildingPropertyData.m_SpaceMultiplier, which also sets staff, " +
                 "rent, hotel rooms and parking. Not a capacity knob.");
             report.AppendLine(
-                $"NOTE PATH2: {crowdedCapable} venue(s) carry VisitorNotifications, " +
-                "so cutting their capacity can raise a Crowded problem icon.");
+                crowdedCapable > 0
+                    ? $"NOTE PATH2: {crowdedCapable} venue(s) carry " +
+                      "VisitorNotifications, so cutting their capacity can raise " +
+                      "a Crowded problem icon."
+                    : "NOTE PATH2: no venue carries VisitorNotifications, so a " +
+                      "capacity change cannot raise a Crowded problem icon.");
 
             if (zeroCapacity > 0)
             {
