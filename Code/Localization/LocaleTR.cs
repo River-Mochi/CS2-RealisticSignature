@@ -7,7 +7,7 @@
 // ================= </copyright> ======================
 
 // File: Localization/LocaleTR.cs
-// All 64 translation entries follow LocaleEN.cs order via LocaleTranslatedSource.
+// Numbered translation entries map to LocaleEN.cs via LocaleTranslatedSource.
 
 namespace UniqueBuildings
 {
@@ -31,15 +31,15 @@ namespace UniqueBuildings
             "Hata ayıklama / Günlük", // 8
 
             // Signature Bonuses
-            "Benzersiz binaların şehir geneli bonusları", // 9
-            "• <Yalnızca ilk kopya> **(varsayılan)** = benzersiz veya imza bina türü başına bir şehir geneli bonus kaynağı.\n• <Şehir geneli bonusları yok> = bu binaların genel şehir bonuslarını kapatır. Çekicilik ayrıdır.\n• <Vanilla birikimi> = yerleştirilen her kopya sayılır.\nNot: Bina bilgi panelindeki <yeşil bonus yazıları> bonus kapatılsa da görünür. Bunlar bina açıklamasının bir parçasıdır.\nSayılar için **Durum**, gerçek şehir değiştiricileri için **Hakkında > Durum raporunu günlüğe yaz** bölümüne bakın.", // 10
+            "Şehir geneli bonusları", // 9
+            "• <Yalnızca ilk kopya> **(varsayılan)** = benzersiz veya imza bina türü başına bir şehir geneli bonus kaynağı.\n• <Şehir geneli bonusları yok> = bu binaların genel şehir bonuslarını kapatır. Çekicilik ayrıdır.\n• <Vanilla birikimi> = yerleştirilen her kopya sayılır.\nNot: <yeşil bonus metni> bonus kapalıyken de görünür; bina açıklamasının parçasıdır.\nSayılar için **Durum**, gerçek şehir değiştiricileri için **Hakkında > Durum raporunu günlüğe yaz** bölümüne bakın.", // 10
             "Yalnızca ilk kopya", // 11
             "Şehir geneli bonusları yok", // 12
             "Vanilla birikimi", // 13
 
             // Independent city-wide Attractiveness
             "Şehir geneli çekicilik", // 14
-            "Bölgesi ne olursa olsun **tüm** benzersiz ve imza binaların şehir geneli çekiciliği için tek kural.\n• <Yalnızca ilk kopya> **(varsayılan)** = uygun tür başına bir şehir geneli çekicilik bonusu.\n• <Vanilla birikimi> = her kopya şehir geneli çekicilik bonusunu ekler.\n• <Çekicilik bonusu yok> = uygun benzersiz ve imza binaların şehir geneli çekiciliği yok sayılır.\n**Çekicilik turist çeker.** Her binanın kendi çekiciliği değişmez.\nNot: Bina bilgi panelindeki <yeşil bonus yazıları> bonus kapatılsa da görünür. Bunlar bina açıklamasının bir parçasıdır.", // 15
+            "Bölgesi ne olursa olsun **tüm** benzersiz ve imza binaların şehir geneli çekiciliği için tek kural.\n• <Yalnızca ilk kopya> **(varsayılan)** = uygun tür başına bir şehir geneli çekicilik bonusu.\n• <Vanilla birikimi> = her kopya şehir geneli çekicilik bonusunu ekler.\n• <Çekicilik bonusu yok> = uygun benzersiz ve imza binaların şehir geneli çekiciliği yok sayılır.\n**Çekicilik turist çeker.** Her binanın kendi çekiciliği değişmez.\nNot: <yeşil bonus metni> bonus kapalıyken de görünür; bina açıklamasının parçasıdır.", // 15
             "Şehir geneli ayarını izle", // 16
             "Yalnızca ilk kopya", // 17
             "Vanilla birikimi", // 18
@@ -65,21 +65,18 @@ namespace UniqueBuildings
             "**AÇIK (varsayılan)** = <net bina görünümü>: benzersiz veya imza bina yerleştirirken otomatik karartmayı, renkli haritayı ve bilgi görünümünü engeller.\n**KAPALI** = normal otomatik gösterim.\nBilgi panelini istediğiniz zaman elle açabilirsiniz. <Toggle Overlays> önceliklidir.", // 32
 
             // Status
-            "Benzersiz nesne yerleştirme kuralı", // 33
+            "Benzersiz bina yerleştirme kuralı", // 33
             "**Birden fazla kopyaya izin veriliyor** = Şehir başına tek bina sınırı kapalı.\n**Her türden bir tane** = Normal sınır geçerli.\n<Anarchy> bağımsız olarak birden fazla kopyaya izin verebilir.\n**Sınırsız kopyaya hâlâ izin veriliyor** = Sınır hâlâ kapalı. Başka bir mod etkiliyor olabilir, ancak neden doğrulanmadı.\nYerleştirme kuralı hangi şehir bonuslarının etkin olduğunu göstermez.", // 34
             "İmza binalar", // 35
             "**Yerleştirilen** = tüm imza binaları.\n**Türler** = farklı bina türleri.\n<Ek kopyalar> = her türün ilki dışındakiler.\nŞehir bonusu olmayan binalar da dahil.", // 36
             "İmza binalarının şehir geneli bonusları", // 37
-            "**Etkin / Toplam** = grup kurallarına göre sayılan imza bina bonus kaynakları / şehirde bulunanlar.\n<Engelli> = grup kurallarıyla dışlanan kaynaklar, tüm ek binalar değil.\n**Çekicilik bağımsızdır:** kuralı izin verirse engellenen kaynak da çekicilik sağlayabilir.\nYakın çevre etkileri ve binanın kendi çekiciliği ayrıdır.", // 38
-
+            "**Etkin / Toplam** = grup kurallarına göre sayılan imza bina bonus kaynakları / şehirde bulunanlar.\n<engelli> = grup kurallarıyla dışlanan kaynaklar, tüm ek binalar değil.\n**Çekicilik bağımsızdır:** kuralı izin verirse engellenen kaynak da çekicilik sağlayabilir.\nYakın çevre etkileri ve binanın kendi çekiciliği ayrıdır.", // 38
             // Other Unique city-wide bonuses
             "Diğer benzersiz binaların şehir geneli bonusları", // 39
-            "Belediye binası gibi imza olmayan benzersiz binaların şehir geneli bonusları.\n**Etkin / Toplam** = grup kuralına göre sayılan kaynaklar / bulunanlar.\n<Engelli> = kuralla dışlanan kaynaklar. Normal, benzersiz olmayan hizmetler sayılmaz.", // 40
-
+            "Belediye binası gibi imza olmayan benzersiz binaların şehir geneli bonusları.\n**Etkin / Toplam** = grup kuralına göre sayılan kaynaklar / bulunanlar.\n<engelli> = kuralla dışlanan kaynaklar. Normal, benzersiz olmayan hizmetler sayılmaz.", // 40
             // Redundant mods
             "Gereksiz modlar algılandı", // 41
-            "**Yok** = aynı çoklu yerleştirme işlevine sahip bilinen bir mod algılanmadı.\n<Anarchy> uyumludur ve burada listelenmez.\nAynı işlevi yapan diğer modları birlikte kullanmayın.", // 42
-
+            "**Yok** = aynı çoklu yerleştirme işlevine sahip bilinen bir mod algılanmadı.\n<Anarchy> uyumludur ve burada listelenmez.\nYerleştirme işlevleri çakışmasın diye diğer sınırsız benzersiz bina modlarını kaldırın.", // 42
             // Localized Status values (not translated in log reports)
             "Şehir yüklenmedi", // 43
             "Yükleniyor…", // 44
@@ -101,7 +98,7 @@ namespace UniqueBuildings
             "Durum raporunu günlüğe yaz", // 58
             "Mevcut İmza bina sayılarını, şehir genelindeki bonusları ve yakın çevre etkilerini günlüğe yazar.\nAyarları veya etkileri değiştirmez.\nÖnce bir şehir yükleyin.", // 59
             "Bonus modlarını günlüğe karşılaştır", // 60
-            "Oyun Seçenekler menüsünde duraklatılmışken tüm şehir geneli bonus ve yakın çevre etkisi modlarını geçici olarak dener.\nArdından seçtiğiniz modları yeniden uygular.\nSonuçlar mod günlüğüne yazılır.\nÖnce bir şehir yükleyin.", // 61
+            "Hata ayıklama için:\nOyun Seçenekler menüsünde duraklatılmışken tüm şehir geneli bonus ve yakın çevre etkisi modlarını geçici olarak dener.\nArdından seçtiğiniz modları yeniden uygular.\nSonuçlar mod günlüğüne yazılır.\nÖnce bir şehir yükleyin.", // 61
             "Günlüğü aç", // 62
             "Mod günlüğünü veya yoksa günlükler klasörünü açar.", // 63
 
@@ -109,13 +106,13 @@ namespace UniqueBuildings
             "Durum", // 64
             "Diğer benzersiz binalar", // 65
             "Konut şehir geneli", // 66
-            "**Konut** imza binalarının şehir geneli bonusları. Kuralı binanın bölgesi belirler.\n• <Yalnızca ilk kopya> **(varsayılan)** = imza bina türü başına bir şehir geneli bonus.\n• <Şehir geneli bonusları yok> = Konut imza binalarından bonus yok.\n• <Vanilla birikimi> = yerleştirilen her kopya bonusunu ekler.\nNot: Bina bilgi panelindeki <yeşil bonus yazıları> bonus kapatılsa da görünür. Bunlar bina açıklamasının bir parçasıdır.", // 67
+            "**Konut** imza binalarının şehir geneli bonusları. Kuralı binanın bölgesi belirler.\n• <Yalnızca ilk kopya> **(varsayılan)** = imza bina türü başına bir şehir geneli bonus.\n• <Şehir geneli bonusları yok> = Konut imza binalarından bonus yok.\n• <Vanilla birikimi> = yerleştirilen her kopya bonusunu ekler.\nNot: <yeşil bonus metni> bonus kapalıyken de görünür; bina açıklamasının parçasıdır.", // 67
             "Ticaret şehir geneli", // 68
-            "**Ticaret** imza binalarının şehir geneli bonusları. Kuralı binanın bölgesi belirler.\n• <Yalnızca ilk kopya> **(varsayılan)** = imza bina türü başına bir şehir geneli bonus.\n• <Şehir geneli bonusları yok> = Ticaret imza binalarından bonus yok.\n• <Vanilla birikimi> = yerleştirilen her kopya bonusunu ekler.\nNot: Bina bilgi panelindeki <yeşil bonus yazıları> bonus kapatılsa da görünür. Bunlar bina açıklamasının bir parçasıdır.", // 69
+            "**Ticaret** imza binalarının şehir geneli bonusları. Kuralı binanın bölgesi belirler.\n• <Yalnızca ilk kopya> **(varsayılan)** = imza bina türü başına bir şehir geneli bonus.\n• <Şehir geneli bonusları yok> = Ticaret imza binalarından bonus yok.\n• <Vanilla birikimi> = yerleştirilen her kopya bonusunu ekler.\nNot: <yeşil bonus metni> bonus kapalıyken de görünür; bina açıklamasının parçasıdır.", // 69
             "Sanayi şehir geneli", // 70
-            "**Sanayi** imza binalarının şehir geneli bonusları. Ofis imza binalarının aşağıda ayrı kuralı vardır.\n• <Yalnızca ilk kopya> **(varsayılan)** = imza bina türü başına bir şehir geneli bonus.\n• <Şehir geneli bonusları yok> = Sanayi imza binalarından bonus yok.\n• <Vanilla birikimi> = yerleştirilen her kopya bonusunu ekler.\nNot: Bina bilgi panelindeki <yeşil bonus yazıları> bonus kapatılsa da görünür. Bunlar bina açıklamasının bir parçasıdır.", // 71
+            "**Sanayi** imza binalarının şehir geneli bonusları. Ofis imza binalarının aşağıda ayrı kuralı vardır.\n• <Yalnızca ilk kopya> **(varsayılan)** = imza bina türü başına bir şehir geneli bonus.\n• <Şehir geneli bonusları yok> = Sanayi imza binalarından bonus yok.\n• <Vanilla birikimi> = yerleştirilen her kopya bonusunu ekler.\nNot: <yeşil bonus metni> bonus kapalıyken de görünür; bina açıklamasının parçasıdır.", // 71
             "Ofis şehir geneli", // 72
-            "**Ofis** imza binalarının şehir geneli bonusları. Kuralı binanın bölgesi belirler.\n• <Yalnızca ilk kopya> **(varsayılan)** = imza bina türü başına bir şehir geneli bonus.\n• <Şehir geneli bonusları yok> = Ofis imza binalarından bonus yok.\n• <Vanilla birikimi> = yerleştirilen her kopya bonusunu ekler.\nNot: Bina bilgi panelindeki <yeşil bonus yazıları> bonus kapatılsa da görünür. Bunlar bina açıklamasının bir parçasıdır.", // 73
+            "**Ofis** imza binalarının şehir geneli bonusları. Kuralı binanın bölgesi belirler.\n• <Yalnızca ilk kopya> **(varsayılan)** = imza bina türü başına bir şehir geneli bonus.\n• <Şehir geneli bonusları yok> = Ofis imza binalarından bonus yok.\n• <Vanilla birikimi> = yerleştirilen her kopya bonusunu ekler.\nNot: <yeşil bonus metni> bonus kapalıyken de görünür; bina açıklamasının parçasıdır.", // 73
             "Diğer benzersiz şehir geneli", // 74
             "Bölgelere ait imza binası **olmayan** benzersiz binaların şehir geneli bonusları.\nBelediye binaları, şehir bankaları ve benzersiz yönetim binaları gibi.\n• <Yalnızca ilk kopya> **(varsayılan)** = bina türü başına bir şehir geneli bonus.\n• <Şehir geneli bonusları yok> = bu binalardan bonus yok.\n• <Vanilla birikimi> = her kopya bonusunu ekler. Ek kopyalar için <Birden fazla kopyaya izin ver> gerekir.\nBenzersiz olmayan normal hizmetler asla değiştirilmez.", // 75
             "Şehrin çekiciliği", // 76
@@ -130,12 +127,14 @@ namespace UniqueBuildings
             "PASS | {0} | {1}", // 85
             "CHECK – günlüğe bakın | {0} | {1}", // 86
             "Çekicilik ve yakın çevre etkileri", // 87
-            "İmza binası bildirimlerini genel olarak gizle", // 88
+            "Tüm imza bina bildirimlerini gizle", // 88
             "İmza binalarının kilidi açıldığında çıkan tüm bildirimleri gizler (varsayılan KAPALI):\n- RSB, ana oyun, DLC ve bölge paketleri dahildir; örn. Iceflake Arena ve Birleşik Krallık paketi binaları.\n- RSB kilit açma özelliği kapalıyken de çalışır. Toplu açma bildirimlerini gizlemeyi açmanız gerekmez.\n- **Etkilenmez:** Kilometre taşı ve park seviye atlama bildirimleri, oyun seçeneklerinde açıksa görünmeye devam eder.", // 89
 
-            // Visitor capacity report (untranslated)
-            "Visitor capacity report to log", // 90
-            "For Debugging:\nMeasures how many leisure visitor slots Signature buildings hold, and which of them have a visitor capacity the mod could change.\nReads only; changes no settings, prefabs or capacities.\nLoad a city first.", // 91
+            // Visitor capacity diagnostics
+            "Ziyaretçi kapasitesini günlüğe yaz", // 90
+            "Hata ayıklama için:\nİmza binalarının eğlence tesislerindeki ziyaretçi kapasitesini ve modun değiştirebileceği kapasiteleri ölçer.\nYalnızca okur, değişiklik yapmaz. Önce şehir yükleyin.", // 91
+            "Kapasiteyi saatlik kaydet", // 92
+            "Hata ayıklama için:\nOyun içi her saat bir günlük satırı: mekânlar, kapasite ve mevcut ziyaretçiler; imza, normal ve karma kullanımlı binalar ayrı.\nUzun ölçümler için. Yalnızca okur; mod yeniden yüklenince kapanır.", // 93
         };
 
         public LocaleTR(UniqueBldgSettings setting)

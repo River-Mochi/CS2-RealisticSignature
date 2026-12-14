@@ -17,7 +17,7 @@
 
 ┌─────────────────────────────────────────────────────────────┐
 
-CS2 wasn't designed for unlimited copies of unique. Their powerful bonuses stack and make the game too easy.
+CS2 wasn't designed for unlimited copies of Unique buildings. Their powerful bonuses stack and make the game too easy.
 
 **Build unlimited copies!** Keep vanilla bonuses, or reduce unrealistic stacking, or mix and match settings!
 
@@ -60,7 +60,7 @@ My own city Import cost was -45.29% with Vanilla stacked bonuses. I never run ou
 
 * Hover over Options menu rows for tool tips (see the 3rd panel).
 * Options has three tabs: **Actions** for the settings, **Status** for what your city currently has, and **About** for version info and the log report buttons.
-* This mod does not adjust Appeal. Each building copy draws its own visitors, the way a commerical shop does. It is not a city-wide buff that stacks.
+* This mod does not adjust Appeal. Each building copy draws its own visitors, the way a commercial shop does. It is not a city-wide buff that stacks.
 * Note about a building's green bonus text: the info panel always shows the original bonus details, even when this mod reduces or disables them. This is only a display limitation — the actual bonuses are controlled correctly. Check Options → Status, or use the About tab → Status report buttons to verify details.
 * In 1.7 being a Signature building no longer makes it Unique on its own; only buildings the game marked Unique get the one-copy limit.
 * Park district city bonuses (new in 1.7) are not changed by this mod. The game already caps them: they come from district policies and park buildings, not from stacking Signature copies, so there is nothing to limit. If you own the Park DLC, your Park district bonuses work exactly as in vanilla.
@@ -117,7 +117,7 @@ tags: unlimited signature buildings
 <!--Link to the forum post where the mod can be discussed-->
 <ForumLink Value="" />
 <!--Version of the mod-->
-<ModVersion Value="0.9.2" />
+<ModVersion Value="0.9.3" />
 <!--Recommended version of the base game to use the mod-->
 <GameVersion Value="1.7.*" />
 <!--Dependency for the mod, can be set multiple times-->
@@ -126,11 +126,8 @@ tags: unlimited signature buildings
 <RequiredDLC Value="" />
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog>
-- Updated for game version 1.7.0.
-- Added [x] Hide Signature unlock pop-ups Globally, including DLC and Region Packs
-- or [x] only those from RSB's bulk unlock feature.
-- Milestone and Park level-up pop-ups remain unaffected.
-- Improved settings reliability and bonus handling.
+- Minor internal refactor and diagnostic improvements.
+- Updated translations for all supported languages.
 </ChangeLog>
 
 <!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme"-->

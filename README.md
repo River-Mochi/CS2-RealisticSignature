@@ -2,7 +2,7 @@
 
 **Build freely without stacking unrealistic bonuses.**
 
-A Cities: Skylines II mod by RiverMochi. Place multiple **Unique and Signature buildings**, and choose how their bonuses work. Version **0.9.0** supports game version **1.7.x**, with independent bonus rules for Residential, Industrial, Commercial and Office (RICO) Signature buildings, plus other eligible Unique buildings (for example, City Hall).
+A Cities: Skylines II mod by RiverMochi. Place multiple **Unique and Signature buildings**, and choose how their bonuses work. Version **0.9.3** supports game version **1.7.x**, with independent bonus rules for Residential, Industrial, Commercial and Office (RICO) Signature buildings, plus other eligible Unique buildings (for example, City Hall).
 
 ## Features and defaults
 
@@ -11,7 +11,7 @@ A Cities: Skylines II mod by RiverMochi. Place multiple **Unique and Signature b
 - **Nearby effects:** Vanilla (default), First copy only, or Off. Abandoned-building local effects stay unchanged.
 - **Multiple Unique copies:** ON by default, including Signature buildings, DLC, and compatible custom Unique assets.
 - **Unlock Signature buildings:** Optional, OFF by default. Does not unlock other Unique buildings or missing DLC.
-- **Cleaner UI:** Hide mass Signature unlock notifications and automatic Unique-building infoview overlays (both ON by default). Manual infoviews still work.
+- **Cleaner UI:** Hide mass Signature unlock notifications and automatic Unique-building infoview overlays (both ON by default). Optional global Signature unlock pop-up suppression is OFF by default. Manual infoviews still work.
 
 ## Good to know
 

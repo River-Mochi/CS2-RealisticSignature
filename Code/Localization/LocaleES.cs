@@ -7,7 +7,7 @@
 // ================= </copyright> ======================
 
 // File: Localization/LocaleES.cs
-// All 64 translation entries follow LocaleEN.cs order via LocaleTranslatedSource.
+// Numbered translation entries map to LocaleEN.cs via LocaleTranslatedSource.
 
 namespace UniqueBuildings
 {
@@ -31,18 +31,18 @@ namespace UniqueBuildings
             "Depuración / Registro", // 8
 
             // Signature Bonuses
-            "Bonificaciones urbanas de edificios únicos", // 9
-            "• <Solo la primera copia> **(predeterminado)** = una fuente de bonificación global por tipo de edificio único o emblemático.\n• <Sin bonificaciones globales> = desactiva los bonus globales generales de estos edificios. El atractivo es independiente.\n• <Acumulación normal> = cuenta cada copia colocada.\nNota: <el texto verde de las bonificaciones> sigue visible en la ficha aunque se desactive el bonus. Forma parte de la descripción del edificio.\nConsulta **Estado** para los recuentos o **Acerca de > Informe de estado al registro** para los valores reales de los modificadores urbanos.", // 10
+            "Bonificaciones de toda la ciudad", // 9
+            "• <Solo la primera copia> **(predeterminado)** = una fuente de bonificación global por tipo de edificio único o emblemático.\n• <Sin bonificaciones globales> = desactiva los bonus globales generales de estos edificios. El atractivo es independiente.\n• <Acumulación normal> = cuenta cada copia colocada.\nNota: <el texto verde de bonificación> sigue visible aunque desactives el bonus; es parte de la descripción.\nConsulta **Estado** para los recuentos o **Acerca de > Informe de estado al registro** para los valores reales de los modificadores urbanos.", // 10
             "Solo la primera copia", // 11
             "Sin bonificaciones globales", // 12
             "Acumulación normal", // 13
 
             // Independent city-wide Attractiveness
             "Atractivo global", // 14
-            "Una regla de atractivo global para **todos** los edificios únicos y emblemáticos, sin importar su zona.\n• <Solo primera copia> **(predeterminado)** = un bonus de atractivo global por tipo compatible.\n• <Acumulación original> = cada copia aporta su bonus de atractivo global.\n• <Sin bonus de atractivo> = ignora el atractivo global de edificios únicos y emblemáticos compatibles.\n**El atractivo atrae turistas.** El atractivo propio de cada edificio no cambia.\nNota: <el texto verde de las bonificaciones> sigue visible en la ficha aunque se desactive el bonus. Forma parte de la descripción del edificio.", // 15
+            "Una regla de atractivo global para **todos** los edificios únicos y emblemáticos, sin importar su zona.\n• <Solo la primera copia> **(predeterminado)** = un bonus de atractivo global por tipo compatible.\n• <Acumulación normal> = cada copia aporta su bonus de atractivo global.\n• <Sin bonus de atractivo> = ignora el atractivo global de edificios únicos y emblemáticos compatibles.\n**El atractivo atrae turistas.** El atractivo propio de cada edificio no cambia.\nNota: <el texto verde de bonificación> sigue visible aunque desactives el bonus; es parte de la descripción.", // 15
             "Seguir ajuste global", // 16
-            "Solo primera copia", // 17
-            "Acumulación original", // 18
+            "Solo la primera copia", // 17
+            "Acumulación normal", // 18
             "Sin bonus de atractivo", // 19
 
             // Nearby Signature effects
@@ -65,21 +65,18 @@ namespace UniqueBuildings
             "**ACTIVADO (predeterminado)** = <vista despejada>: evita el oscurecimiento, las capas de color y la vista de información automática al colocar edificios únicos o emblemáticos.\n**DESACTIVADO** = comportamiento automático original.\nPuedes seguir abriendo el panel de información manualmente. <Toggle Overlays> tiene prioridad.", // 32
 
             // Status
-            "Regla de colocación de objetos únicos", // 33
+            "Regla de edificios únicos", // 33
             "**Se permiten varias copias** = Se desactiva el límite de uno por ciudad.\n**Uno de cada tipo** = Se aplica el límite normal.\n<Anarchy> también puede permitir copias de forma independiente.\n**Siguen permitidas las copias ilimitadas** = El límite sigue desactivado. Otro mod puede influir, pero no se ha confirmado la causa.\nLa colocación no indica qué bonificaciones globales están activas.", // 34
             "Edificios emblemáticos", // 35
             "**Colocados** = total de edificios emblemáticos.\n**Tipos** = modelos diferentes.\n<Copias extra> = edificios adicionales al primero de cada tipo.\nTambién cuenta edificios sin bonos globales.", // 36
             "Bonificaciones globales de edificios emblemáticos", // 37
-            "**Activos / Total** = proveedores globales emblemáticos contados según las reglas de grupo / encontrados en la ciudad.\n<Bloqueados> = proveedores excluidos por esas reglas, no todos los edificios extra.\n**El atractivo es independiente:** un proveedor bloqueado aún puede aportarlo si su regla lo permite.\nLos efectos cercanos y el atractivo propio son independientes.", // 38
-
+            "**Activos / Total** = proveedores globales emblemáticos contados según las reglas de grupo / encontrados en la ciudad.\n<bloqueados> = proveedores excluidos por esas reglas, no todos los edificios extra.\n**El atractivo es independiente:** un proveedor bloqueado aún puede aportarlo si su regla lo permite.\nLos efectos cercanos y el atractivo propio son independientes.", // 38
             // Other Unique city-wide bonuses
             "Bonificaciones urbanas de otros edificios únicos", // 39
-            "Bonificaciones globales de edificios únicos no emblemáticos, como el Ayuntamiento.\n**Activos / Total** = proveedores contados por la regla de grupo / encontrados.\n<Bloqueados> = excluidos por la regla. No se cuentan servicios normales no únicos.", // 40
-
+            "Bonificaciones globales de edificios únicos no emblemáticos, como el Ayuntamiento.\n**Activos / Total** = proveedores contados por la regla de grupo / encontrados.\n<bloqueados> = excluidos por la regla. No se cuentan servicios normales no únicos.", // 40
             // Redundant mods
             "Mods redundantes detectados", // 41
-            "**Ninguno** = no se detectan otros mods conocidos que permitan edificios únicos repetidos.\n<Anarchy> es compatible y no se incluye aquí.\nEvita otros mods con la misma función.", // 42
-
+            "**Ninguno** = no se detectan otros mods conocidos que permitan edificios únicos repetidos.\n<Anarchy> es compatible y no se incluye aquí.\nElimina otros mods de edificios únicos ilimitados para evitar conflictos de colocación.", // 42
             // Localized Status values (not translated in log reports)
             "No hay ninguna ciudad cargada", // 43
             "Cargando…", // 44
@@ -101,7 +98,7 @@ namespace UniqueBuildings
             "Informe de estado al registro", // 58
             "Escribe en el registro los recuentos actuales de edificios emblemáticos, las bonificaciones globales y los efectos cercanos.\nNo cambia ajustes ni efectos.\nPrimero carga una ciudad.", // 59
             "Comparar modos de bonificación en el registro", // 60
-            "Prueba temporalmente todos los modos de bonificación global y efectos cercanos mientras el juego está pausado en Opciones.\nDespués vuelve a aplicar tus modos elegidos.\nLos resultados se guardan en el registro.\nPrimero carga una ciudad.", // 61
+            "Para depuración:\nPrueba temporalmente todos los modos de bonificación global y efectos cercanos mientras el juego está pausado en Opciones.\nDespués vuelve a aplicar tus modos elegidos.\nLos resultados se guardan en el registro.\nPrimero carga una ciudad.", // 61
             "Abrir registro", // 62
             "Abre el registro del mod o, si no está disponible, la carpeta de registros.", // 63
 
@@ -109,17 +106,17 @@ namespace UniqueBuildings
             "Estado", // 64
             "Otros edificios únicos", // 65
             "Residencial global", // 66
-            "Bonificaciones globales de edificios emblemáticos **residenciales**. La zona del edificio determina la regla.\n• <Solo la primera copia> **(predeterminado)** = un bonus global por tipo emblemático.\n• <Sin bonificaciones globales> = ninguno de emblemáticos residenciales.\n• <Acumulación normal> = cada copia colocada añade su bonus.\nNota: <el texto verde de las bonificaciones> sigue visible en la ficha aunque se desactive el bonus. Forma parte de la descripción del edificio.", // 67
+            "Bonificaciones globales de edificios emblemáticos **residenciales**. La zona del edificio determina la regla.\n• <Solo la primera copia> **(predeterminado)** = un bonus global por tipo emblemático.\n• <Sin bonificaciones globales> = ninguno de emblemáticos residenciales.\n• <Acumulación normal> = cada copia colocada añade su bonus.\nNota: <el texto verde de bonificación> sigue visible aunque desactives el bonus; es parte de la descripción.", // 67
             "Comercial global", // 68
-            "Bonificaciones globales de edificios emblemáticos **comerciales**. La zona del edificio determina la regla.\n• <Solo la primera copia> **(predeterminado)** = un bonus global por tipo emblemático.\n• <Sin bonificaciones globales> = ninguno de emblemáticos comerciales.\n• <Acumulación normal> = cada copia colocada añade su bonus.\nNota: <el texto verde de las bonificaciones> sigue visible en la ficha aunque se desactive el bonus. Forma parte de la descripción del edificio.", // 69
+            "Bonificaciones globales de edificios emblemáticos **comerciales**. La zona del edificio determina la regla.\n• <Solo la primera copia> **(predeterminado)** = un bonus global por tipo emblemático.\n• <Sin bonificaciones globales> = ninguno de emblemáticos comerciales.\n• <Acumulación normal> = cada copia colocada añade su bonus.\nNota: <el texto verde de bonificación> sigue visible aunque desactives el bonus; es parte de la descripción.", // 69
             "Industrial global", // 70
-            "Bonificaciones globales de edificios emblemáticos **industriales**. Los de oficinas tienen su propia regla más abajo.\n• <Solo la primera copia> **(predeterminado)** = un bonus global por tipo emblemático.\n• <Sin bonificaciones globales> = ninguno de emblemáticos industriales.\n• <Acumulación normal> = cada copia colocada añade su bonus.\nNota: <el texto verde de las bonificaciones> sigue visible en la ficha aunque se desactive el bonus. Forma parte de la descripción del edificio.", // 71
+            "Bonificaciones globales de edificios emblemáticos **industriales**. Los de oficinas tienen su propia regla más abajo.\n• <Solo la primera copia> **(predeterminado)** = un bonus global por tipo emblemático.\n• <Sin bonificaciones globales> = ninguno de emblemáticos industriales.\n• <Acumulación normal> = cada copia colocada añade su bonus.\nNota: <el texto verde de bonificación> sigue visible aunque desactives el bonus; es parte de la descripción.", // 71
             "Oficinas global", // 72
-            "Bonificaciones globales de edificios emblemáticos **de oficinas**. La zona del edificio determina la regla.\n• <Solo la primera copia> **(predeterminado)** = un bonus global por tipo emblemático.\n• <Sin bonificaciones globales> = ninguno de emblemáticos de oficinas.\n• <Acumulación normal> = cada copia colocada añade su bonus.\nNota: <el texto verde de las bonificaciones> sigue visible en la ficha aunque se desactive el bonus. Forma parte de la descripción del edificio.", // 73
+            "Bonificaciones globales de edificios emblemáticos **de oficinas**. La zona del edificio determina la regla.\n• <Solo la primera copia> **(predeterminado)** = un bonus global por tipo emblemático.\n• <Sin bonificaciones globales> = ninguno de emblemáticos de oficinas.\n• <Acumulación normal> = cada copia colocada añade su bonus.\nNota: <el texto verde de bonificación> sigue visible aunque desactives el bonus; es parte de la descripción.", // 73
             "Otros únicos global", // 74
             "Bonus globales de edificios únicos que **no** son emblemáticos de zona.\nIncluye ayuntamientos, bancos municipales y edificios administrativos únicos.\n• <Solo la primera copia> **(predeterminado)** = un bonus global por tipo.\n• <Sin bonificaciones globales> = ninguno de estos edificios.\n• <Acumulación normal> = cada copia añade su bonus. Las copias extra requieren <Permitir varias copias>.\nLos servicios normales no únicos nunca se modifican.", // 75
             "Atractivo de la ciudad", // 76
-            "• <Solo primera copia> = un bonus de atractivo global por tipo único o emblemático compatible.\n• <Acumulación original> = cada copia contribuye.\n• <Sin bonus de atractivo> = desactiva las contribuciones compatibles.\n**Muestra la regla elegida, no el valor del bonus.**\nValores reales: **Acerca de > Informe de estado al registro**. Las descripciones verdes no cambian.", // 77
+            "• <Solo la primera copia> = un bonus de atractivo global por tipo único o emblemático compatible.\n• <Acumulación normal> = cada copia contribuye.\n• <Sin bonus de atractivo> = desactiva las contribuciones compatibles.\n**Muestra la regla elegida, no el valor del bonus.**\nValores reales: **Acerca de > Informe de estado al registro**. Las descripciones verdes no cambian.", // 77
             "Bonus de distritos de parques", // 78
             "Bonificaciones globales de distritos de parques (novedad de 1.7). Este mod <no las reduce>.\nSe necesita una política de distrito que conceda el bonus y edificios de parque adecuados dentro del distrito:\n**Graduación de zoológico** = zoos (colegio/universidad), **Mantenimiento** = parques de atracciones, **Enfermedad** = reservas naturales, **Tolerancia fiscal** = parques urbanos, **Orgullo de parques** = tipos de parque subidos de nivel.\nValores originales, incluidos los límites del juego.", // 79
             "Comprobación de bonus globales", // 80
@@ -130,12 +127,14 @@ namespace UniqueBuildings
             "PASS | {0} | {1}", // 85
             "CHECK – ver registro | {0} | {1}", // 86
             "Atractivo y efectos de proximidad", // 87
-            "Ocultar avisos de emblemáticos globalmente", // 88
+            "Ocultar todos los avisos de emblemáticos", // 88
             "Oculta todos los avisos de desbloqueo de edificios emblemáticos (desactivado por defecto):\n- Incluye RSB, el juego base, DLC y paquetes regionales, como Iceflake Arena y edificios del paquete del Reino Unido.\n- Funciona incluso sin el desbloqueo de RSB. No hace falta activar la opción de ocultar avisos masivos.\n- **No afecta:** los avisos de hitos y de subida de nivel de parques siguen apareciendo si están activados en las opciones del juego.", // 89
 
-            // Visitor capacity report (untranslated)
-            "Visitor capacity report to log", // 90
-            "For Debugging:\nMeasures how many leisure visitor slots Signature buildings hold, and which of them have a visitor capacity the mod could change.\nReads only; changes no settings, prefabs or capacities.\nLoad a city first.", // 91
+            // Visitor capacity diagnostics
+            "Informe de aforo al registro", // 90
+            "Para depuración:\nMide las plazas de ocio de edificios emblemáticos y qué aforos podría cambiar el mod.\nSolo lectura; no cambia nada. Carga una ciudad primero.", // 91
+            "Medir aforo cada hora", // 92
+            "Para depuración:\nUna línea por hora del juego: lugares, plazas y visitantes presentes, separados en emblemáticos, normales y de uso mixto.\nPara mediciones largas, no instantáneas. Solo lectura; se desactiva al recargar el mod.", // 93
         };
 
         public LocaleES(UniqueBldgSettings setting)

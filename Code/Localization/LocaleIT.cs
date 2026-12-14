@@ -7,7 +7,7 @@
 // ================= </copyright> ======================
 
 // File: Localization/LocaleIT.cs
-// All 64 translation entries follow LocaleEN.cs order via LocaleTranslatedSource.
+// Numbered translation entries map to LocaleEN.cs via LocaleTranslatedSource.
 
 namespace UniqueBuildings
 {
@@ -31,18 +31,18 @@ namespace UniqueBuildings
             "Debug / Registro", // 8
 
             // Signature Bonuses
-            "Bonus cittadini degli edifici unici", // 9
-            "• <Solo la prima copia> **(predefinito)** = una fonte di bonus cittadino per tipo unico o distintivo.\n• <Nessun bonus cittadino> = disattiva i bonus cittadini generali di questi edifici. Attrattività separata.\n• <Accumulo normale> = ogni copia piazzata conta.\nNota: <il testo verde dei bonus> resta visibile nella scheda anche se il bonus è disattivato. Fa parte della descrizione dell'edificio.\nVedi **Stato** per i conteggi o **Informazioni > Rapporto di stato nel registro** per i valori reali dei modificatori cittadini.", // 10
+            "Bonus per tutta la città", // 9
+            "• <Solo la prima copia> **(predefinito)** = una fonte di bonus cittadino per tipo unico o distintivo.\n• <Nessun bonus cittadino> = disattiva i bonus cittadini generali di questi edifici. Attrattività separata.\n• <Accumulo normale> = ogni copia piazzata conta.\nNota: <il testo verde dei bonus> resta visibile anche a bonus disattivato: fa parte della descrizione.\nVedi **Stato** per i conteggi o **Informazioni > Rapporto di stato nel registro** per i valori reali dei modificatori cittadini.", // 10
             "Solo la prima copia", // 11
             "Nessun bonus cittadino", // 12
             "Accumulo normale", // 13
 
             // Independent city-wide Attractiveness
             "Attrattività globale", // 14
-            "Una regola di attrattività cittadina per **tutti** gli edifici unici e distintivi, indipendentemente dalla zona.\n• <Solo prima copia> **(predefinito)** = un bonus di attrattività globale per tipo idoneo.\n• <Accumulo standard> = ogni copia aggiunge il suo bonus.\n• <Nessun bonus attrattiva> = ignora l'attrattività globale degli edifici idonei.\n**L'attrattività richiama turisti.** Quella del singolo edificio resta invariata.\nNota: <il testo verde dei bonus> resta visibile nella scheda anche se il bonus è disattivato. Fa parte della descrizione dell'edificio.", // 15
+            "Una regola di attrattività cittadina per **tutti** gli edifici unici e distintivi, indipendentemente dalla zona.\n• <Solo la prima copia> **(predefinito)** = un bonus di attrattività globale per tipo idoneo.\n• <Accumulo normale> = ogni copia aggiunge il suo bonus.\n• <Nessun bonus attrattiva> = ignora l'attrattività globale degli edifici idonei.\n**L'attrattività richiama turisti.** Quella del singolo edificio resta invariata.\nNota: <il testo verde dei bonus> resta visibile anche a bonus disattivato: fa parte della descrizione.", // 15
             "Segui impostazione cittadina", // 16
-            "Solo prima copia", // 17
-            "Accumulo standard", // 18
+            "Solo la prima copia", // 17
+            "Accumulo normale", // 18
             "Nessun bonus attrattiva", // 19
 
             // Nearby Signature effects
@@ -65,21 +65,18 @@ namespace UniqueBuildings
             "**ATTIVO (predefinito)** = <visuale libera>: niente oscuramento, sovrapposizioni colorate o pannelli informativi automatici quando posizioni edifici unici o distintivi.\n**DISATTIVO** = comportamento automatico normale.\nPuoi comunque aprire il pannello informativo manualmente. <Toggle Overlays> ha priorità.", // 32
 
             // Status
-            "Regole per gli edifici unici", // 33
+            "Regola degli edifici unici", // 33
             "**Copie multiple consentite** = Limite di uno per città disattivato.\n**Uno per tipo** = Limite normale attivo.\n<Anarchy> può consentire più copie in modo indipendente.\n**Copie illimitate ancora consentite** = Il limite resta disattivato. Un altro mod potrebbe influire, ma la causa non è confermata.\nIl posizionamento non indica quali bonus cittadini sono attivi.", // 34
             "Edifici distintivi", // 35
             "**Collocati** = tutti gli edifici distintivi.\n**Tipi** = modelli diversi.\n<Copie extra> = oltre il primo per tipo.\nConta anche edifici senza bonus cittadino.", // 36
             "Bonus cittadini degli edifici distintivi", // 37
-            "**Attivi / Totale** = fonti di bonus distintivi conteggiate dalle regole di gruppo / trovate in città.\n<Bloccati> = fonti escluse dalle regole, non tutti gli edifici extra.\n**Attrattività indipendente:** una fonte bloccata può contribuire se la relativa regola lo consente.\nEffetti locali e attrattività propria sono separati.", // 38
-
+            "**Attivi / Totale** = fonti di bonus distintivi conteggiate dalle regole di gruppo / trovate in città.\n<bloccati> = fonti escluse dalle regole, non tutti gli edifici extra.\n**Attrattività indipendente:** una fonte bloccata può contribuire se la relativa regola lo consente.\nEffetti locali e attrattività propria sono separati.", // 38
             // Other Unique city-wide bonuses
             "Bonus cittadini degli altri edifici unici", // 39
-            "Bonus cittadini di edifici unici non distintivi, come il municipio.\n**Attivi / Totale** = fonti conteggiate dalla regola di gruppo / trovate.\n<Bloccati> = fonti escluse dalla regola. I servizi ordinari non unici non contano.", // 40
-
+            "Bonus cittadini di edifici unici non distintivi, come il municipio.\n**Attivi / Totale** = fonti conteggiate dalla regola di gruppo / trovate.\n<bloccati> = fonti escluse dalla regola. I servizi ordinari non unici non contano.", // 40
             // Redundant mods
             "Mod ridondanti rilevati", // 41
-            "**Nessuno** = nessun altro mod noto per piazzare più edifici unici rilevato.\n<Anarchy> è compatibile e non compare qui.\nEvita altri mod con la stessa funzione.", // 42
-
+            "**Nessuno** = nessun altro mod noto per piazzare più edifici unici rilevato.\n<Anarchy> è compatibile e non compare qui.\nRimuovi gli altri mod per edifici unici illimitati per evitare sovrapposizioni.", // 42
             // Localized Status values (not translated in log reports)
             "Nessuna città caricata", // 43
             "Caricamento…", // 44
@@ -101,7 +98,7 @@ namespace UniqueBuildings
             "Rapporto di stato nel registro", // 58
             "Scrive nel registro il numero attuale di edifici distintivi, i bonus cittadini e gli effetti nelle vicinanze.\nNon modifica impostazioni o effetti.\nPrima carica una città.", // 59
             "Confronta le modalità bonus nel registro", // 60
-            "Prova temporaneamente tutte le modalità dei bonus cittadini e degli effetti vicini mentre il gioco è in pausa nelle Opzioni.\nPoi riapplica le modalità selezionate.\nRisultati nel registro del mod.\nPrima carica una città.", // 61
+            "Per il debug:\nProva temporaneamente tutte le modalità dei bonus cittadini e degli effetti vicini mentre il gioco è in pausa nelle Opzioni.\nPoi riapplica le modalità selezionate.\nRisultati nel registro del mod.\nPrima carica una città.", // 61
             "Apri registro", // 62
             "Apre il file di registro del mod oppure la cartella dei registri.", // 63
 
@@ -109,17 +106,17 @@ namespace UniqueBuildings
             "Stato", // 64
             "Altri edifici unici", // 65
             "Residenziale globale", // 66
-            "Bonus cittadini degli edifici distintivi **residenziali**. La zona dell'edificio determina la regola.\n• <Solo la prima copia> **(predefinito)** = un bonus cittadino per tipo distintivo.\n• <Nessun bonus cittadino> = nessuno dagli edifici distintivi residenziali.\n• <Accumulo normale> = ogni copia piazzata aggiunge il suo bonus.\nNota: <il testo verde dei bonus> resta visibile nella scheda anche se il bonus è disattivato. Fa parte della descrizione dell'edificio.", // 67
+            "Bonus cittadini degli edifici distintivi **residenziali**. La zona dell'edificio determina la regola.\n• <Solo la prima copia> **(predefinito)** = un bonus cittadino per tipo distintivo.\n• <Nessun bonus cittadino> = nessuno dagli edifici distintivi residenziali.\n• <Accumulo normale> = ogni copia piazzata aggiunge il suo bonus.\nNota: <il testo verde dei bonus> resta visibile anche a bonus disattivato: fa parte della descrizione.", // 67
             "Commerciale globale", // 68
-            "Bonus cittadini degli edifici distintivi **commerciali**. La zona dell'edificio determina la regola.\n• <Solo la prima copia> **(predefinito)** = un bonus cittadino per tipo distintivo.\n• <Nessun bonus cittadino> = nessuno dagli edifici distintivi commerciali.\n• <Accumulo normale> = ogni copia piazzata aggiunge il suo bonus.\nNota: <il testo verde dei bonus> resta visibile nella scheda anche se il bonus è disattivato. Fa parte della descrizione dell'edificio.", // 69
+            "Bonus cittadini degli edifici distintivi **commerciali**. La zona dell'edificio determina la regola.\n• <Solo la prima copia> **(predefinito)** = un bonus cittadino per tipo distintivo.\n• <Nessun bonus cittadino> = nessuno dagli edifici distintivi commerciali.\n• <Accumulo normale> = ogni copia piazzata aggiunge il suo bonus.\nNota: <il testo verde dei bonus> resta visibile anche a bonus disattivato: fa parte della descrizione.", // 69
             "Industriale globale", // 70
-            "Bonus cittadini degli edifici distintivi **industriali**. Gli uffici distintivi hanno una regola separata qui sotto.\n• <Solo la prima copia> **(predefinito)** = un bonus cittadino per tipo distintivo.\n• <Nessun bonus cittadino> = nessuno dagli edifici distintivi industriali.\n• <Accumulo normale> = ogni copia piazzata aggiunge il suo bonus.\nNota: <il testo verde dei bonus> resta visibile nella scheda anche se il bonus è disattivato. Fa parte della descrizione dell'edificio.", // 71
+            "Bonus cittadini degli edifici distintivi **industriali**. Gli uffici distintivi hanno una regola separata qui sotto.\n• <Solo la prima copia> **(predefinito)** = un bonus cittadino per tipo distintivo.\n• <Nessun bonus cittadino> = nessuno dagli edifici distintivi industriali.\n• <Accumulo normale> = ogni copia piazzata aggiunge il suo bonus.\nNota: <il testo verde dei bonus> resta visibile anche a bonus disattivato: fa parte della descrizione.", // 71
             "Uffici globale", // 72
-            "Bonus cittadini degli edifici distintivi **per uffici**. La zona dell'edificio determina la regola.\n• <Solo la prima copia> **(predefinito)** = un bonus cittadino per tipo distintivo.\n• <Nessun bonus cittadino> = nessuno dagli edifici distintivi per uffici.\n• <Accumulo normale> = ogni copia piazzata aggiunge il suo bonus.\nNota: <il testo verde dei bonus> resta visibile nella scheda anche se il bonus è disattivato. Fa parte della descrizione dell'edificio.", // 73
+            "Bonus cittadini degli edifici distintivi **per uffici**. La zona dell'edificio determina la regola.\n• <Solo la prima copia> **(predefinito)** = un bonus cittadino per tipo distintivo.\n• <Nessun bonus cittadino> = nessuno dagli edifici distintivi per uffici.\n• <Accumulo normale> = ogni copia piazzata aggiunge il suo bonus.\nNota: <il testo verde dei bonus> resta visibile anche a bonus disattivato: fa parte della descrizione.", // 73
             "Altri unici globale", // 74
             "Bonus cittadini degli edifici unici che **non** sono distintivi di zona.\nAd esempio municipio, banche cittadine ed edifici amministrativi unici.\n• <Solo la prima copia> **(predefinito)** = un bonus cittadino per tipo.\n• <Nessun bonus cittadino> = nessuno da questi edifici.\n• <Accumulo normale> = ogni copia aggiunge il suo bonus. Le copie extra richiedono <Consenti più copie>.\nI servizi ordinari non unici non vengono modificati.", // 75
             "Attrattività cittadina", // 76
-            "• <Solo prima copia> = un bonus di attrattività globale per tipo unico o distintivo idoneo.\n• <Accumulo standard> = ogni copia contribuisce.\n• <Nessun bonus attrattiva> = contributi idonei disattivati.\n**Mostra la regola scelta, non un valore del bonus.**\nValori reali: **Informazioni > Rapporto di stato nel registro**. Le descrizioni verdi non cambiano.", // 77
+            "• <Solo la prima copia> = un bonus di attrattività globale per tipo unico o distintivo idoneo.\n• <Accumulo normale> = ogni copia contribuisce.\n• <Nessun bonus attrattiva> = contributi idonei disattivati.\n**Mostra la regola scelta, non un valore del bonus.**\nValori reali: **Informazioni > Rapporto di stato nel registro**. Le descrizioni verdi non cambiano.", // 77
             "Bonus dei distretti parco", // 78
             "Bonus cittadini dei distretti parco (novità 1.7). Il mod <non li riduce>.\nServono una politica di distretto che concede il bonus e gli edifici parco corrispondenti nel distretto:\n**Diplomi zoo** = zoo (college/università), **Manutenzione** = parchi divertimento, **Malattia** = riserve naturali, **Tolleranza fiscale** = parchi cittadini, **Orgoglio dei parchi** = tipi di parco saliti di livello.\nValori originali, inclusi i limiti del gioco.", // 79
             "Verifica bonus globali", // 80
@@ -130,12 +127,14 @@ namespace UniqueBuildings
             "PASS | {0} | {1}", // 85
             "CHECK – vedi registro | {0} | {1}", // 86
             "Attrattività ed effetti locali", // 87
-            "Nascondi popup distintivi globalmente", // 88
+            "Nascondi tutti i popup distintivi", // 88
             "Nasconde tutti i popup di sblocco degli edifici distintivi (OFF predefinito):\n- Include RSB, gioco base, DLC e pacchetti regionali, ad esempio Iceflake Arena e gli edifici del pacchetto Regno Unito.\n- Funziona anche senza lo sblocco di RSB. Non serve attivare l'opzione per i popup di massa.\n- **Non modifica:** i popup delle pietre miliari e dei livelli dei parchi restano visibili se attivati nelle opzioni del gioco.", // 89
 
-            // Visitor capacity report (untranslated)
-            "Visitor capacity report to log", // 90
-            "For Debugging:\nMeasures how many leisure visitor slots Signature buildings hold, and which of them have a visitor capacity the mod could change.\nReads only; changes no settings, prefabs or capacities.\nLoad a city first.", // 91
+            // Visitor capacity diagnostics
+            "Capacità visitatori nel registro", // 90
+            "Per il debug:\nMisura i posti per il tempo libero negli edifici distintivi e le capacità modificabili dal mod.\nSola lettura, nessuna modifica. Carica prima una città.", // 91
+            "Misura capacità ogni ora", // 92
+            "Per il debug:\nUna riga per ora di gioco: luoghi, posti e visitatori presenti, distinti fra edifici distintivi, normali e misti.\nPer misure prolungate, non istantanee. Sola lettura; si disattiva al ricaricamento del mod.", // 93
         };
 
         public LocaleIT(UniqueBldgSettings setting)

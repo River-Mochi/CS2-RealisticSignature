@@ -31,7 +31,7 @@ LOCALES = ROOT / "Code" / "Localization"
 ENTRY = re.compile(r'^\s*("(?:\\.|[^"\\])*"),\s*//\s*(\d+)\s*$')
 INDEX = re.compile(r'^t\[(\d+)\]$')
 HIGHLIGHT = re.compile(r'<([^<>\n]+)>')
-NUM_ENTRIES = 92
+NUM_ENTRIES = 94
 
 # Index 16 held the removed "Follow city-wide setting" option. It stays
 # reserved in every language file so later indexes never shift.
@@ -75,6 +75,11 @@ def check() -> int:
     mapped = load_dictionary(mapper_path)
 
     errors: list[str] = []
+    mapper_text = mapper_path.read_text(encoding="utf-8-sig")
+    length_guard = re.search(r"t\.Length\s*!=\s*(\d+)", mapper_text)
+    if not length_guard or int(length_guard.group(1)) != NUM_ENTRIES:
+        errors.append("LocaleTranslatedSource length guard differs from NUM_ENTRIES")
+
     english_keys = [key for key, _ in english]
     mapped_keys = [key for key, _ in mapped]
     if english_keys != mapped_keys:

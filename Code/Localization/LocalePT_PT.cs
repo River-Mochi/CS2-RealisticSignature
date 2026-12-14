@@ -7,7 +7,7 @@
 // ================= </copyright> ======================
 
 // File: Localization/LocalePT_PT.cs
-// All 64 translation entries follow LocaleEN.cs order via LocaleTranslatedSource.
+// Numbered translation entries map to LocaleEN.cs via LocaleTranslatedSource.
 
 namespace UniqueBuildings
 {
@@ -31,15 +31,15 @@ namespace UniqueBuildings
             "Depuração / Registo", // 8
 
             // Signature Bonuses
-            "Bónus urbanos de edifícios únicos", // 9
-            "• <Só a primeira cópia> **(predefinição)** = uma fonte de bónus global por tipo de edifício único ou emblemático.\n• <Sem bónus globais> = desativa os bónus globais gerais destes edifícios. Atratividade separada.\n• <Acumulação normal> = cada cópia colocada conta.\nNota: <o texto verde dos bónus> no painel do edifício continua visível mesmo com o bónus desativado. Faz parte da descrição do edifício.\nConsulta **Estado** para as contagens ou **Sobre > Relatório de estado no registo** para os valores reais dos modificadores da cidade.", // 10
+            "Bónus para toda a cidade", // 9
+            "• <Só a primeira cópia> **(predefinição)** = uma fonte de bónus global por tipo de edifício único ou emblemático.\n• <Sem bónus globais> = desativa os bónus globais gerais destes edifícios. Atratividade separada.\n• <Acumulação normal> = cada cópia colocada conta.\nNota: <o texto verde dos bónus> continua visível mesmo sem o bónus, pois faz parte da descrição.\nConsulta **Estado** para as contagens ou **Sobre > Relatório de estado no registo** para os valores reais dos modificadores da cidade.", // 10
             "Só a primeira cópia", // 11
             "Sem bónus globais", // 12
             "Acumulação normal", // 13
 
             // Independent city-wide Attractiveness
             "Atratividade global", // 14
-            "Uma regra de atratividade global de **todos** os edifícios únicos e emblemáticos, independentemente da zona.\n• <Só a primeira cópia> **(predefinição)** = um bónus de atratividade global por tipo elegível.\n• <Acumulação normal> = cada cópia contribui com o seu bónus de atratividade global.\n• <Sem bónus de atratividade> = ignora a atratividade global destes edifícios elegíveis.\n**A atratividade atrai turistas.** A atratividade própria de cada edifício mantém-se.\nNota: <o texto verde dos bónus> no painel do edifício continua visível mesmo com o bónus desativado. Faz parte da descrição do edifício.", // 15
+            "Uma regra de atratividade global de **todos** os edifícios únicos e emblemáticos, independentemente da zona.\n• <Só a primeira cópia> **(predefinição)** = um bónus de atratividade global por tipo elegível.\n• <Acumulação normal> = cada cópia contribui com o seu bónus de atratividade global.\n• <Sem bónus de atratividade> = ignora a atratividade global destes edifícios elegíveis.\n**A atratividade atrai turistas.** A atratividade própria de cada edifício mantém-se.\nNota: <o texto verde dos bónus> continua visível mesmo sem o bónus, pois faz parte da descrição.", // 15
             "Seguir definição geral", // 16
             "Só a primeira cópia", // 17
             "Acumulação normal", // 18
@@ -65,21 +65,18 @@ namespace UniqueBuildings
             "**LIGADO (predefinição)** = <vista desimpedida>: evita escurecimento, mapa colorido e painel informativo automáticos ao colocar edifícios únicos ou emblemáticos.\n**DESLIGADO** = comportamento automático normal.\nPodes continuar a abrir o painel de informações manualmente. <Toggle Overlays> tem prioridade.", // 32
 
             // Status
-            "Regra de colocação de objetos únicos", // 33
+            "Regra de edifícios únicos", // 33
             "**Várias cópias permitidas** = Limite de um por cidade desativado.\n**Um de cada tipo** = Limite normal ativo.\n<Anarchy> também pode permitir cópias de forma independente.\n**Cópias ilimitadas ainda permitidas** = O limite continua desativado. Outro mod pode influenciar, mas a causa não foi confirmada.\nA regra de colocação não indica quais os bónus globais ativos.", // 34
             "Edifícios emblemáticos", // 35
             "**Colocados** = todos os edifícios emblemáticos.\n**Tipos** = modelos diferentes.\n<Cópias extra> = além do primeiro de cada tipo.\nInclui edifícios sem bónus global.", // 36
             "Bónus globais de edifícios emblemáticos", // 37
-            "**Ativos / Total** = fontes emblemáticas contabilizadas pelas regras de grupo / encontradas na cidade.\n<Bloqueados> = fontes excluídas pelas regras de grupo, não todos os edifícios extra.\n**Atratividade independente:** uma fonte bloqueada pode contribuir se a regra o permitir.\nEfeitos nas proximidades e atratividade própria são separados.", // 38
-
+            "**Ativos / Total** = fontes emblemáticas contabilizadas pelas regras de grupo / encontradas na cidade.\n<bloqueados> = fontes excluídas pelas regras de grupo, não todos os edifícios extra.\n**Atratividade independente:** uma fonte bloqueada pode contribuir se a regra o permitir.\nEfeitos nas proximidades e atratividade própria são separados.", // 38
             // Other Unique city-wide bonuses
             "Bónus urbanos de outros edifícios únicos", // 39
-            "Bónus globais de edifícios únicos não emblemáticos, como a câmara municipal.\n**Ativos / Total** = fontes contabilizadas pela regra de grupo / encontradas.\n<Bloqueados> = fontes excluídas pela regra. Serviços comuns não únicos não são contabilizados.", // 40
-
+            "Bónus globais de edifícios únicos não emblemáticos, como a câmara municipal.\n**Ativos / Total** = fontes contabilizadas pela regra de grupo / encontradas.\n<bloqueados> = fontes excluídas pela regra. Serviços comuns não únicos não são contabilizados.", // 40
             // Redundant mods
             "Mods redundantes detetados", // 41
-            "**Nenhum** = não foi detetado outro mod conhecido de colocação múltipla de edifícios únicos.\n<Anarchy> é compatível e não aparece aqui.\nEvita outros mods com a mesma função.", // 42
-
+            "**Nenhum** = não foi detetado outro mod conhecido de colocação múltipla de edifícios únicos.\n<Anarchy> é compatível e não aparece aqui.\nRemove outros mods de edifícios únicos ilimitados para evitar funções de colocação sobrepostas.", // 42
             // Localized Status values (not translated in log reports)
             "Nenhuma cidade carregada", // 43
             "A carregar…", // 44
@@ -101,7 +98,7 @@ namespace UniqueBuildings
             "Relatório de estado no registo", // 58
             "Regista no log a quantidade atual de edifícios emblemáticos, os bónus da cidade e os efeitos próximos.\nNão altera definições nem efeitos.\nCarrega primeiro uma cidade.", // 59
             "Comparar modos de bónus no log", // 60
-            "Testa temporariamente todos os modos de bónus da cidade e efeitos próximos enquanto o jogo está em pausa nas Opções.\nDepois volta a aplicar os modos escolhidos.\nOs resultados ficam no log do mod.\nCarrega primeiro uma cidade.", // 61
+            "Para depuração:\nTesta temporariamente todos os modos de bónus da cidade e efeitos próximos enquanto o jogo está em pausa nas Opções.\nDepois volta a aplicar os modos escolhidos.\nOs resultados ficam no log do mod.\nCarrega primeiro uma cidade.", // 61
             "Abrir registo", // 62
             "Abre o registo do mod ou, se indisponível, a pasta dos registos.", // 63
 
@@ -109,13 +106,13 @@ namespace UniqueBuildings
             "Estado", // 64
             "Outros edifícios únicos", // 65
             "Residencial global", // 66
-            "Bónus globais de edifícios emblemáticos **residenciais**. A zona do edifício determina a regra.\n• <Só a primeira cópia> **(predefinição)** = um bónus global por tipo emblemático.\n• <Sem bónus globais> = nenhum bónus dos emblemáticos residenciais.\n• <Acumulação normal> = cada cópia colocada adiciona o seu bónus.\nNota: <o texto verde dos bónus> no painel do edifício continua visível mesmo com o bónus desativado. Faz parte da descrição do edifício.", // 67
+            "Bónus globais de edifícios emblemáticos **residenciais**. A zona do edifício determina a regra.\n• <Só a primeira cópia> **(predefinição)** = um bónus global por tipo emblemático.\n• <Sem bónus globais> = nenhum bónus dos emblemáticos residenciais.\n• <Acumulação normal> = cada cópia colocada adiciona o seu bónus.\nNota: <o texto verde dos bónus> continua visível mesmo sem o bónus, pois faz parte da descrição.", // 67
             "Comercial global", // 68
-            "Bónus globais de edifícios emblemáticos **comerciais**. A zona do edifício determina a regra.\n• <Só a primeira cópia> **(predefinição)** = um bónus global por tipo emblemático.\n• <Sem bónus globais> = nenhum bónus dos emblemáticos comerciais.\n• <Acumulação normal> = cada cópia colocada adiciona o seu bónus.\nNota: <o texto verde dos bónus> no painel do edifício continua visível mesmo com o bónus desativado. Faz parte da descrição do edifício.", // 69
+            "Bónus globais de edifícios emblemáticos **comerciais**. A zona do edifício determina a regra.\n• <Só a primeira cópia> **(predefinição)** = um bónus global por tipo emblemático.\n• <Sem bónus globais> = nenhum bónus dos emblemáticos comerciais.\n• <Acumulação normal> = cada cópia colocada adiciona o seu bónus.\nNota: <o texto verde dos bónus> continua visível mesmo sem o bónus, pois faz parte da descrição.", // 69
             "Industrial global", // 70
-            "Bónus globais de edifícios emblemáticos **industriais**. Os escritórios têm a sua própria regra abaixo.\n• <Só a primeira cópia> **(predefinição)** = um bónus global por tipo emblemático.\n• <Sem bónus globais> = nenhum bónus dos emblemáticos industriais.\n• <Acumulação normal> = cada cópia colocada adiciona o seu bónus.\nNota: <o texto verde dos bónus> no painel do edifício continua visível mesmo com o bónus desativado. Faz parte da descrição do edifício.", // 71
+            "Bónus globais de edifícios emblemáticos **industriais**. Os escritórios têm a sua própria regra abaixo.\n• <Só a primeira cópia> **(predefinição)** = um bónus global por tipo emblemático.\n• <Sem bónus globais> = nenhum bónus dos emblemáticos industriais.\n• <Acumulação normal> = cada cópia colocada adiciona o seu bónus.\nNota: <o texto verde dos bónus> continua visível mesmo sem o bónus, pois faz parte da descrição.", // 71
             "Escritórios global", // 72
-            "Bónus globais de edifícios emblemáticos **de escritórios**. A zona do edifício determina a regra.\n• <Só a primeira cópia> **(predefinição)** = um bónus global por tipo emblemático.\n• <Sem bónus globais> = nenhum bónus dos emblemáticos de escritórios.\n• <Acumulação normal> = cada cópia colocada adiciona o seu bónus.\nNota: <o texto verde dos bónus> no painel do edifício continua visível mesmo com o bónus desativado. Faz parte da descrição do edifício.", // 73
+            "Bónus globais de edifícios emblemáticos **de escritórios**. A zona do edifício determina a regra.\n• <Só a primeira cópia> **(predefinição)** = um bónus global por tipo emblemático.\n• <Sem bónus globais> = nenhum bónus dos emblemáticos de escritórios.\n• <Acumulação normal> = cada cópia colocada adiciona o seu bónus.\nNota: <o texto verde dos bónus> continua visível mesmo sem o bónus, pois faz parte da descrição.", // 73
             "Outros únicos global", // 74
             "Bónus globais de edifícios únicos que **não** são emblemáticos de zona.\nInclui câmara municipal, bancos municipais e edifícios administrativos únicos.\n• <Só a primeira cópia> **(predefinição)** = um bónus global por tipo.\n• <Sem bónus globais> = nenhum bónus destes edifícios.\n• <Acumulação normal> = cada cópia adiciona o seu bónus. As cópias extra requerem <Permitir várias cópias>.\nOs serviços comuns não únicos nunca são alterados.", // 75
             "Atratividade da cidade", // 76
@@ -130,12 +127,14 @@ namespace UniqueBuildings
             "PASS | {0} | {1}", // 85
             "CHECK – ver registo | {0} | {1}", // 86
             "Atratividade e efeitos nas proximidades", // 87
-            "Ocultar pop-ups de emblemáticos globalmente", // 88
+            "Ocultar todos os pop-ups de emblemáticos", // 88
             "Oculta todos os pop-ups de desbloqueio de edifícios emblemáticos (desligado por predefinição):\n- Inclui RSB, o jogo base, DLC e pacotes regionais, como Iceflake Arena e edifícios do pacote do Reino Unido.\n- Funciona mesmo sem o desbloqueio do RSB. Não é preciso ativar a opção de ocultar pop-ups em massa.\n- **Não afeta:** os pop-ups de marcos e de subida de nível dos parques continuam a aparecer se estiverem ativados nas opções do jogo.", // 89
 
-            // Visitor capacity report (untranslated)
-            "Visitor capacity report to log", // 90
-            "For Debugging:\nMeasures how many leisure visitor slots Signature buildings hold, and which of them have a visitor capacity the mod could change.\nReads only; changes no settings, prefabs or capacities.\nLoad a city first.", // 91
+            // Visitor capacity diagnostics
+            "Capacidade de visitantes no registo", // 90
+            "Para depuração:\nMede os lugares de lazer dos edifícios emblemáticos e as capacidades que o mod poderia alterar.\nSó de leitura, sem alterações. Carrega primeiro uma cidade.", // 91
+            "Medir capacidade a cada hora", // 92
+            "Para depuração:\nUma linha por hora de jogo: locais, lugares e visitantes presentes, separados por edifícios emblemáticos, comuns e mistos.\nPara medições prolongadas. Só de leitura; desliga ao recarregar o mod.", // 93
         };
 
         public LocalePT_PT(UniqueBldgSettings setting)

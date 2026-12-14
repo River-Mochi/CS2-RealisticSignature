@@ -7,7 +7,7 @@
 // ================= </copyright> ======================
 
 // File: Localization/LocaleFR.cs
-// All 64 translation entries follow LocaleEN.cs order via LocaleTranslatedSource.
+// Numbered translation entries map to LocaleEN.cs via LocaleTranslatedSource.
 
 namespace UniqueBuildings
 {
@@ -31,15 +31,15 @@ namespace UniqueBuildings
             "Débogage / Journal", // 8
 
             // Signature Bonuses
-            "Bonus urbains des bâtiments uniques", // 9
-            "• <Première copie uniquement> **(par défaut)** = une source de bonus global par type unique ou emblématique.\n• <Aucun bonus global> = désactive les bonus globaux généraux de ces bâtiments. Attractivité séparée.\n• <Cumul normal du jeu> = chaque exemplaire placé compte.\nNote : <le texte vert des bonus> reste visible dans la fiche même si le bonus est désactivé. Il fait partie de la description du bâtiment.\nVoir **Statut** pour les nombres ou **À propos > Rapport d'état dans le journal** pour les valeurs réelles des modificateurs de la ville.", // 10
+            "Bonus à l'échelle de la ville", // 9
+            "• <Première copie uniquement> **(par défaut)** = une source de bonus global par type unique ou emblématique.\n• <Aucun bonus global> = désactive les bonus globaux généraux de ces bâtiments. Attractivité séparée.\n• <Cumul normal du jeu> = chaque exemplaire placé compte.\nNote : <le texte vert des bonus> reste visible même si le bonus est désactivé, car il fait partie de la description.\nVoir **Statut** pour les nombres ou **À propos > Rapport d'état dans le journal** pour les valeurs réelles des modificateurs de la ville.", // 10
             "Première copie uniquement", // 11
             "Aucun bonus global", // 12
             "Cumul normal du jeu", // 13
 
             // Independent city-wide Attractiveness
             "Attractivité globale", // 14
-            "Une règle d'attractivité globale pour **tous** les bâtiments uniques et emblématiques, quelle que soit leur zone.\n• <Première copie uniquement> **(par défaut)** = un bonus d'attractivité globale par type éligible.\n• <Cumul normal du jeu> = chaque exemplaire ajoute son bonus.\n• <Aucun bonus d'attrait> = ignore l'attractivité globale de ces bâtiments éligibles.\n**L'attractivité attire les touristes.** L'attractivité propre de chaque bâtiment reste inchangée.\nNote : <le texte vert des bonus> reste visible dans la fiche même si le bonus est désactivé. Il fait partie de la description du bâtiment.", // 15
+            "Une règle d'attractivité globale pour **tous** les bâtiments uniques et emblématiques, quelle que soit leur zone.\n• <Première copie uniquement> **(par défaut)** = un bonus d'attractivité globale par type éligible.\n• <Cumul normal du jeu> = chaque exemplaire ajoute son bonus.\n• <Aucun bonus d'attrait> = ignore l'attractivité globale de ces bâtiments éligibles.\n**L'attractivité attire les touristes.** L'attractivité propre de chaque bâtiment reste inchangée.\nNote : <le texte vert des bonus> reste visible même si le bonus est désactivé, car il fait partie de la description.", // 15
             "Suivre le réglage global", // 16
             "Première copie uniquement", // 17
             "Cumul normal du jeu", // 18
@@ -65,21 +65,18 @@ namespace UniqueBuildings
             "**ACTIVÉ (par défaut)** = <vue dégagée> : empêche le noircissement, les cartes colorées et l'ouverture automatique de l'infovue lors du placement de bâtiments uniques ou emblématiques.\n**DÉSACTIVÉ** = comportement automatique normal.\nTu peux toujours ouvrir le panneau d'information manuellement. <Toggle Overlays> reste prioritaire.", // 32
 
             // Status
-            "Règle de placement des éléments uniques", // 33
+            "Règle des bâtiments uniques", // 33
             "**Copies multiples autorisées** = La limite d'un exemplaire par ville est levée.\n**Un seul de chaque** = La limite normale s'applique.\n<Anarchy> peut autoriser plusieurs exemplaires indépendamment.\n**Copies illimitées toujours possibles** = La limite reste levée. Un autre mod peut intervenir, mais la cause n'est pas confirmée.\nLe placement n'indique pas quels bonus globaux sont actifs.", // 34
             "Bâtiments emblématiques", // 35
             "**Placés** = nombre total de bâtiments emblématiques.\n**Types** = modèles différents.\n<Copies supplémentaires> = bâtiments au-delà du premier de chaque type.\nInclut ceux sans bonus global.", // 36
             "Bonus globaux des bâtiments emblématiques", // 37
-            "**Actifs / Total** = sources de bonus global emblématiques comptées selon les règles de groupe / présentes en ville.\n<Bloqués> = sources exclues par ces règles, pas toutes les copies supplémentaires.\n**L'attractivité est indépendante :** une source bloquée peut encore y contribuer si sa règle le permet.\nLes effets de proximité et l'attractivité propre sont distincts.", // 38
-
+            "**Actifs / Total** = sources de bonus global emblématiques comptées selon les règles de groupe / présentes en ville.\n<bloqués> = sources exclues par ces règles, pas toutes les copies supplémentaires.\n**L'attractivité est indépendante :** une source bloquée peut encore y contribuer si sa règle le permet.\nLes effets de proximité et l'attractivité propre sont distincts.", // 38
             // Other Unique city-wide bonuses
             "Bonus urbains des autres bâtiments uniques", // 39
-            "Bonus globaux des bâtiments uniques non emblématiques, comme l'hôtel de ville.\n**Actifs / Total** = sources prises en compte par la règle de groupe / présentes.\n<Bloqués> = sources exclues par la règle. Les services ordinaires non uniques ne comptent pas.", // 40
-
+            "Bonus globaux des bâtiments uniques non emblématiques, comme l'hôtel de ville.\n**Actifs / Total** = sources prises en compte par la règle de groupe / présentes.\n<bloqués> = sources exclues par la règle. Les services ordinaires non uniques ne comptent pas.", // 40
             // Redundant mods
             "Mods redondants détectés", // 41
-            "**Aucun** = aucun autre mod connu de placement multiple détecté.\n<Anarchy> est compatible et n'apparaît pas ici.\nÉvite les autres mods qui remplissent la même fonction.", // 42
-
+            "**Aucun** = aucun autre mod connu de placement multiple détecté.\n<Anarchy> est compatible et n'apparaît pas ici.\nRetirez les autres mods de placement illimité de bâtiments uniques pour éviter les chevauchements.", // 42
             // Localized Status values (not translated in log reports)
             "Aucune ville chargée", // 43
             "Chargement…", // 44
@@ -101,7 +98,7 @@ namespace UniqueBuildings
             "Rapport d'état dans le journal", // 58
             "Inscrit dans le journal le nombre actuel de bâtiments emblématiques, les bonus globaux et les effets de proximité.\nNe change aucun réglage ni effet.\nChargez d'abord une ville.", // 59
             "Comparer les modes de bonus dans le journal", // 60
-            "Teste temporairement tous les modes de bonus globaux et d'effets de proximité pendant que le jeu est en pause dans les Options.\nRéapplique ensuite vos modes choisis.\nRésultats dans le journal du mod.\nChargez d'abord une ville.", // 61
+            "Pour le débogage :\nTeste temporairement tous les modes de bonus globaux et d'effets de proximité pendant que le jeu est en pause dans les Options.\nRéapplique ensuite vos modes choisis.\nRésultats dans le journal du mod.\nChargez d'abord une ville.", // 61
             "Ouvrir le journal", // 62
             "Ouvre le journal du mod ou, à défaut, le dossier des journaux.", // 63
 
@@ -109,13 +106,13 @@ namespace UniqueBuildings
             "Statut", // 64
             "Autres bâtiments uniques", // 65
             "Résidentiel global", // 66
-            "Bonus globaux des bâtiments emblématiques **résidentiels**. La zone du bâtiment détermine la règle.\n• <Première copie uniquement> **(par défaut)** = un bonus global par type emblématique.\n• <Aucun bonus global> = aucun bonus des bâtiments emblématiques résidentiels.\n• <Cumul normal du jeu> = chaque exemplaire placé ajoute son bonus.\nNote : <le texte vert des bonus> reste visible dans la fiche même si le bonus est désactivé. Il fait partie de la description du bâtiment.", // 67
+            "Bonus globaux des bâtiments emblématiques **résidentiels**. La zone du bâtiment détermine la règle.\n• <Première copie uniquement> **(par défaut)** = un bonus global par type emblématique.\n• <Aucun bonus global> = aucun bonus des bâtiments emblématiques résidentiels.\n• <Cumul normal du jeu> = chaque exemplaire placé ajoute son bonus.\nNote : <le texte vert des bonus> reste visible même si le bonus est désactivé, car il fait partie de la description.", // 67
             "Commercial global", // 68
-            "Bonus globaux des bâtiments emblématiques **commerciaux**. La zone du bâtiment détermine la règle.\n• <Première copie uniquement> **(par défaut)** = un bonus global par type emblématique.\n• <Aucun bonus global> = aucun bonus des bâtiments emblématiques commerciaux.\n• <Cumul normal du jeu> = chaque exemplaire placé ajoute son bonus.\nNote : <le texte vert des bonus> reste visible dans la fiche même si le bonus est désactivé. Il fait partie de la description du bâtiment.", // 69
+            "Bonus globaux des bâtiments emblématiques **commerciaux**. La zone du bâtiment détermine la règle.\n• <Première copie uniquement> **(par défaut)** = un bonus global par type emblématique.\n• <Aucun bonus global> = aucun bonus des bâtiments emblématiques commerciaux.\n• <Cumul normal du jeu> = chaque exemplaire placé ajoute son bonus.\nNote : <le texte vert des bonus> reste visible même si le bonus est désactivé, car il fait partie de la description.", // 69
             "Industriel global", // 70
-            "Bonus globaux des bâtiments emblématiques **industriels**. Les bureaux ont leur propre règle ci-dessous.\n• <Première copie uniquement> **(par défaut)** = un bonus global par type emblématique.\n• <Aucun bonus global> = aucun bonus des bâtiments emblématiques industriels.\n• <Cumul normal du jeu> = chaque exemplaire placé ajoute son bonus.\nNote : <le texte vert des bonus> reste visible dans la fiche même si le bonus est désactivé. Il fait partie de la description du bâtiment.", // 71
+            "Bonus globaux des bâtiments emblématiques **industriels**. Les bureaux ont leur propre règle ci-dessous.\n• <Première copie uniquement> **(par défaut)** = un bonus global par type emblématique.\n• <Aucun bonus global> = aucun bonus des bâtiments emblématiques industriels.\n• <Cumul normal du jeu> = chaque exemplaire placé ajoute son bonus.\nNote : <le texte vert des bonus> reste visible même si le bonus est désactivé, car il fait partie de la description.", // 71
             "Bureaux global", // 72
-            "Bonus globaux des bâtiments emblématiques **de bureaux**. La zone du bâtiment détermine la règle.\n• <Première copie uniquement> **(par défaut)** = un bonus global par type emblématique.\n• <Aucun bonus global> = aucun bonus des bâtiments emblématiques de bureaux.\n• <Cumul normal du jeu> = chaque exemplaire placé ajoute son bonus.\nNote : <le texte vert des bonus> reste visible dans la fiche même si le bonus est désactivé. Il fait partie de la description du bâtiment.", // 73
+            "Bonus globaux des bâtiments emblématiques **de bureaux**. La zone du bâtiment détermine la règle.\n• <Première copie uniquement> **(par défaut)** = un bonus global par type emblématique.\n• <Aucun bonus global> = aucun bonus des bâtiments emblématiques de bureaux.\n• <Cumul normal du jeu> = chaque exemplaire placé ajoute son bonus.\nNote : <le texte vert des bonus> reste visible même si le bonus est désactivé, car il fait partie de la description.", // 73
             "Autres uniques global", // 74
             "Bonus globaux des bâtiments uniques qui ne sont **pas** des emblématiques zonés.\nPar exemple hôtel de ville, banques municipales et bâtiments administratifs uniques.\n• <Première copie uniquement> **(par défaut)** = un bonus global par type.\n• <Aucun bonus global> = aucun bonus de ces bâtiments.\n• <Cumul normal du jeu> = chaque exemplaire ajoute son bonus. Les copies supplémentaires nécessitent <Autoriser plusieurs copies>.\nLes services ordinaires non uniques ne sont jamais modifiés.", // 75
             "Attractivité de la ville", // 76
@@ -130,12 +127,14 @@ namespace UniqueBuildings
             "PASS | {0} | {1}", // 85
             "CHECK – voir journal | {0} | {1}", // 86
             "Attractivité et effets de proximité", // 87
-            "Masquer globalement les pop-ups emblématiques", // 88
+            "Masquer tous les pop-ups emblématiques", // 88
             "Masque tous les pop-ups de déblocage des bâtiments emblématiques (désactivé par défaut) :\n- Inclut RSB, le jeu de base, les DLC et les packs régionaux, par exemple Iceflake Arena et les bâtiments du pack Royaume-Uni.\n- Fonctionne même sans le déblocage de RSB. Inutile d'activer le masquage du déblocage en masse.\n- **Sans effet sur :** les pop-ups de jalons et de niveaux de parc restent visibles s'ils sont activés dans les options du jeu.", // 89
 
-            // Visitor capacity report (untranslated)
-            "Visitor capacity report to log", // 90
-            "For Debugging:\nMeasures how many leisure visitor slots Signature buildings hold, and which of them have a visitor capacity the mod could change.\nReads only; changes no settings, prefabs or capacities.\nLoad a city first.", // 91
+            // Visitor capacity diagnostics
+            "Rapport de capacité dans le journal", // 90
+            "Pour le débogage :\nMesure les places de loisirs des bâtiments emblématiques et les capacités modifiables par le mod.\nLecture seule, aucun changement. Chargez d'abord une ville.", // 91
+            "Mesurer la capacité chaque heure", // 92
+            "Pour le débogage :\nUne ligne par heure de jeu : lieux, places et visiteurs présents, séparés en bâtiments emblématiques, ordinaires et mixtes.\nPour un suivi prolongé, pas un instantané. Lecture seule ; s'arrête au rechargement du mod.", // 93
         };
 
         public LocaleFR(UniqueBldgSettings setting)

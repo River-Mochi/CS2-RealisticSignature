@@ -7,7 +7,7 @@
 // ================= </copyright> ======================
 
 // File: Localization/LocaleDE.cs
-// All 64 translation entries follow LocaleEN.cs order via LocaleTranslatedSource.
+// Numbered translation entries map to LocaleEN.cs via LocaleTranslatedSource.
 
 namespace UniqueBuildings
 {
@@ -31,17 +31,17 @@ namespace UniqueBuildings
             "Debug / Protokoll", // 8
 
             // Signature Bonuses
-            "Stadtweite Boni einzigartiger Gebäude", // 9
-            "• <Nur erstes Exemplar> **(Standard)** = eine stadtweite Bonusquelle je einzigartigem oder Signaturgebäudetyp.\n• <Keine stadtweiten Boni> = allgemeine stadtweite Boni dieser Gebäude deaktivieren. Attraktivität ist separat.\n• <Vanilla-Stapelung> = jedes platzierte Exemplar zählt.\nHinweis: <Grüner Bonustext> im Gebäudefenster bleibt auch bei deaktiviertem Bonus sichtbar. Er gehört zur Gebäudebeschreibung.\nSiehe **Status** für Anzahlen oder **Über > Statusbericht ins Log** für tatsächliche Stadtmodifikatoren.", // 10
+            "Stadtweite Boni", // 9
+            "• <Nur erstes Exemplar> **(Standard)** = eine stadtweite Bonusquelle je einzigartigem oder Signaturgebäudetyp.\n• <Keine stadtweiten Boni> = allgemeine stadtweite Boni dieser Gebäude deaktivieren. Attraktivität ist separat.\n• <Vanilla-Stapelung> = jedes platzierte Exemplar zählt.\nHinweis: <Grüner Bonustext> bleibt auch bei deaktiviertem Bonus sichtbar; er gehört zur Gebäudebeschreibung.\nSiehe **Status** für Anzahlen oder **Über > Statusbericht ins Log** für tatsächliche Stadtmodifikatoren.", // 10
             "Nur erstes Exemplar", // 11
             "Keine stadtweiten Boni", // 12
             "Vanilla-Stapelung", // 13
 
             // Independent city-wide Attractiveness
             "Attraktivität stadtweit", // 14
-            "Eine Regel für stadtweite Attraktivität aller **einzigartigen und Signaturgebäude**, unabhängig von der Zone.\n• <Nur erste Kopie> **(Standard)** = ein Attraktivitätsbonus je geeignetem Typ.\n• <Vanilla-Stapelung> = jedes Exemplar trägt bei.\n• <Kein Attraktivitätsbonus> = stadtweite Attraktivität dieser Gebäude wird ignoriert.\n**Attraktivität lockt Touristen an.** Die eigene Attraktivität jedes Gebäudes bleibt unverändert.\nHinweis: <Grüner Bonustext> im Gebäudefenster bleibt auch bei deaktiviertem Bonus sichtbar. Er gehört zur Gebäudebeschreibung.", // 15
+            "Eine Regel für stadtweite Attraktivität aller **einzigartigen und Signaturgebäude**, unabhängig von der Zone.\n• <Nur erstes Exemplar> **(Standard)** = ein Attraktivitätsbonus je geeignetem Typ.\n• <Vanilla-Stapelung> = jedes Exemplar trägt bei.\n• <Kein Attraktivitätsbonus> = stadtweite Attraktivität dieser Gebäude wird ignoriert.\n**Attraktivität lockt Touristen an.** Die eigene Attraktivität jedes Gebäudes bleibt unverändert.\nHinweis: <Grüner Bonustext> bleibt auch bei deaktiviertem Bonus sichtbar; er gehört zur Gebäudebeschreibung.", // 15
             "Stadtweite Einstellung übernehmen", // 16
-            "Nur erste Kopie", // 17
+            "Nur erstes Exemplar", // 17
             "Vanilla-Stapelung", // 18
             "Kein Attraktivitätsbonus", // 19
 
@@ -65,21 +65,18 @@ namespace UniqueBuildings
             "**EIN (Standard)** = <freie Sicht auf Gebäude>: beim Platzieren einzigartiger oder Signaturgebäude keine automatische Abdunklung, farbige Kartenansicht oder Infoview.\n**AUS** = normale automatische Infoviews.\nDie Infoansicht lässt sich weiterhin manuell öffnen. <Toggle Overlays> hat Vorrang.", // 32
 
             // Status
-            "Platzierungsregel für einzigartige Objekte", // 33
+            "Platzierungsregel einzigartiger Gebäude", // 33
             "**Mehrere Exemplare erlaubt** = Einmal-pro-Stadt-Sperre deaktiviert.\n**Nur eines pro Typ** = Normale Sperre aktiv.\n<Anarchy> kann unabhängig davon mehrere Exemplare erlauben.\n**Unbegrenzte Exemplare weiterhin möglich** = Die Einzigartigkeitsbeschränkung ist weiterhin aus. Ein anderer Mod könnte sie beeinflussen; die Ursache ist nicht bestätigt.\nDie Platzierungsregel sagt nichts über aktive Stadtboni aus.", // 34
             "Signaturgebäude", // 35
             "**Gebäude** = alle platzierten Signaturgebäude.\n**Typen** = unterschiedliche Signaturtypen.\n<Extra-Kopien> = weitere Exemplare über das erste hinaus.\nAuch Gebäude ohne Stadtbonus zählen.", // 36
             "Stadtweite Boni von Signaturgebäuden", // 37
-            "**Aktiv / Gesamt** = gemäß Gruppenregeln berücksichtigte Signatur-Bonusquellen / alle in der Stadt gefundenen.\n<Blockiert> = durch Gruppenregeln ausgeschlossen, nicht alle zusätzlichen Gebäude.\n**Attraktivität ist unabhängig:** blockierte Quellen können weiter Attraktivität beitragen, wenn ihre Regel es erlaubt.\nNahbereichseffekte und eigene Gebäudeattraktivität sind separat.", // 38
-
+            "**Aktiv / Gesamt** = gemäß Gruppenregeln berücksichtigte Signatur-Bonusquellen / alle in der Stadt gefundenen.\n<gesperrt> = durch Gruppenregeln ausgeschlossen, nicht alle zusätzlichen Gebäude.\n**Attraktivität ist unabhängig:** blockierte Quellen können weiter Attraktivität beitragen, wenn ihre Regel es erlaubt.\nNahbereichseffekte und eigene Gebäudeattraktivität sind separat.", // 38
             // Other Unique city-wide bonuses
             "Stadtweite Boni der anderen einzigartigen Gebäude", // 39
-            "Stadtweite Boni anderer einzigartiger Gebäude, z. B. Rathaus.\n**Aktiv / Gesamt** = gemäß Gruppenregel berücksichtigte / gefundene Quellen.\n<Blockiert> = durch die Regel ausgeschlossen. Normale, nicht einzigartige Dienste zählen nicht.", // 40
-
+            "Stadtweite Boni anderer einzigartiger Gebäude, z. B. Rathaus.\n**Aktiv / Gesamt** = gemäß Gruppenregel berücksichtigte / gefundene Quellen.\n<gesperrt> = durch die Regel ausgeschlossen. Normale, nicht einzigartige Dienste zählen nicht.", // 40
             // Redundant mods
             "Überflüssige Mods erkannt", // 41
-            "**Keine** = kein bekannter Mod mit derselben Mehrfachplatzierungsfunktion erkannt.\n<Anarchy> ist kompatibel und wird hier nicht angezeigt.\nAndere Mods für unbegrenzte einzigartige Gebäude können sich überschneiden.", // 42
-
+            "**Keine** = kein bekannter Mod mit derselben Mehrfachplatzierungsfunktion erkannt.\n<Anarchy> ist kompatibel und wird hier nicht angezeigt.\nEntferne andere Mods für unbegrenzt viele einzigartige Gebäude, um Überschneidungen zu vermeiden.", // 42
             // Localized Status values (not translated in log reports)
             "Noch keine Stadt geladen", // 43
             "Wird geladen…", // 44
@@ -101,7 +98,7 @@ namespace UniqueBuildings
             "Statusbericht ins Log", // 58
             "Schreibt den aktuellen Stand der Signaturgebäude, stadtweiten Boni und Nahbereichseffekte ins Log.\nÄndert keine Einstellungen oder Effekte.\nZuerst eine Stadt laden.", // 59
             "Bonusmodi im Log vergleichen", // 60
-            "Testet vorübergehend alle stadtweiten und Nahbereichsmodi, während das Spiel im Optionsmenü pausiert ist.\nDanach werden deine gewählten Modi erneut angewendet.\nErgebnisse stehen im Mod-Log.\nZuerst eine Stadt laden.", // 61
+            "Zur Fehlersuche:\nTestet vorübergehend alle stadtweiten und Nahbereichsmodi, während das Spiel im Optionsmenü pausiert ist.\nDanach werden deine gewählten Modi erneut angewendet.\nErgebnisse stehen im Mod-Log.\nZuerst eine Stadt laden.", // 61
             "Protokoll öffnen", // 62
             "Öffnet die Protokolldatei des Mods oder andernfalls den Protokollordner.", // 63
 
@@ -109,17 +106,17 @@ namespace UniqueBuildings
             "Status", // 64
             "Andere einzigartige Gebäude", // 65
             "Wohnen stadtweit", // 66
-            "Stadtweite Boni von **Wohn-Signaturgebäuden**. Die Gebäudezone bestimmt die Regel.\n• <Nur erstes Exemplar> **(Standard)** = ein stadtweiter Bonus je Signaturtyp.\n• <Keine stadtweiten Boni> = keine Boni von Wohn-Signaturgebäuden.\n• <Vanilla-Stapelung> = jedes platzierte Exemplar gibt seinen Bonus.\nHinweis: <Grüner Bonustext> im Gebäudefenster bleibt auch bei deaktiviertem Bonus sichtbar. Er gehört zur Gebäudebeschreibung.", // 67
+            "Stadtweite Boni von **Wohn-Signaturgebäuden**. Die Gebäudezone bestimmt die Regel.\n• <Nur erstes Exemplar> **(Standard)** = ein stadtweiter Bonus je Signaturtyp.\n• <Keine stadtweiten Boni> = keine Boni von Wohn-Signaturgebäuden.\n• <Vanilla-Stapelung> = jedes platzierte Exemplar gibt seinen Bonus.\nHinweis: <Grüner Bonustext> bleibt auch bei deaktiviertem Bonus sichtbar; er gehört zur Gebäudebeschreibung.", // 67
             "Gewerbe stadtweit", // 68
-            "Stadtweite Boni von **Gewerbe-Signaturgebäuden**. Die Gebäudezone bestimmt die Regel.\n• <Nur erstes Exemplar> **(Standard)** = ein stadtweiter Bonus je Signaturtyp.\n• <Keine stadtweiten Boni> = keine Boni von Gewerbe-Signaturgebäuden.\n• <Vanilla-Stapelung> = jedes platzierte Exemplar gibt seinen Bonus.\nHinweis: <Grüner Bonustext> im Gebäudefenster bleibt auch bei deaktiviertem Bonus sichtbar. Er gehört zur Gebäudebeschreibung.", // 69
+            "Stadtweite Boni von **Gewerbe-Signaturgebäuden**. Die Gebäudezone bestimmt die Regel.\n• <Nur erstes Exemplar> **(Standard)** = ein stadtweiter Bonus je Signaturtyp.\n• <Keine stadtweiten Boni> = keine Boni von Gewerbe-Signaturgebäuden.\n• <Vanilla-Stapelung> = jedes platzierte Exemplar gibt seinen Bonus.\nHinweis: <Grüner Bonustext> bleibt auch bei deaktiviertem Bonus sichtbar; er gehört zur Gebäudebeschreibung.", // 69
             "Industrie stadtweit", // 70
-            "Stadtweite Boni von **Industrie-Signaturgebäuden**. Büro-Signaturgebäude haben unten ihre eigene Regel.\n• <Nur erstes Exemplar> **(Standard)** = ein stadtweiter Bonus je Signaturtyp.\n• <Keine stadtweiten Boni> = keine Boni von Industrie-Signaturgebäuden.\n• <Vanilla-Stapelung> = jedes platzierte Exemplar gibt seinen Bonus.\nHinweis: <Grüner Bonustext> im Gebäudefenster bleibt auch bei deaktiviertem Bonus sichtbar. Er gehört zur Gebäudebeschreibung.", // 71
+            "Stadtweite Boni von **Industrie-Signaturgebäuden**. Büro-Signaturgebäude haben unten ihre eigene Regel.\n• <Nur erstes Exemplar> **(Standard)** = ein stadtweiter Bonus je Signaturtyp.\n• <Keine stadtweiten Boni> = keine Boni von Industrie-Signaturgebäuden.\n• <Vanilla-Stapelung> = jedes platzierte Exemplar gibt seinen Bonus.\nHinweis: <Grüner Bonustext> bleibt auch bei deaktiviertem Bonus sichtbar; er gehört zur Gebäudebeschreibung.", // 71
             "Büros stadtweit", // 72
-            "Stadtweite Boni von **Büro-Signaturgebäuden**. Die Gebäudezone bestimmt die Regel.\n• <Nur erstes Exemplar> **(Standard)** = ein stadtweiter Bonus je Signaturtyp.\n• <Keine stadtweiten Boni> = keine Boni von Büro-Signaturgebäuden.\n• <Vanilla-Stapelung> = jedes platzierte Exemplar gibt seinen Bonus.\nHinweis: <Grüner Bonustext> im Gebäudefenster bleibt auch bei deaktiviertem Bonus sichtbar. Er gehört zur Gebäudebeschreibung.", // 73
+            "Stadtweite Boni von **Büro-Signaturgebäuden**. Die Gebäudezone bestimmt die Regel.\n• <Nur erstes Exemplar> **(Standard)** = ein stadtweiter Bonus je Signaturtyp.\n• <Keine stadtweiten Boni> = keine Boni von Büro-Signaturgebäuden.\n• <Vanilla-Stapelung> = jedes platzierte Exemplar gibt seinen Bonus.\nHinweis: <Grüner Bonustext> bleibt auch bei deaktiviertem Bonus sichtbar; er gehört zur Gebäudebeschreibung.", // 73
             "Andere einzigartige stadtweit", // 74
             "Stadtweite Boni einzigartiger Gebäude, die **keine** zonierten Signaturgebäude sind.\nZum Beispiel Rathaus, Stadtbanken und einzigartige Verwaltungsgebäude.\n• <Nur erstes Exemplar> **(Standard)** = ein Stadtbonus je Gebäudetyp.\n• <Keine stadtweiten Boni> = keine Boni dieser Gebäude.\n• <Vanilla-Stapelung> = jedes Exemplar gibt seinen Bonus. Weitere Exemplare benötigen <Mehrere Exemplare erlauben>.\nNormale, nicht einzigartige Dienste bleiben unverändert.", // 75
             "Stadtweite Attraktivität", // 76
-            "• <Nur erste Kopie> = ein stadtweiter Attraktivitätsbonus je geeignetem einzigartigem oder Signaturtyp.\n• <Vanilla-Stapelung> = jedes Exemplar trägt bei.\n• <Kein Attraktivitätsbonus> = Beiträge geeigneter einzigartiger und Signaturgebäude deaktiviert.\n**Zeigt die gewählte Regel, keinen Bonuswert.**\nTatsächliche Stadtmodifikatoren: **Über > Statusbericht ins Log**. Grüne Gebäudebeschreibungen bleiben unverändert.", // 77
+            "• <Nur erstes Exemplar> = ein stadtweiter Attraktivitätsbonus je geeignetem einzigartigem oder Signaturtyp.\n• <Vanilla-Stapelung> = jedes Exemplar trägt bei.\n• <Kein Attraktivitätsbonus> = Beiträge geeigneter einzigartiger und Signaturgebäude deaktiviert.\n**Zeigt die gewählte Regel, keinen Bonuswert.**\nTatsächliche Stadtmodifikatoren: **Über > Statusbericht ins Log**. Grüne Gebäudebeschreibungen bleiben unverändert.", // 77
             "Parkbezirksboni", // 78
             "Stadtweite Boni von Parkbezirken (neu in 1.7). Dieser Mod <reduziert sie nicht>.\nErforderlich sind eine passende Parkbezirksrichtlinie und passende Parkgebäude im Bezirk:\n**Zoo-Abschlüsse** = Zoos (College/Universität), **Wartung** = Vergnügungsanlagen, **Krankheit** = Naturreservate, **Steuertoleranz** = Stadtparks, **Parkstolz** = aufgestufte Parktypen.\nOriginalwerte inklusive Spielobergrenzen.", // 79
             "Stadtbonusprüfung", // 80
@@ -133,9 +130,11 @@ namespace UniqueBuildings
             "Signatur-Pop-ups global ausblenden", // 88
             "Alle Pop-ups zum Freischalten von Signaturgebäuden ausblenden (Standard AUS):\n- Gilt für RSB, das Grundspiel, DLCs und Region-Pakete, z. B. Iceflake Arena und Gebäude aus dem UK-Paket.\n- Gilt auch ohne RSBs Freischaltfunktion. Die Massenfreischalt-Option ist nicht nötig.\n- **Unverändert:** Meilenstein- und Parkstufenmeldungen erscheinen weiterhin, sofern in den Spieloptionen aktiviert.", // 89
 
-            // Visitor capacity report (untranslated)
-            "Visitor capacity report to log", // 90
-            "For Debugging:\nMeasures how many leisure visitor slots Signature buildings hold, and which of them have a visitor capacity the mod could change.\nReads only; changes no settings, prefabs or capacities.\nLoad a city first.", // 91
+            // Visitor capacity diagnostics
+            "Besucherkapazität ins Log", // 90
+            "Zur Fehlersuche:\nErmittelt die Freizeit-Besucherplätze von Signaturgebäuden und welche Kapazitäten der Mod ändern könnte.\nNur lesend, keine Änderungen. Zuerst eine Stadt laden.", // 91
+            "Besucherkapazität stündlich erfassen", // 92
+            "Zur Fehlersuche:\nPro Spielstunde eine Logzeile: Orte, Plätze und anwesende Besucher, getrennt nach Signatur-, normalen und gemischt genutzten Gebäuden.\nFür längere Messungen statt Momentaufnahmen. Nur lesend; nach Neuladen des Mods aus.", // 93
         };
 
         public LocaleDE(UniqueBldgSettings setting)

@@ -7,7 +7,7 @@
 // ================= </copyright> ======================
 
 // File: Localization/LocaleVI.cs
-// All 64 translation entries follow LocaleEN.cs order via LocaleTranslatedSource.
+// Numbered translation entries map to LocaleEN.cs via LocaleTranslatedSource.
 
 namespace UniqueBuildings
 {
@@ -31,15 +31,15 @@ namespace UniqueBuildings
             "Gỡ lỗi / Nhật ký", // 8
 
             // Signature Bonuses
-            "Thưởng toàn thành phố từ công trình độc đáo", // 9
-            "• <Chỉ bản đầu tiên> **(mặc định)** = một nguồn thưởng toàn thành phố cho mỗi loại công trình độc đáo hoặc đặc trưng.\n• <Không có thưởng toàn thành phố> = tắt thưởng chung toàn thành phố từ các công trình này. Sức hút tính riêng.\n• <Cộng dồn mặc định> = mọi bản sao đã đặt đều tính.\nLưu ý: <chữ thưởng màu xanh lá> trong bảng thông tin vẫn hiện dù đã tắt thưởng. Đây là một phần mô tả công trình.\nXem số lượng ở **Trạng thái** hoặc chỉ số điều chỉnh thực tế ở **Giới thiệu > Ghi báo cáo trạng thái vào nhật ký**.", // 10
+            "Thưởng toàn thành phố", // 9
+            "• <Chỉ bản đầu tiên> **(mặc định)** = một nguồn thưởng toàn thành phố cho mỗi loại công trình độc đáo hoặc đặc trưng.\n• <Không có thưởng toàn thành phố> = tắt thưởng chung toàn thành phố từ các công trình này. Sức hút tính riêng.\n• <Cộng dồn mặc định> = mọi bản sao đã đặt đều tính.\nLưu ý: <chữ thưởng màu xanh> vẫn hiện dù tắt thưởng vì là một phần mô tả công trình.\nXem số lượng ở **Trạng thái** hoặc chỉ số điều chỉnh thực tế ở **Giới thiệu > Ghi báo cáo trạng thái vào nhật ký**.", // 10
             "Chỉ bản đầu tiên", // 11
             "Không có thưởng toàn thành phố", // 12
             "Cộng dồn mặc định", // 13
 
             // Independent city-wide Attractiveness
             "Sức hút toàn thành phố", // 14
-            "Một quy tắc sức hút toàn thành phố cho **tất cả** công trình độc đáo và đặc trưng, bất kể phân khu.\n• <Chỉ bản đầu tiên> **(mặc định)** = một thưởng sức hút toàn thành phố cho mỗi loại đủ điều kiện.\n• <Cộng dồn mặc định> = mỗi bản sao đóng góp thưởng sức hút toàn thành phố.\n• <Không có thưởng sức hút> = bỏ qua sức hút toàn thành phố từ các công trình đủ điều kiện.\n**Sức hút thu hút du khách.** Sức hút riêng của mỗi công trình không đổi.\nLưu ý: <chữ thưởng màu xanh lá> trong bảng thông tin vẫn hiện dù đã tắt thưởng. Đây là một phần mô tả công trình.", // 15
+            "Một quy tắc sức hút toàn thành phố cho **tất cả** công trình độc đáo và đặc trưng, bất kể phân khu.\n• <Chỉ bản đầu tiên> **(mặc định)** = một thưởng sức hút toàn thành phố cho mỗi loại đủ điều kiện.\n• <Cộng dồn mặc định> = mỗi bản sao đóng góp thưởng sức hút toàn thành phố.\n• <Không có thưởng sức hút> = bỏ qua sức hút toàn thành phố từ các công trình đủ điều kiện.\n**Sức hút thu hút du khách.** Sức hút riêng của mỗi công trình không đổi.\nLưu ý: <chữ thưởng màu xanh> vẫn hiện dù tắt thưởng vì là một phần mô tả công trình.", // 15
             "Theo cài đặt toàn thành phố", // 16
             "Chỉ bản đầu tiên", // 17
             "Cộng dồn mặc định", // 18
@@ -65,21 +65,18 @@ namespace UniqueBuildings
             "**BẬT (mặc định)** = <nhìn rõ công trình>: không tự làm tối, hiện bản đồ màu hoặc mở bảng thông tin khi đặt công trình độc đáo hoặc đặc trưng.\n**TẮT** = trở về cách hiển thị tự động bình thường.\nBạn vẫn có thể tự mở bảng thông tin bất cứ lúc nào. <Toggle Overlays> được ưu tiên.", // 32
 
             // Status
-            "Quy tắc đặt đối tượng độc đáo", // 33
+            "Quy tắc đặt công trình độc đáo", // 33
             "**Cho phép nhiều bản sao** = Bỏ giới hạn một công trình mỗi thành phố.\n**Mỗi loại một công trình** = Áp dụng giới hạn bình thường.\n<Anarchy> cũng có thể độc lập cho phép nhiều bản sao.\n**Vẫn cho phép đặt nhiều bản sao** = Giới hạn vẫn bị tắt. Có thể do mod khác, nhưng chưa xác định nguyên nhân.\nQuy tắc đặt công trình không cho biết phần thưởng toàn thành phố nào đang hoạt động.", // 34
             "Công trình đặc trưng", // 35
             "**Đã xây** = tổng công trình đặc trưng.\n**Loại** = số kiểu công trình khác nhau.\n<Bản thêm> = bản sau công trình đầu mỗi loại.\nGồm cả công trình không có thưởng toàn thành phố.", // 36
             "Thưởng toàn thành phố từ công trình đặc trưng", // 37
-            "**Đang hoạt động / Tổng** = nguồn thưởng toàn thành phố của công trình đặc trưng được tính theo quy tắc nhóm / tìm thấy trong thành phố.\n<Bị chặn> = nguồn bị loại theo quy tắc nhóm, không phải mọi công trình thêm.\n**Sức hút độc lập:** nguồn bị chặn vẫn có thể góp sức hút nếu quy tắc cho phép.\nHiệu ứng xung quanh và sức hút riêng của công trình tính riêng.", // 38
-
+            "**Đang hoạt động / Tổng** = nguồn thưởng toàn thành phố của công trình đặc trưng được tính theo quy tắc nhóm / tìm thấy trong thành phố.\n<chặn> = nguồn bị loại theo quy tắc nhóm, không phải mọi công trình thêm.\n**Sức hút độc lập:** nguồn bị chặn vẫn có thể góp sức hút nếu quy tắc cho phép.\nHiệu ứng xung quanh và sức hút riêng của công trình tính riêng.", // 38
             // Other Unique city-wide bonuses
             "Thưởng toàn thành phố từ công trình độc đáo khác", // 39
-            "Thưởng toàn thành phố từ công trình độc đáo không phải công trình đặc trưng, như tòa thị chính.\n**Đang hoạt động / Tổng** = nguồn được tính theo quy tắc nhóm / tìm thấy.\n<Bị chặn> = nguồn bị loại theo quy tắc. Không tính dịch vụ thông thường không độc đáo.", // 40
-
+            "Thưởng toàn thành phố từ công trình độc đáo không phải công trình đặc trưng, như tòa thị chính.\n**Đang hoạt động / Tổng** = nguồn được tính theo quy tắc nhóm / tìm thấy.\n<chặn> = nguồn bị loại theo quy tắc. Không tính dịch vụ thông thường không độc đáo.", // 40
             // Redundant mods
             "Phát hiện mod trùng chức năng", // 41
-            "**Không có** = không phát hiện mod quen thuộc nào có cùng chức năng đặt nhiều công trình độc đáo.\n<Anarchy> tương thích nên không liệt kê.\nTránh dùng thêm mod có chức năng trùng lặp.", // 42
-
+            "**Không có** = không phát hiện mod quen thuộc nào có cùng chức năng đặt nhiều công trình độc đáo.\n<Anarchy> tương thích nên không liệt kê.\nGỡ các mod cho phép đặt vô hạn công trình độc đáo khác để tránh trùng chức năng.", // 42
             // Localized Status values (not translated in log reports)
             "Chưa tải thành phố", // 43
             "Đang tải…", // 44
@@ -101,7 +98,7 @@ namespace UniqueBuildings
             "Ghi báo cáo trạng thái vào nhật ký", // 58
             "Ghi số lượng công trình đặc trưng hiện tại, phần thưởng toàn thành phố và hiệu ứng lân cận vào nhật ký.\nKhông thay đổi cài đặt hoặc hiệu ứng.\nHãy tải thành phố trước.", // 59
             "So sánh các chế độ phần thưởng vào nhật ký", // 60
-            "Tạm thời thử tất cả chế độ phần thưởng toàn thành phố và hiệu ứng lân cận khi trò chơi đang tạm dừng trong Tùy chọn.\nSau đó áp dụng lại các chế độ bạn đã chọn.\nKết quả được ghi vào nhật ký mod.\nHãy tải thành phố trước.", // 61
+            "Dùng để gỡ lỗi:\nTạm thời thử tất cả chế độ phần thưởng toàn thành phố và hiệu ứng lân cận khi trò chơi đang tạm dừng trong Tùy chọn.\nSau đó áp dụng lại các chế độ bạn đã chọn.\nKết quả được ghi vào nhật ký mod.\nHãy tải thành phố trước.", // 61
             "Mở nhật ký", // 62
             "Mở tệp nhật ký của mod hoặc thư mục nhật ký nếu tệp không có.", // 63
 
@@ -109,13 +106,13 @@ namespace UniqueBuildings
             "Trạng thái", // 64
             "Công trình độc đáo khác", // 65
             "Nhà ở toàn thành phố", // 66
-            "Thưởng toàn thành phố từ công trình đặc trưng **nhà ở**. Phân khu của công trình quyết định quy tắc.\n• <Chỉ bản đầu tiên> **(mặc định)** = một thưởng toàn thành phố cho mỗi loại công trình đặc trưng.\n• <Không có thưởng toàn thành phố> = không có thưởng từ công trình đặc trưng nhà ở.\n• <Cộng dồn mặc định> = mỗi bản sao đã đặt cộng thưởng của nó.\nLưu ý: <chữ thưởng màu xanh lá> trong bảng thông tin vẫn hiện dù đã tắt thưởng. Đây là một phần mô tả công trình.", // 67
+            "Thưởng toàn thành phố từ công trình đặc trưng **nhà ở**. Phân khu của công trình quyết định quy tắc.\n• <Chỉ bản đầu tiên> **(mặc định)** = một thưởng toàn thành phố cho mỗi loại công trình đặc trưng.\n• <Không có thưởng toàn thành phố> = không có thưởng từ công trình đặc trưng nhà ở.\n• <Cộng dồn mặc định> = mỗi bản sao đã đặt cộng thưởng của nó.\nLưu ý: <chữ thưởng màu xanh> vẫn hiện dù tắt thưởng vì là một phần mô tả công trình.", // 67
             "Thương mại toàn thành phố", // 68
-            "Thưởng toàn thành phố từ công trình đặc trưng **thương mại**. Phân khu của công trình quyết định quy tắc.\n• <Chỉ bản đầu tiên> **(mặc định)** = một thưởng toàn thành phố cho mỗi loại công trình đặc trưng.\n• <Không có thưởng toàn thành phố> = không có thưởng từ công trình đặc trưng thương mại.\n• <Cộng dồn mặc định> = mỗi bản sao đã đặt cộng thưởng của nó.\nLưu ý: <chữ thưởng màu xanh lá> trong bảng thông tin vẫn hiện dù đã tắt thưởng. Đây là một phần mô tả công trình.", // 69
+            "Thưởng toàn thành phố từ công trình đặc trưng **thương mại**. Phân khu của công trình quyết định quy tắc.\n• <Chỉ bản đầu tiên> **(mặc định)** = một thưởng toàn thành phố cho mỗi loại công trình đặc trưng.\n• <Không có thưởng toàn thành phố> = không có thưởng từ công trình đặc trưng thương mại.\n• <Cộng dồn mặc định> = mỗi bản sao đã đặt cộng thưởng của nó.\nLưu ý: <chữ thưởng màu xanh> vẫn hiện dù tắt thưởng vì là một phần mô tả công trình.", // 69
             "Công nghiệp toàn thành phố", // 70
-            "Thưởng toàn thành phố từ công trình đặc trưng **công nghiệp**. Văn phòng có quy tắc riêng bên dưới.\n• <Chỉ bản đầu tiên> **(mặc định)** = một thưởng toàn thành phố cho mỗi loại công trình đặc trưng.\n• <Không có thưởng toàn thành phố> = không có thưởng từ công trình đặc trưng công nghiệp.\n• <Cộng dồn mặc định> = mỗi bản sao đã đặt cộng thưởng của nó.\nLưu ý: <chữ thưởng màu xanh lá> trong bảng thông tin vẫn hiện dù đã tắt thưởng. Đây là một phần mô tả công trình.", // 71
+            "Thưởng toàn thành phố từ công trình đặc trưng **công nghiệp**. Văn phòng có quy tắc riêng bên dưới.\n• <Chỉ bản đầu tiên> **(mặc định)** = một thưởng toàn thành phố cho mỗi loại công trình đặc trưng.\n• <Không có thưởng toàn thành phố> = không có thưởng từ công trình đặc trưng công nghiệp.\n• <Cộng dồn mặc định> = mỗi bản sao đã đặt cộng thưởng của nó.\nLưu ý: <chữ thưởng màu xanh> vẫn hiện dù tắt thưởng vì là một phần mô tả công trình.", // 71
             "Văn phòng toàn thành phố", // 72
-            "Thưởng toàn thành phố từ công trình đặc trưng **văn phòng**. Phân khu của công trình quyết định quy tắc.\n• <Chỉ bản đầu tiên> **(mặc định)** = một thưởng toàn thành phố cho mỗi loại công trình đặc trưng.\n• <Không có thưởng toàn thành phố> = không có thưởng từ công trình đặc trưng văn phòng.\n• <Cộng dồn mặc định> = mỗi bản sao đã đặt cộng thưởng của nó.\nLưu ý: <chữ thưởng màu xanh lá> trong bảng thông tin vẫn hiện dù đã tắt thưởng. Đây là một phần mô tả công trình.", // 73
+            "Thưởng toàn thành phố từ công trình đặc trưng **văn phòng**. Phân khu của công trình quyết định quy tắc.\n• <Chỉ bản đầu tiên> **(mặc định)** = một thưởng toàn thành phố cho mỗi loại công trình đặc trưng.\n• <Không có thưởng toàn thành phố> = không có thưởng từ công trình đặc trưng văn phòng.\n• <Cộng dồn mặc định> = mỗi bản sao đã đặt cộng thưởng của nó.\nLưu ý: <chữ thưởng màu xanh> vẫn hiện dù tắt thưởng vì là một phần mô tả công trình.", // 73
             "Độc đáo khác toàn thành phố", // 74
             "Thưởng toàn thành phố từ công trình độc đáo **không** phải công trình đặc trưng theo phân khu.\nGồm tòa thị chính, ngân hàng thành phố và công trình hành chính độc đáo.\n• <Chỉ bản đầu tiên> **(mặc định)** = một thưởng toàn thành phố cho mỗi loại công trình.\n• <Không có thưởng toàn thành phố> = không có thưởng từ các công trình này.\n• <Cộng dồn mặc định> = mỗi bản sao cộng thưởng. Bản sao thêm cần <Cho phép nhiều bản sao>.\nKhông thay đổi dịch vụ thông thường không độc đáo.", // 75
             "Sức hút của thành phố", // 76
@@ -130,12 +127,14 @@ namespace UniqueBuildings
             "PASS | {0} | {1}", // 85
             "CHECK – xem nhật ký | {0} | {1}", // 86
             "Sức hút và hiệu ứng lân cận", // 87
-            "Ẩn toàn bộ thông báo công trình đặc trưng", // 88
+            "Ẩn mọi thông báo mở khóa đặc trưng", // 88
             "Ẩn mọi thông báo mở khóa công trình đặc trưng (mặc định TẮT):\n- Bao gồm RSB, game gốc, DLC và gói khu vực, ví dụ Iceflake Arena và các công trình trong gói Vương quốc Anh.\n- Hoạt động ngay cả khi không dùng tính năng mở khóa của RSB. Không cần bật tùy chọn ẩn thông báo mở khóa hàng loạt.\n- **Không ảnh hưởng:** thông báo mốc phát triển và lên cấp công viên vẫn hiện nếu được bật trong tùy chọn trò chơi.", // 89
 
-            // Visitor capacity report (untranslated)
-            "Visitor capacity report to log", // 90
-            "For Debugging:\nMeasures how many leisure visitor slots Signature buildings hold, and which of them have a visitor capacity the mod could change.\nReads only; changes no settings, prefabs or capacities.\nLoad a city first.", // 91
+            // Visitor capacity diagnostics
+            "Ghi sức chứa khách vào nhật ký", // 90
+            "Dùng để gỡ lỗi:\nĐo số chỗ giải trí của công trình đặc trưng và sức chứa mà mod có thể điều chỉnh.\nChỉ đọc, không thay đổi gì. Hãy tải thành phố trước.", // 91
+            "Đo sức chứa mỗi giờ", // 92
+            "Dùng để gỡ lỗi:\nMỗi giờ trong game ghi một dòng: địa điểm, số chỗ và khách hiện có, chia theo công trình đặc trưng, thường và hỗn hợp.\nDùng để đo dài hạn. Chỉ đọc; tự tắt khi tải lại mod.", // 93
         };
 
         public LocaleVI(UniqueBldgSettings setting)
