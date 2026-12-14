@@ -23,7 +23,7 @@ namespace UniqueBuildings
     public sealed partial class SignatureVisitorCapacitySystem
     {
         // Enough rows to judge the split without flooding the log.
-        private const int MaxListedVenues = 40;
+        private const int MaxListedVenues = 120;
 
         public void RunCapacityReport()
         {
@@ -62,6 +62,7 @@ namespace UniqueBuildings
             }
 
             AppendTotals(readings, report);
+            AppendOccupancyDistribution(readings, report);
             AppendSignatureVenues(readings, report);
             AppendNotes(readings, report);
 
@@ -169,6 +170,123 @@ namespace UniqueBuildings
                 $"({Share(signatureOwnCapacity, cityCapacity)})");
         }
 
+        // Why this section exists: m_CapacityPenalty scores occupancy as a
+        // SHARE of seats, not free seats. A 180-seat Signature venue one third
+        // full scores quieter than a 5-seat mixed-use cafe with 2 visitors, so
+        // the big venue keeps winning leisure trips while the small one is
+        // penalised. This shows that spread instead of asserting it.
+        //
+        // Mixed-use rows are reported but must not be trusted as occupancy:
+        // LocationVisitor is a buffer on the BUILDING, so a mixed-use lot also
+        // counts residents upstairs. They are here to size the group only.
+        private void AppendOccupancyDistribution(
+            List<VisitorCapacityReading> readings,
+            StringBuilder report)
+        {
+            bool hasCurve = TryGetCrowdingCurve(
+                out LeisurePathfindParametersData curve);
+
+            // Upper edge of each bucket, as a share of capacity.
+            // Past 100% matters: the hard cap rejects only at
+            // m_CapacityHardCapMultiplier (shipped 2.0), so venues between one
+            // and two capacities are still candidates, just heavily penalised.
+            float[] edges =
+            {
+                0f, 0.25f, 0.50f, 0.75f, 0.99f, 1.49f, 1.99f, float.MaxValue,
+            };
+            string[] names =
+            {
+                "empty    0%", "  1 -  25%", " 26 -  50%", " 51 -  75%",
+                " 76 -  99%", "100 - 149%", "150 - 199%", "200%+ (cut)",
+            };
+
+            int groups = 3;  // 0 Signature, 1 ordinary standalone, 2 mixed-use
+            int[] venues = new int[edges.Length * groups];
+            long[] seats = new long[groups];
+            long[] present = new long[groups];
+            int[] groupVenues = new int[groups];
+            int atHardCap = 0;
+
+            HashSet<Entity> counted = new HashSet<Entity>();
+
+            foreach (VisitorCapacityReading reading in readings)
+            {
+                if (reading.Capacity <= 0)
+                    continue;
+
+                // Two providers can share one lot and one LocationVisitor
+                // buffer, so occupancy is a property of the location.
+                if (!counted.Add(reading.VisitLocation))
+                    continue;
+
+                int group = reading.IsMixed ? 2 : (reading.IsSignature ? 0 : 1);
+                float occupancy = (float)reading.Visitors / reading.Capacity;
+
+                int bucket = 0;
+                while (bucket < edges.Length - 1 && occupancy > edges[bucket])
+                    bucket++;
+
+                venues[(bucket * groups) + group]++;
+                groupVenues[group]++;
+                seats[group] += reading.Capacity;
+                present[group] += reading.Visitors;
+
+                if (hasCurve && occupancy >= curve.m_CapacityHardCapMultiplier)
+                    atHardCap++;
+            }
+
+            report.AppendLine();
+            report.AppendLine("OCCUPANCY DISTRIBUTION - venues counted once per lot");
+
+            if (hasCurve)
+            {
+                report.AppendLine(
+                    $"  Crowding curve: empty {F2(curve.m_CapacityPenalty.x)} " +
+                    $"-> full {F2(curve.m_CapacityPenalty.y)} | " +
+                    $"hard cap rejects at {F2(curve.m_CapacityHardCapMultiplier)} " +
+                    $"of capacity | venues at or past it: {atHardCap}");
+            }
+            else
+            {
+                report.AppendLine(
+                    "  Crowding curve: LeisurePathfindParametersData not loaded.");
+            }
+
+            report.AppendLine(
+                "  occupancy   | penalty  | Signature | ordinary | mixed-use");
+
+            for (int bucket = 0; bucket < edges.Length; bucket++)
+            {
+                // Representative occupancy: bucket mid, last bucket at full.
+                float low = bucket == 0 ? 0f : edges[bucket - 1];
+                float high = bucket == edges.Length - 1 ? 1f : edges[bucket];
+                float mid = bucket == 0 ? 0f : (low + high) / 2f;
+
+                string penalty = hasCurve
+                    ? F2(curve.GetCapacityPenalty(mid))
+                    : "n/a";
+
+                report.AppendLine(
+                    $"  {names[bucket]} | {penalty,8} | " +
+                    $"{venues[(bucket * groups) + 0],9} | " +
+                    $"{venues[(bucket * groups) + 1],8} | " +
+                    $"{venues[(bucket * groups) + 2],9}");
+            }
+
+            report.AppendLine(
+                $"  MEAN FILL (capacity weighted): " +
+                $"Signature {Share(present[0], seats[0])} of {seats[0]} seats | " +
+                $"ordinary {Share(present[1], seats[1])} of {seats[1]} seats | " +
+                $"mixed-use {Share(present[2], seats[2])} of {seats[2]} seats");
+            report.AppendLine(
+                $"  VENUES: Signature {groupVenues[0]} | " +
+                $"ordinary standalone {groupVenues[1]} | " +
+                $"mixed-use {groupVenues[2]}");
+            report.AppendLine(
+                "  NOTE: mixed-use counts residents upstairs in LocationVisitor, " +
+                "so treat its fill as an upper bound, not a measurement.");
+        }
+
         private void AppendSignatureVenues(
             List<VisitorCapacityReading> readings,
             StringBuilder report)
@@ -193,10 +311,19 @@ namespace UniqueBuildings
 
                 listed++;
                 string name = GetPrefabName(prefabs, reading.VisitLocationPrefab);
+
+                // Entity ids, so a venue can be jumped to with a scene
+                // explorer. The building is what a player looks for; the
+                // provider differs from it on PATH1, where it is the company.
+                string ids = reading.Provider == reading.VisitLocation
+                    ? $"bldg={reading.VisitLocation.Index}:{reading.VisitLocation.Version}"
+                    : $"bldg={reading.VisitLocation.Index}:{reading.VisitLocation.Version} " +
+                      $"company={reading.Provider.Index}:{reading.Provider.Version}";
+
                 string head =
-                    $"  {name} | {reading.Category} | {reading.LeisureType} | " +
-                    $"{reading.Resource} | seats={reading.Capacity} " +
-                    $"present={reading.Visitors}";
+                    $"  {name} | {ids} | {reading.Category} | " +
+                    $"{reading.LeisureType} | {reading.Resource} | " +
+                    $"seats={reading.Capacity} present={reading.Visitors}";
 
                 if (reading.Path == VisitorCapacityPath.RentedLot)
                 {
@@ -280,6 +407,15 @@ namespace UniqueBuildings
             return whole <= 0
                 ? "n/a"
                 : (100f * part / whole).ToString("F1", CultureInfo.InvariantCulture) + "%";
+        }
+
+        // Seat and visitor totals are summed as long, so they need their own
+        // overload; int calls still bind to the int version exactly.
+        private static string Share(long part, long whole)
+        {
+            return whole <= 0
+                ? "n/a"
+                : (100.0 * part / whole).ToString("F1", CultureInfo.InvariantCulture) + "%";
         }
 
         private static string F2(float value)
