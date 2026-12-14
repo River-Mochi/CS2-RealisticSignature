@@ -9,6 +9,9 @@
 // File: Systems/SignatureVisitorCapacitySystem.Sampling.cs
 // Hourly read-only occupancy sample, for long measurement runs. Writes nothing.
 
+// Debug builds only: this is the one diagnostic that keeps logging once
+// started, so a player must not switch it on by accident in a release build.
+#if DEBUG
 namespace UniqueBuildings
 {
     using System.Collections.Generic;
@@ -122,3 +125,4 @@ namespace UniqueBuildings
         }
     }
 }
+#endif

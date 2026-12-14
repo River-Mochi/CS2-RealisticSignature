@@ -423,6 +423,7 @@ namespace UniqueBuildings
             }
         }
 
+#if DEBUG
         private void SetLogVisitorCapacityHourly(bool value)
         {
             if (value && !IsCityLoaded())
@@ -436,6 +437,7 @@ namespace UniqueBuildings
                 "hourly sampling",
                 () => GetVisitorCapacitySystem()?.SetHourlySampling(value));
         }
+#endif
 
         [SettingsUIButtonGroup(DebugGroup)]
         [SettingsUIButton]
@@ -457,13 +459,15 @@ namespace UniqueBuildings
             }
         }
 
-        // Measurement aid for long runs: the report button is one instant,
-        // and occupancy moves across the day. Not persisted on purpose, so a
-        // player cannot leave it logging forever by accident.
+#if DEBUG
+        // Measurement aid for long runs: the report button is one instant, and
+        // occupancy moves across the day. Debug builds only, because it keeps
+        // writing once started; not persisted either.
         [SettingsUISection(AboutTab, DebugGroup)]
         [SettingsUISetter(typeof(UniqueBldgSettings), nameof(SetLogVisitorCapacityHourly))]
         [Exclude]
         public bool LogVisitorCapacityHourly { get; set; }
+#endif
 
         [SettingsUIButtonGroup(DebugGroup)]
         [SettingsUIButton]

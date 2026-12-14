@@ -122,13 +122,16 @@ namespace UniqueBuildings
 
         protected override void OnUpdate()
         {
-            if (!m_HourlySampling)
+#if DEBUG
+            if (m_HourlySampling)
             {
-                Enabled = false;
+                SampleIfHourChanged();
                 return;
             }
+#endif
 
-            SampleIfHourChanged();
+            // Nothing drives this system on its own: the report button calls in.
+            Enabled = false;
         }
 
         /// <summary>

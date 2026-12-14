@@ -35,7 +35,9 @@ NUM_ENTRIES = 94
 
 # Index 16 held the removed "Follow city-wide setting" option. It stays
 # reserved in every language file so later indexes never shift.
-RETIRED_ENTRIES = {16}
+# 16 is retired. 92 and 93 belong to the Debug-only hourly sampler: the rows
+# stay in every language file, but no release build maps them.
+RETIRED_ENTRIES = {16, 92, 93}
 
 
 def normalize_source_key(expression: str) -> str:
@@ -43,8 +45,30 @@ def normalize_source_key(expression: str) -> str:
     return key[len("LocaleEN."):] if key.startswith("LocaleEN.") else key
 
 
+def strip_debug_blocks(text: str) -> str:
+    """Drop #if DEBUG ... #endif regions.
+
+    Debug-only strings ship in no release build. Their rows stay in every
+    language file so later indexes never shift, and their indexes are listed
+    in RETIRED_ENTRIES instead.
+    """
+    out: list[str] = []
+    depth = 0
+    for line in text.splitlines(keepends=True):
+        stripped = line.strip()
+        if stripped.startswith("#if") and "DEBUG" in stripped:
+            depth += 1
+            continue
+        if depth and stripped.startswith("#endif"):
+            depth -= 1
+            continue
+        if depth == 0:
+            out.append(line)
+    return "".join(out)
+
+
 def load_dictionary(path: Path) -> list[tuple[str, str]]:
-    text = path.read_text(encoding="utf-8-sig")
+    text = strip_debug_blocks(path.read_text(encoding="utf-8-sig"))
     result = []
     for entry in dictionary_entries(dictionary_body(text)):
         key, value = split_entry(entry)

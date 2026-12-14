@@ -219,11 +219,14 @@ namespace UniqueBuildings
             updateSystem.UpdateAt<SignatureScanSystem>(
                 SystemUpdatePhase.PrefabUpdate);
 
-            // Read-only survey. Parked until the Debug tab asks for it, so the
-            // phase only matters for hourly sampling, which has to tick while
-            // the city is running.
+            // Read-only survey, parked until the Debug tab asks for it. Only
+            // Debug builds tick it, for hourly sampling.
             updateSystem.UpdateAt<SignatureVisitorCapacitySystem>(
+#if DEBUG
                 SystemUpdatePhase.GameSimulation);
+#else
+                SystemUpdatePhase.PrefabUpdate);
+#endif
 
             // Experimental non-Harmony alternative; ToolSystem reads
             // its selected tool's infoview after this phase completes.

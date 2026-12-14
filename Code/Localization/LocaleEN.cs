@@ -317,12 +317,14 @@ namespace UniqueBuildings
                     "Reads only; changes no settings, prefabs or capacities.\n" +
                     "Load a city first." },
 
+#if DEBUG
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.LogVisitorCapacityHourly)), "Sample visitor capacity hourly" },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.LogVisitorCapacityHourly)),
                     "For Debugging:\n" +
                     "Writes one short line to the log every in-game hour: venues, seats and visitors present, split into Signature, ordinary and mixed-use.\n" +
                     "Use it for long measurement runs, since visitor numbers rise and fall across the day while the one-off report is a single instant.\n" +
                     "Reads only; changes no settings, prefabs or capacities. Turns itself off when the mod reloads." },
+#endif
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.OpenLogButton)), "Open Log" },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.OpenLogButton)),
