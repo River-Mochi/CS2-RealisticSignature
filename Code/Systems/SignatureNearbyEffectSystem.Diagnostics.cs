@@ -45,6 +45,7 @@ namespace UniqueBuildings
             LogUtils.Info($"{Mod.ModTag} {report.ToString().TrimEnd()}");
         }
 
+#if DEBUG
         public void RunNearbyReport()
         {
             if (GameManager.instance?.gameMode.IsGame() != true)
@@ -191,6 +192,8 @@ namespace UniqueBuildings
             ReconcileNow(mode, "nearby report test", logResult: false);
             LogEffectCounts(mode, "TEST", report);
         }
+
+#endif
 
         private void LogEffectCounts(NearbySignatureMode mode, string phase, StringBuilder report)
         {

@@ -33,9 +33,9 @@ HIGHLIGHT = re.compile(r'<([^<>\n]+)>')
 NUM_ENTRIES = 94
 
 # Index 16 held the retired "Follow city-wide setting" option.
-# Keep its slot reserved. The hourly sampler is mapped only in Debug.
+# Keep its slot reserved. Comparison reports and hourly sampling are Debug-only.
 RETIRED_ENTRIES = {16}
-DEBUG_ONLY_ENTRIES = {92, 93}
+DEBUG_ONLY_ENTRIES = {60, 61, 92, 93}
 
 
 def normalize_source_key(expression: str) -> str:

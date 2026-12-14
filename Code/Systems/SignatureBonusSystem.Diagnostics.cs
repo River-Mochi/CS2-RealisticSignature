@@ -71,6 +71,7 @@ namespace UniqueBuildings
             LogUtils.Info($"{Mod.ModTag} {report.ToString().TrimEnd()}");
         }
 
+#if DEBUG
         public void RunBonusReport()
         {
             if (GameManager.instance?.gameMode.IsGame() != true)
@@ -161,6 +162,8 @@ namespace UniqueBuildings
             ReconcileNow(rules, "bonus report test", logResult: false);
             return LogSnapshot(rules, phase, title, report);
         }
+
+#endif
 
         private sealed class PrefabStats
         {
@@ -395,6 +398,7 @@ namespace UniqueBuildings
             };
         }
 
+#if DEBUG
         private static void LogDifference(string label, float2[] before, float2[] after,
             StringBuilder report, bool attractivenessOnly = false)
         {
@@ -454,5 +458,6 @@ namespace UniqueBuildings
             }
             return false;
         }
+#endif
     }
 }

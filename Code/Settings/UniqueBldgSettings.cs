@@ -402,6 +402,7 @@ namespace UniqueBuildings
             }
         }
 
+#if DEBUG
         [SettingsUIButtonGroup(DebugGroup)]
         [SettingsUIButton]
         [SettingsUISection(AboutTab, DebugGroup)]
@@ -423,7 +424,6 @@ namespace UniqueBuildings
             }
         }
 
-#if DEBUG
         private void SetLogVisitorCapacityHourly(bool value)
         {
             if (value && !IsCityLoaded())

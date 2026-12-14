@@ -302,6 +302,7 @@ namespace UniqueBuildings
                     "Does not change any settings or effects.\n" +
                     "Load a city first." },
 
+#if DEBUG
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.RunCompareBonusModesButton)), "Compare bonus modes to log" },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.RunCompareBonusModesButton)),
                     "For Debugging:\n" +
@@ -309,6 +310,8 @@ namespace UniqueBuildings
                     "Reapplies your selected modes when finished.\n" +
                     "Writes results to the mod log.\n" +
                     "Load a city first." },
+
+#endif
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(UniqueBldgSettings.RunVisitorCapacityReportButton)), "Visitor capacity report to log" },
                 { m_Setting.GetOptionDescLocaleID(nameof(UniqueBldgSettings.RunVisitorCapacityReportButton)),
