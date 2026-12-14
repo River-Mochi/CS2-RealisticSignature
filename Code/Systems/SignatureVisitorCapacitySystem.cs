@@ -115,13 +115,20 @@ namespace UniqueBuildings
             m_LeisurePathfindQuery =
                 GetEntityQuery(ComponentType.ReadOnly<LeisurePathfindParametersData>());
 
-            // On-demand only; the Debug button drives it.
+            // Idle until something asks for it: the Debug button calls in
+            // directly, and hourly sampling turns Enabled back on.
             Enabled = false;
         }
 
         protected override void OnUpdate()
         {
-            Enabled = false;
+            if (!m_HourlySampling)
+            {
+                Enabled = false;
+                return;
+            }
+
+            SampleIfHourChanged();
         }
 
         /// <summary>

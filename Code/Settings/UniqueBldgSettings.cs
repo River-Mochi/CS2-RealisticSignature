@@ -423,6 +423,20 @@ namespace UniqueBuildings
             }
         }
 
+        private void SetLogVisitorCapacityHourly(bool value)
+        {
+            if (value && !IsCityLoaded())
+            {
+                LogUtils.Warn($"{Mod.ModTag} Load a city before hourly sampling.");
+                LogVisitorCapacityHourly = false;
+                return;
+            }
+
+            RunReportSafely(
+                "hourly sampling",
+                () => GetVisitorCapacitySystem()?.SetHourlySampling(value));
+        }
+
         [SettingsUIButtonGroup(DebugGroup)]
         [SettingsUIButton]
         [SettingsUISection(AboutTab, DebugGroup)]
@@ -442,6 +456,14 @@ namespace UniqueBuildings
                 RunReportSafely("visitor capacity", () => GetVisitorCapacitySystem()?.RunCapacityReport());
             }
         }
+
+        // Measurement aid for long runs: the report button is one instant,
+        // and occupancy moves across the day. Not persisted on purpose, so a
+        // player cannot leave it logging forever by accident.
+        [SettingsUISection(AboutTab, DebugGroup)]
+        [SettingsUISetter(typeof(UniqueBldgSettings), nameof(SetLogVisitorCapacityHourly))]
+        [Exclude]
+        public bool LogVisitorCapacityHourly { get; set; }
 
         [SettingsUIButtonGroup(DebugGroup)]
         [SettingsUIButton]
