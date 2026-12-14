@@ -13,7 +13,6 @@ from __future__ import annotations
 import json
 import re
 import sys
-from collections import Counter
 from pathlib import Path
 
 from check_locales import (
@@ -33,11 +32,10 @@ INDEX = re.compile(r'^t\[(\d+)\]$')
 HIGHLIGHT = re.compile(r'<([^<>\n]+)>')
 NUM_ENTRIES = 94
 
-# Index 16 held the removed "Follow city-wide setting" option. It stays
-# reserved in every language file so later indexes never shift.
-# 16 is retired. 92 and 93 belong to the Debug-only hourly sampler: the rows
-# stay in every language file, but no release build maps them.
-RETIRED_ENTRIES = {16, 92, 93}
+# Index 16 held the retired "Follow city-wide setting" option.
+# Keep its slot reserved. The hourly sampler is mapped only in Debug.
+RETIRED_ENTRIES = {16}
+DEBUG_ONLY_ENTRIES = {92, 93}
 
 
 def normalize_source_key(expression: str) -> str:
@@ -45,30 +43,45 @@ def normalize_source_key(expression: str) -> str:
     return key[len("LocaleEN."):] if key.startswith("LocaleEN.") else key
 
 
-def strip_debug_blocks(text: str) -> str:
-    """Drop #if DEBUG ... #endif regions.
+def select_build(text: str, debug: bool) -> str:
+    """Select the C# locale source for Release or Debug.
 
-    Debug-only strings ship in no release build. Their rows stay in every
-    language file so later indexes never shift, and their indexes are listed
-    in RETIRED_ENTRIES instead.
+    Support DEBUG, !DEBUG, #else and nested blocks. Fail on unsupported
+    conditionals rather than silently validating the wrong configuration.
     """
     out: list[str] = []
-    depth = 0
-    for line in text.splitlines(keepends=True):
-        stripped = line.strip()
-        if stripped.startswith("#if") and "DEBUG" in stripped:
-            depth += 1
-            continue
-        if depth and stripped.startswith("#endif"):
-            depth -= 1
-            continue
-        if depth == 0:
+    active = True
+    stack: list[tuple[bool, bool, bool]] = []
+    for number, line in enumerate(text.splitlines(keepends=True), 1):
+        directive = line.split("//", 1)[0].strip()
+        if directive.startswith("#if"):
+            condition = directive[3:].strip()
+            if condition not in ("DEBUG", "!DEBUG"):
+                raise ValueError(f"line {number}: unsupported #if {condition}")
+            include = debug if condition == "DEBUG" else not debug
+            stack.append((active, include, False))
+            active = active and include
+        elif directive == "#else":
+            if not stack or stack[-1][2]:
+                raise ValueError(f"line {number}: unexpected #else")
+            parent, include, _ = stack.pop()
+            stack.append((parent, include, True))
+            active = parent and not include
+        elif directive == "#endif":
+            if not stack:
+                raise ValueError(f"line {number}: unexpected #endif")
+            active, _, _ = stack.pop()
+        elif directive.startswith("#elif"):
+            raise ValueError(f"line {number}: unsupported #elif")
+        elif active:
             out.append(line)
+    if stack:
+        raise ValueError("unclosed #if block")
     return "".join(out)
 
 
-def load_dictionary(path: Path) -> list[tuple[str, str]]:
-    text = strip_debug_blocks(path.read_text(encoding="utf-8-sig"))
+def load_dictionary(path: Path, debug: bool) -> list[tuple[str, str]]:
+    text = select_build(path.read_text(encoding="utf-8-sig"), debug)
     result = []
     for entry in dictionary_entries(dictionary_body(text)):
         key, value = split_entry(entry)
@@ -92,17 +105,20 @@ def load_array(path: Path) -> list[str]:
     return [value for _, value in rows]
 
 
-def check() -> int:
-    en_path = LOCALES / "LocaleEN.cs"
-    mapper_path = LOCALES / "LocaleTranslatedSource.cs"
-    english = load_dictionary(en_path)
-    mapped = load_dictionary(mapper_path)
+def check_mapping(
+    en_path: Path,
+    mapper_path: Path,
+    debug: bool,
+    errors: list[str],
+) -> tuple[dict[str, str], list[tuple[str, int]]]:
+    build = "Debug" if debug else "Release"
+    english = load_dictionary(en_path, debug)
+    mapped = load_dictionary(mapper_path, debug)
 
-    errors: list[str] = []
-    mapper_text = mapper_path.read_text(encoding="utf-8-sig")
+    mapper_text = select_build(mapper_path.read_text(encoding="utf-8-sig"), debug)
     length_guard = re.search(r"t\.Length\s*!=\s*(\d+)", mapper_text)
     if not length_guard or int(length_guard.group(1)) != NUM_ENTRIES:
-        errors.append("LocaleTranslatedSource length guard differs from NUM_ENTRIES")
+        errors.append(f"{build}: LocaleTranslatedSource length guard differs from NUM_ENTRIES")
 
     english_keys = [key for key, _ in english]
     mapped_keys = [key for key, _ in mapped]
@@ -110,31 +126,57 @@ def check() -> int:
         missing = sorted(set(english_keys) - set(mapped_keys))
         extra = sorted(set(mapped_keys) - set(english_keys))
         errors.append(
-            f"LocaleTranslatedSource key order differs from English; "
+            f"{build}: LocaleTranslatedSource key order differs from English; "
             f"missing={missing}, extra={extra}"
         )
     if len(english_keys) != len(set(english_keys)):
-        errors.append("LocaleEN has duplicate localization keys")
+        errors.append(f"{build}: LocaleEN has duplicate localization keys")
     if len(mapped_keys) != len(set(mapped_keys)):
-        errors.append("LocaleTranslatedSource has duplicate localization keys")
+        errors.append(f"{build}: LocaleTranslatedSource has duplicate localization keys")
 
-    mapper_indexes: list[int] = []
+    mapping: list[tuple[str, int]] = []
     for key, expression in mapped:
         match = INDEX.fullmatch(expression)
         if not match:
-            errors.append(f"Mapper key {key} does not refer to a numbered t[index]")
+            errors.append(f"{build}: mapper key {key} does not refer to a numbered t[index]")
             continue
-        mapper_indexes.append(int(match.group(1)))
-    expected_indexes = set(range(NUM_ENTRIES)) - RETIRED_ENTRIES
-    if set(mapper_indexes) != expected_indexes:
-        unmapped = sorted(expected_indexes - set(mapper_indexes))
-        retired_used = sorted(set(mapper_indexes) & RETIRED_ENTRIES)
-        errors.append(
-            f"The mapper must use every translation entry except "
-            f"{sorted(RETIRED_ENTRIES)}; unmapped={unmapped}, "
-            f"retired but mapped={retired_used}")
+        index = int(match.group(1))
+        if not 0 <= index < NUM_ENTRIES:
+            errors.append(f"{build}: mapper key {key} has out-of-range index {index}")
+            continue
+        mapping.append((key, index))
 
-    english_by_key = {key: literal_text(value) for key, value in english}
+    indexes = [index for _, index in mapping]
+    inactive = RETIRED_ENTRIES if debug else RETIRED_ENTRIES | DEBUG_ONLY_ENTRIES
+    expected_indexes = set(range(NUM_ENTRIES)) - inactive
+    if len(indexes) != len(set(indexes)):
+        errors.append(f"{build}: mapper reuses a translation index")
+    if set(indexes) != expected_indexes:
+        unmapped = sorted(expected_indexes - set(indexes))
+        unexpected = sorted(set(indexes) - expected_indexes)
+        errors.append(
+            f"{build}: mapper indexes differ; unmapped={unmapped}, unexpected={unexpected}"
+        )
+
+    return {key: literal_text(value) for key, value in english}, mapping
+
+
+def check() -> int:
+    en_path = LOCALES / "LocaleEN.cs"
+    mapper_path = LOCALES / "LocaleTranslatedSource.cs"
+    errors: list[str] = []
+    release_english, release_mapping = check_mapping(en_path, mapper_path, False, errors)
+    debug_english, debug_mapping = check_mapping(en_path, mapper_path, True, errors)
+
+    # A shared key must use the same translation slot in both builds.
+    debug_by_key = dict(debug_mapping)
+    for key, index in release_mapping:
+        if debug_by_key.get(key) != index:
+            errors.append(f"Debug: shared key {key} maps to a different index")
+    debug_extra_keys = set(debug_by_key) - set(dict(release_mapping))
+    if {debug_by_key[key] for key in debug_extra_keys} != DEBUG_ONLY_ENTRIES:
+        errors.append("Debug: extra keys do not map exactly to DEBUG_ONLY_ENTRIES")
+
     languages = sorted(
         path for path in LOCALES.glob("Locale*.cs")
         if path.name not in ("LocaleEN.cs", "LocaleTranslatedSource.cs")
@@ -185,14 +227,18 @@ def check() -> int:
             if len(notes) != 1:
                 errors.append(f"{path.name} #{tooltip}: missing or extra green note")
 
-        for (key, _), index in zip(mapped, mapper_indexes):
-            en_value = english_by_key.get(key, "")
-            translated = translations[index]
-            if en_value and placeholders(en_value) != placeholders(translated):
-                errors.append(
-                    f"{path.name} #{index} ({key}): placeholders differ "
-                    f"from English"
-                )
+        for build, english_by_key, mapping in (
+            ("Release", release_english, release_mapping),
+            ("Debug", debug_english, debug_mapping),
+        ):
+            for key, index in mapping:
+                en_value = english_by_key.get(key, "")
+                translated = translations[index]
+                if en_value and placeholders(en_value) != placeholders(translated):
+                    errors.append(
+                        f"{build}: {path.name} #{index} ({key}): placeholders differ "
+                        f"from English"
+                    )
 
         # These three statuses must not accidentally reuse bonus mode text.
         if "<Anarchy>" not in translations[42]:
@@ -218,7 +264,8 @@ def check() -> int:
 
     print(
         f"All locale checks GOOD. {len(languages)} languages, "
-        f"{NUM_ENTRIES} entries each, {len(english)} localization keys."
+        f"{NUM_ENTRIES} entries each, "
+        f"Release: {len(release_english)} keys, Debug: {len(debug_english)} keys."
     )
     return 0
 
