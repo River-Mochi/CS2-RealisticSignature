@@ -23,7 +23,7 @@ namespace UniqueBuildings
     public sealed partial class SignatureVisitorCapacitySystem
     {
         // Enough rows to judge the split without flooding the log.
-        private const int MaxListedVenues = 40;
+        private const int MaxListedVenues = 120;
 
         public void RunCapacityReport()
         {
@@ -311,10 +311,19 @@ namespace UniqueBuildings
 
                 listed++;
                 string name = GetPrefabName(prefabs, reading.VisitLocationPrefab);
+
+                // Entity ids, so a venue can be jumped to with a scene
+                // explorer. The building is what a player looks for; the
+                // provider differs from it on PATH1, where it is the company.
+                string ids = reading.Provider == reading.VisitLocation
+                    ? $"bldg={reading.VisitLocation.Index}:{reading.VisitLocation.Version}"
+                    : $"bldg={reading.VisitLocation.Index}:{reading.VisitLocation.Version} " +
+                      $"company={reading.Provider.Index}:{reading.Provider.Version}";
+
                 string head =
-                    $"  {name} | {reading.Category} | {reading.LeisureType} | " +
-                    $"{reading.Resource} | seats={reading.Capacity} " +
-                    $"present={reading.Visitors}";
+                    $"  {name} | {ids} | {reading.Category} | " +
+                    $"{reading.LeisureType} | {reading.Resource} | " +
+                    $"seats={reading.Capacity} present={reading.Visitors}";
 
                 if (reading.Path == VisitorCapacityPath.RentedLot)
                 {
